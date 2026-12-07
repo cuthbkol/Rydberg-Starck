@@ -111,28 +111,82 @@
       }
     }
 
-    .hero-signal-waves {
+    .hero-blueprint-field {
       z-index: 2;
       width: 100%;
       height: 100%;
-      opacity: .72;
-      --signal-teal: 103, 232, 249;
-      --signal-orange: 245, 130, 32;
+      color: #67e8f9;
+      opacity: .7;
+      transition: opacity 320ms ease;
     }
 
-    html[data-theme="light"] .hero-signal-waves {
-      opacity: .55;
-      --signal-teal: 14, 130, 133;
-      --signal-orange: 204, 99, 19;
+    html[data-theme="light"] .hero-blueprint-field {
+      color: #0e8285;
+    }
+
+    .hero-blueprint-line {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.3;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transition: opacity 420ms ease;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .hero-blueprint-guide {
+      fill: none;
+      stroke: currentColor;
+      stroke-dasharray: 7 8;
+      stroke-width: .8;
+      opacity: 0;
+      transition: opacity 450ms ease;
+    }
+
+    .hero-blueprint-label {
+      fill: currentColor;
+      font: 10px monospace;
+      letter-spacing: 1.8px;
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
+
+    #hero.is-blueprint-active .hero-blueprint-line {
+      animation: blueprint-line-reveal 1.5s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+
+    #hero.is-blueprint-active .hero-blueprint-label {
+      opacity: .72;
+      transition-delay: .55s;
+    }
+
+    #hero.is-blueprint-active .hero-blueprint-field {
+      opacity: .68;
+    }
+
+    #hero.is-blueprint-active .hero-blueprint-guide {
+      opacity: .36;
+    }
+
+    @keyframes blueprint-line-reveal {
+      0% { stroke-dashoffset: 1; opacity: .15; }
+      100% { stroke-dashoffset: 0; opacity: .75; }
     }
 
     @media (max-width: 640px) {
-      .hero-signal-waves { opacity: .5; }
-      html[data-theme="light"] .hero-signal-waves { opacity: .42; }
+      .hero-blueprint-field { opacity: .58; }
+      .hero-blueprint-label { font-size: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-signal-waves { opacity: .48; }
+      #hero.is-blueprint-active .hero-blueprint-line {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: .88;
+      }
     }
 
     .rsl-hover-card {
@@ -1309,7 +1363,24 @@
     <div class="hero-tech-grid pointer-events-none absolute inset-0"></div>
     <div class="hero-overlay absolute inset-0 bg-gradient-to-r from-[#071518]/90 via-[#071518]/55 to-[#071518]/65">
     </div>
-    <canvas data-signal-waves class="hero-signal-waves pointer-events-none absolute inset-0" aria-hidden="true"></canvas>
+    <svg class="hero-blueprint-field pointer-events-none absolute inset-0" viewBox="0 0 1000 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <g>
+        <path class="hero-blueprint-guide" d="M575 370H950M575 630H950M605 342V658M930 342V658"></path>
+        <path class="hero-blueprint-line" pathLength="1" d="M780 500 660 390M780 500 900 390M780 500 660 610M780 500 900 610"></path>
+        <circle class="hero-blueprint-line" pathLength="1" cx="640" cy="375" r="39"></circle>
+        <circle class="hero-blueprint-line" pathLength="1" cx="920" cy="375" r="39"></circle>
+        <circle class="hero-blueprint-line" pathLength="1" cx="640" cy="625" r="39"></circle>
+        <circle class="hero-blueprint-line" pathLength="1" cx="920" cy="625" r="39"></circle>
+        <path class="hero-blueprint-line" pathLength="1" d="M748 470 780 450 812 470 812 520 780 540 748 520Z"></path>
+        <path class="hero-blueprint-line" pathLength="1" d="M780 540V566M766 566H794M772 566V581Q780 590 788 581V566"></path>
+        <circle class="hero-blueprint-line" pathLength="1" cx="780" cy="500" r="9"></circle>
+        <path class="hero-blueprint-line" pathLength="1" d="M623 375H657M640 358V392M903 375H937M920 358V392M623 625H657M640 608V642M903 625H937M920 608V642"></path>
+        <path class="hero-blueprint-line" pathLength="1" d="M590 315V280H680M880 280H970V315M590 685V720H680M880 720H970V685M780 328V365M780 635V672"></path>
+        <path class="hero-blueprint-line" pathLength="1" d="M640 270V248M920 270V248M640 730V752M920 730V752"></path>
+        <text class="hero-blueprint-label" x="590" y="236">FLIGHT SYSTEM / A-04</text>
+        <text class="hero-blueprint-label" x="835" y="765">FOUR-ROTOR PLATFORM · TOP VIEW</text>
+      </g>
+    </svg>
     <div
       class="pointer-events-none absolute -bottom-48 left-1/3 h-96 w-[42rem] rounded-full bg-cyan-400/[.10] blur-[120px]">
     </div>
@@ -1871,145 +1942,44 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
   </footer>
   <script>
 
-    // Let the hero's signal waves ripple around a pointer hover or touch.
+    // Reveal the engineering blueprint while the visitor explores the hero.
     (() => {
-      const canvas = document.querySelector("[data-signal-waves]");
-      const hero = canvas?.closest("#hero");
-      const context = canvas?.getContext("2d");
-      if (!canvas || !hero || !context) return;
-
+      const hero = document.querySelector("#hero");
+      if (!hero) return;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const pointer = { x: -1000, y: -1000 };
-      let width = 0;
-      let height = 0;
-      let frame = 0;
-      let hovering = false;
-      let touchUntil = 0;
-      let fadeUntil = 0;
-      let clearTouchTimer = 0;
+      let hideTimer = 0;
 
-      function schedule() {
-        if (!frame && !document.hidden) frame = requestAnimationFrame(draw);
+      hero.querySelectorAll(".hero-blueprint-line").forEach((line, index) => {
+        line.style.animationDelay = `${index * 65}ms`;
+      });
+
+      function reveal() {
+        window.clearTimeout(hideTimer);
+        hero.classList.add("is-blueprint-active");
       }
 
-      function draw(now = performance.now()) {
-        frame = 0;
-        context.clearRect(0, 0, width, height);
-        const active = hovering || now < touchUntil || now < fadeUntil;
-        const time = active && !reducedMotion.matches ? now * .0017 : 0;
-        const colors = ["--signal-teal", "--signal-orange"].map(name => {
-          const value = getComputedStyle(canvas).getPropertyValue(name).trim();
-          return value.split(",").map(part => Number(part.trim()));
-        });
-        const lineCount = width < 640 ? 5 : 7;
-        const step = width < 640 ? 8 : 10;
-
-        for (let line = 0; line < lineCount; line++) {
-          const baseline = height * (.15 + line / Math.max(1, lineCount - 1) * .7);
-          const color = colors[line === 1 || line === lineCount - 2 ? 1 : 0];
-          const [red, green, blue] = color.length === 3 && color.every(Number.isFinite) ? color : [103, 232, 249];
-          context.beginPath();
-          for (let x = 0; x <= width; x += step) {
-            const distance = Math.hypot((x - pointer.x) * .78, baseline - pointer.y);
-            const influence = active ? Math.exp(-distance / (width < 640 ? 185 : 285)) : 0;
-            const ambient = Math.sin(x * .012 - time * 1.3 + line * .88) * (2 + influence * 3);
-            const pulse = active ? Math.sin(distance * .047 - time * 5.2 + line * .62) * influence * (width < 640 ? 17 : 26) : 0;
-            const y = baseline + ambient + pulse;
-            if (x === 0) context.moveTo(x, y);
-            else context.lineTo(x, y);
-          }
-          const nearest = active ? Math.exp(-Math.abs(baseline - pointer.y) / (width < 640 ? 150 : 210)) : 0;
-          context.strokeStyle = `rgba(${red}, ${green}, ${blue}, 1)`;
-          context.globalAlpha = .11 + nearest * .54;
-          context.lineWidth = .8 + nearest * 1.05;
-          context.shadowColor = `rgba(${red}, ${green}, ${blue}, .8)`;
-          context.shadowBlur = nearest * 8;
-          context.stroke();
-        }
-        context.globalAlpha = 1;
-        context.shadowBlur = 0;
-
-        if (!reducedMotion.matches && !document.hidden && (hovering || now < touchUntil || now < fadeUntil)) {
-          frame = requestAnimationFrame(draw);
-        }
+      function hideAfter(delay = 0) {
+        window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(() => hero.classList.remove("is-blueprint-active"), delay);
       }
 
-      function resize() {
-        const bounds = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = bounds.width;
-        height = bounds.height;
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        schedule();
-      }
-
-      function trackPointer(event) {
-        const bounds = canvas.getBoundingClientRect();
-        pointer.x = event.clientX - bounds.left;
-        pointer.y = event.clientY - bounds.top;
-        schedule();
-      }
-
-      hero.addEventListener("pointermove", event => {
-        if (event.pointerType === "touch" && performance.now() >= touchUntil) return;
-        if (event.pointerType !== "touch") {
-          hovering = true;
-          fadeUntil = 0;
-        }
-        trackPointer(event);
-      }, { passive: true });
-      hero.addEventListener("pointerdown", event => {
-        trackPointer(event);
-        if (event.pointerType === "touch") {
-          touchUntil = performance.now() + 1250;
-          clearTimeout(clearTouchTimer);
-          if (reducedMotion.matches) clearTouchTimer = window.setTimeout(() => { touchUntil = 0; schedule(); }, 1250);
-        }
-      }, { passive: true });
-      hero.addEventListener("pointerup", event => {
-        if (event.pointerType !== "touch") return;
-        schedule();
+      hero.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "touch") reveal();
       }, { passive: true });
       hero.addEventListener("pointerleave", event => {
-        if (event.pointerType === "touch") return;
-        hovering = false;
-        fadeUntil = reducedMotion.matches ? 0 : performance.now() + 650;
-        schedule();
+        if (event.pointerType !== "touch") hideAfter(reducedMotion.matches ? 0 : 260);
       }, { passive: true });
-      hero.addEventListener("pointercancel", () => {
-        hovering = false;
-        touchUntil = 0;
-        fadeUntil = 0;
-        schedule();
+      hero.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch") reveal();
       }, { passive: true });
-      window.addEventListener("resize", resize, { passive: true });
-      window.addEventListener("blur", () => {
-        hovering = false;
-        touchUntil = 0;
-        fadeUntil = 0;
-        cancelAnimationFrame(frame);
-        frame = 0;
-      });
+      hero.addEventListener("pointerup", event => {
+        if (event.pointerType === "touch") hideAfter(reducedMotion.matches ? 900 : 1500);
+      }, { passive: true });
+      hero.addEventListener("pointercancel", () => hideAfter(0), { passive: true });
       document.addEventListener("visibilitychange", () => {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        if (!document.hidden) schedule();
+        if (document.hidden) hideAfter(0);
       });
-      reducedMotion.addEventListener?.("change", () => {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        if (reducedMotion.matches) {
-          hovering = false;
-          touchUntil = 0;
-          fadeUntil = 0;
-        }
-        schedule();
-      });
-      resize();
     })();
-
     // Add the portfolio's lift and accent-light response to key landing cards.
     (() => {
       const cards = document.querySelectorAll("#services .landing-service-card, #purpose article, #team article, #landing-insights .group, #site-footer > div, #partners .partner-logo-set:first-child .logo-card");
