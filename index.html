@@ -44,8 +44,8 @@
       z-index: 1;
     }
 
-    .hero-circuit-field {
-      z-index: 2;
+    .ecosystem-circuit-field {
+      z-index: 0;
       width: 100%;
       height: 100%;
       color: #67e8f9;
@@ -53,12 +53,12 @@
       overflow: visible;
     }
 
-    html[data-theme="light"] .hero-circuit-field {
+    html[data-theme="light"] .ecosystem-circuit-field {
       color: #0e8285;
       opacity: .58;
     }
 
-    .hero-circuit-route {
+    .ecosystem-circuit-route {
       fill: none;
       stroke: currentColor;
       stroke-linecap: square;
@@ -68,7 +68,7 @@
       vector-effect: non-scaling-stroke;
     }
 
-    .hero-circuit-signal {
+    .ecosystem-circuit-signal {
       fill: none;
       stroke: currentColor;
       stroke-dasharray: 12 988;
@@ -81,12 +81,15 @@
       animation: circuit-signal-run 7.5s linear infinite;
     }
 
-    .hero-circuit-signal:nth-of-type(4n) {
+    .ecosystem-circuit-signal--warm { color: #f58220; }
+    html[data-theme="light"] .ecosystem-circuit-signal--warm { color: #c76313; }
+
+    .ecosystem-circuit-signal:nth-of-type(4n) {
       animation-duration: 9.5s;
       animation-delay: -3.2s;
     }
 
-    .hero-circuit-signal:nth-of-type(4n + 2) {
+    .ecosystem-circuit-signal:nth-of-type(4n + 2) {
       animation-delay: -4.8s;
     }
 
@@ -95,17 +98,41 @@
     }
 
     @media (max-width: 640px) {
-      .hero-circuit-field { opacity: .52; }
-      html[data-theme="light"] .hero-circuit-field { opacity: .48; }
+      .ecosystem-circuit-field { opacity: .52; }
+      html[data-theme="light"] .ecosystem-circuit-field { opacity: .48; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-circuit-signal {
+      .ecosystem-circuit-signal {
         animation: none;
         stroke-dasharray: 100 900;
         stroke-dashoffset: 0;
         opacity: .48;
       }
+    }
+
+    .hero-signal-waves {
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      opacity: .72;
+      --signal-teal: 103, 232, 249;
+      --signal-orange: 245, 130, 32;
+    }
+
+    html[data-theme="light"] .hero-signal-waves {
+      opacity: .55;
+      --signal-teal: 14, 130, 133;
+      --signal-orange: 204, 99, 19;
+    }
+
+    @media (max-width: 640px) {
+      .hero-signal-waves { opacity: .5; }
+      html[data-theme="light"] .hero-signal-waves { opacity: .42; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-signal-waves { opacity: .48; }
     }
 
     .rsl-hover-card {
@@ -278,7 +305,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .landing-service-card > span[aria-hidden="true"] svg { transition: none; }
-      .hero-circuit-signal,
+      .ecosystem-circuit-signal,
       .landing-service-card .service-circuit-pulse rect { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
     }
 
@@ -1282,25 +1309,7 @@
     <div class="hero-tech-grid pointer-events-none absolute inset-0"></div>
     <div class="hero-overlay absolute inset-0 bg-gradient-to-r from-[#071518]/90 via-[#071518]/55 to-[#071518]/65">
     </div>
-    <svg class="hero-circuit-field pointer-events-none absolute inset-0" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="hero-circuit-route" d="M0 175H130V250H265V325H350"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M0 175H130V250H265V325H350"></path>
-      <path class="hero-circuit-route" d="M1000 150H875V225H750V300H655"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M1000 150H875V225H750V300H655"></path>
-      <path class="hero-circuit-route" d="M0 735H135V665H270V590H345"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M0 735H135V665H270V590H345"></path>
-      <path class="hero-circuit-route" d="M1000 710H870V640H745V565H665"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M1000 710H870V640H745V565H665"></path>
-      <path class="hero-circuit-route" d="M390 0V115H475V185H555"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M390 0V115H475V185H555"></path>
-      <path class="hero-circuit-route" d="M625 1000V880H545V820H465"></path>
-      <path class="hero-circuit-signal" pathLength="1000" d="M625 1000V880H545V820H465"></path>
-      <g fill="currentColor">
-        <circle cx="350" cy="325" r="3"></circle><circle cx="655" cy="300" r="3"></circle>
-        <circle cx="345" cy="590" r="3"></circle><circle cx="665" cy="565" r="3"></circle>
-        <circle cx="555" cy="185" r="3"></circle><circle cx="465" cy="820" r="3"></circle>
-      </g>
-    </svg>
+    <canvas data-signal-waves class="hero-signal-waves pointer-events-none absolute inset-0" aria-hidden="true"></canvas>
     <div
       class="pointer-events-none absolute -bottom-48 left-1/3 h-96 w-[42rem] rounded-full bg-cyan-400/[.10] blur-[120px]">
     </div>
@@ -1452,10 +1461,29 @@
   <!-- Our Services -->
   <section id="services" class="relative isolate overflow-hidden border-b border-white/10 bg-[#071518]">
     <div class="hero-tech-grid pointer-events-none absolute inset-0 opacity-60"></div>
+    <svg class="ecosystem-circuit-field pointer-events-none absolute inset-0" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="ecosystem-circuit-route" d="M0 175H130V250H265V325H350"></path>
+      <path class="ecosystem-circuit-signal" pathLength="1000" d="M0 175H130V250H265V325H350"></path>
+      <path class="ecosystem-circuit-route" d="M1000 150H875V225H750V300H655"></path>
+      <path class="ecosystem-circuit-signal ecosystem-circuit-signal--warm" pathLength="1000" d="M1000 150H875V225H750V300H655"></path>
+      <path class="ecosystem-circuit-route" d="M0 735H135V665H270V590H345"></path>
+      <path class="ecosystem-circuit-signal" pathLength="1000" d="M0 735H135V665H270V590H345"></path>
+      <path class="ecosystem-circuit-route" d="M1000 710H870V640H745V565H665"></path>
+      <path class="ecosystem-circuit-signal ecosystem-circuit-signal--warm" pathLength="1000" d="M1000 710H870V640H745V565H665"></path>
+      <path class="ecosystem-circuit-route" d="M390 0V115H475V185H555"></path>
+      <path class="ecosystem-circuit-signal" pathLength="1000" d="M390 0V115H475V185H555"></path>
+      <path class="ecosystem-circuit-route" d="M625 1000V880H545V820H465"></path>
+      <path class="ecosystem-circuit-signal" pathLength="1000" d="M625 1000V880H545V820H465"></path>
+      <g fill="currentColor">
+        <circle cx="350" cy="325" r="3"></circle><circle cx="655" cy="300" r="3"></circle>
+        <circle cx="345" cy="590" r="3"></circle><circle cx="665" cy="565" r="3"></circle>
+        <circle cx="555" cy="185" r="3"></circle><circle cx="465" cy="820" r="3"></circle>
+      </g>
+    </svg>
     <div
       class="pointer-events-none absolute -right-44 top-1/3 h-96 w-[44rem] rounded-full bg-cyan-400/[.08] blur-[130px]">
     </div>
-    <div class="relative mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
+    <div class="relative z-10 mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
       <div class="page-reveal grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
         <div>
           <p class="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.23em] text-cyan-300">
@@ -1842,6 +1870,145 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
     </div>
   </footer>
   <script>
+
+    // Let the hero's signal waves ripple around a pointer hover or touch.
+    (() => {
+      const canvas = document.querySelector("[data-signal-waves]");
+      const hero = canvas?.closest("#hero");
+      const context = canvas?.getContext("2d");
+      if (!canvas || !hero || !context) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const pointer = { x: -1000, y: -1000 };
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+      let hovering = false;
+      let touchUntil = 0;
+      let fadeUntil = 0;
+      let clearTouchTimer = 0;
+
+      function schedule() {
+        if (!frame && !document.hidden) frame = requestAnimationFrame(draw);
+      }
+
+      function draw(now = performance.now()) {
+        frame = 0;
+        context.clearRect(0, 0, width, height);
+        const active = hovering || now < touchUntil || now < fadeUntil;
+        const time = active && !reducedMotion.matches ? now * .0017 : 0;
+        const colors = ["--signal-teal", "--signal-orange"].map(name => {
+          const value = getComputedStyle(canvas).getPropertyValue(name).trim();
+          return value.split(",").map(part => Number(part.trim()));
+        });
+        const lineCount = width < 640 ? 5 : 7;
+        const step = width < 640 ? 8 : 10;
+
+        for (let line = 0; line < lineCount; line++) {
+          const baseline = height * (.15 + line / Math.max(1, lineCount - 1) * .7);
+          const color = colors[line === 1 || line === lineCount - 2 ? 1 : 0];
+          const [red, green, blue] = color.length === 3 && color.every(Number.isFinite) ? color : [103, 232, 249];
+          context.beginPath();
+          for (let x = 0; x <= width; x += step) {
+            const distance = Math.hypot((x - pointer.x) * .78, baseline - pointer.y);
+            const influence = active ? Math.exp(-distance / (width < 640 ? 185 : 285)) : 0;
+            const ambient = Math.sin(x * .012 - time * 1.3 + line * .88) * (2 + influence * 3);
+            const pulse = active ? Math.sin(distance * .047 - time * 5.2 + line * .62) * influence * (width < 640 ? 17 : 26) : 0;
+            const y = baseline + ambient + pulse;
+            if (x === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+          }
+          const nearest = active ? Math.exp(-Math.abs(baseline - pointer.y) / (width < 640 ? 150 : 210)) : 0;
+          context.strokeStyle = `rgba(${red}, ${green}, ${blue}, 1)`;
+          context.globalAlpha = .11 + nearest * .54;
+          context.lineWidth = .8 + nearest * 1.05;
+          context.shadowColor = `rgba(${red}, ${green}, ${blue}, .8)`;
+          context.shadowBlur = nearest * 8;
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+        context.shadowBlur = 0;
+
+        if (!reducedMotion.matches && !document.hidden && (hovering || now < touchUntil || now < fadeUntil)) {
+          frame = requestAnimationFrame(draw);
+        }
+      }
+
+      function resize() {
+        const bounds = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        schedule();
+      }
+
+      function trackPointer(event) {
+        const bounds = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - bounds.left;
+        pointer.y = event.clientY - bounds.top;
+        schedule();
+      }
+
+      hero.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch" && performance.now() >= touchUntil) return;
+        if (event.pointerType !== "touch") {
+          hovering = true;
+          fadeUntil = 0;
+        }
+        trackPointer(event);
+      }, { passive: true });
+      hero.addEventListener("pointerdown", event => {
+        trackPointer(event);
+        if (event.pointerType === "touch") {
+          touchUntil = performance.now() + 1250;
+          clearTimeout(clearTouchTimer);
+          if (reducedMotion.matches) clearTouchTimer = window.setTimeout(() => { touchUntil = 0; schedule(); }, 1250);
+        }
+      }, { passive: true });
+      hero.addEventListener("pointerup", event => {
+        if (event.pointerType !== "touch") return;
+        schedule();
+      }, { passive: true });
+      hero.addEventListener("pointerleave", event => {
+        if (event.pointerType === "touch") return;
+        hovering = false;
+        fadeUntil = reducedMotion.matches ? 0 : performance.now() + 650;
+        schedule();
+      }, { passive: true });
+      hero.addEventListener("pointercancel", () => {
+        hovering = false;
+        touchUntil = 0;
+        fadeUntil = 0;
+        schedule();
+      }, { passive: true });
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("blur", () => {
+        hovering = false;
+        touchUntil = 0;
+        fadeUntil = 0;
+        cancelAnimationFrame(frame);
+        frame = 0;
+      });
+      document.addEventListener("visibilitychange", () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (!document.hidden) schedule();
+      });
+      reducedMotion.addEventListener?.("change", () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (reducedMotion.matches) {
+          hovering = false;
+          touchUntil = 0;
+          fadeUntil = 0;
+        }
+        schedule();
+      });
+      resize();
+    })();
 
     // Add the portfolio's lift and accent-light response to key landing cards.
     (() => {
