@@ -111,24 +111,67 @@
       }
     }
 
-    .hero-signal-shards {
+    .hero-scan-field {
       z-index: 2;
+      opacity: .52;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-scan-beam {
+      position: absolute;
+      top: -35%;
+      bottom: -35%;
+      left: -30%;
+      width: 30%;
+      opacity: 0;
+      transform: skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, .035) 26%, rgba(103, 232, 249, .12) 68%, rgba(255, 255, 255, .18) 72%, rgba(103, 232, 249, .08) 76%, transparent);
+      filter: blur(8px);
+      will-change: transform, opacity;
+    }
+
+    .hero-scan-beam::after {
+      content: "";
+      position: absolute;
+      inset: 0 48% 0 48%;
+      background: linear-gradient(180deg, transparent, rgba(103, 232, 249, .6), rgba(255, 255, 255, .34), transparent);
+      opacity: .4;
+    }
+
+    #hero.is-scan-active .hero-scan-beam {
+      animation: hero-scan-pass 3.8s cubic-bezier(.35, .05, .65, .95) infinite;
+    }
+
+    @keyframes hero-scan-pass {
+      0%, 8% { opacity: 0; transform: translateX(0) skewX(-18deg); }
+      20% { opacity: .72; }
+      90% { opacity: .48; }
+      100% { opacity: 0; transform: translateX(560%) skewX(-18deg); }
+    }
+
+    .signal-shards-field {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
       width: 100%;
       height: 100%;
       opacity: .64;
       transition: opacity 350ms ease;
     }
 
-    html[data-theme="light"] .hero-signal-shards { opacity: .42; }
-    #hero.is-shards-active .hero-signal-shards { opacity: .9; }
+    #about.is-shards-active .signal-shards-field { opacity: .96; }
+    html[data-theme="light"] .signal-shards-field { opacity: .48; }
+    html[data-theme="light"] #about.is-shards-active .signal-shards-field { opacity: .72; }
 
     @media (max-width: 640px) {
-      .hero-signal-shards { opacity: .72; }
-      html[data-theme="light"] .hero-signal-shards { opacity: .5; }
+      .signal-shards-field { opacity: .72; }
+      html[data-theme="light"] .signal-shards-field { opacity: .56; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-signal-shards { transition: none; }
+      .hero-scan-beam { animation: none !important; }
+      .signal-shards-field { transition: none; }
     }
 
     .rsl-hover-card {
@@ -1305,7 +1348,7 @@
     <div class="hero-tech-grid pointer-events-none absolute inset-0"></div>
     <div class="hero-overlay absolute inset-0 bg-gradient-to-r from-[#071518]/90 via-[#071518]/55 to-[#071518]/65">
     </div>
-    <canvas class="hero-signal-shards pointer-events-none absolute inset-0" data-signal-shards aria-hidden="true"></canvas>
+    <div class="hero-scan-field absolute inset-0" aria-hidden="true"><span class="hero-scan-beam"></span></div>
     <div
       class="pointer-events-none absolute -bottom-48 left-1/3 h-96 w-[42rem] rounded-full bg-cyan-400/[.10] blur-[120px]">
     </div>
@@ -1359,10 +1402,11 @@
 
   <!-- Who We Are -->
   <section id="about" class="relative overflow-hidden border-b border-white/10 bg-[#081719]">
+    <canvas class="signal-shards-field pointer-events-none" data-signal-shards aria-hidden="true"></canvas>
     <div class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-cyan-400/[.08] blur-[110px]">
     </div>
     <div
-      class="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8">
+      class="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8">
       <div class="page-reveal">
         <p class="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.23em] text-cyan-300"><span
             class="h-px w-8 bg-cyan-300"></span> Who we are</p>
@@ -1867,17 +1911,37 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
   </footer>
   <script>
 
-    // Drift and react with small signal marks instead of a circular particle field.
+    // Sweep a soft telemetry beam through the hero on hover or tap.
     (() => {
       const hero = document.querySelector("#hero");
-      const canvas = hero?.querySelector("[data-signal-shards]");
+      if (!hero) return;
+      let resetTimer = 0;
+      const engage = () => {
+        window.clearTimeout(resetTimer);
+        hero.classList.add("is-scan-active");
+      };
+      const release = (delay = 0) => {
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => hero.classList.remove("is-scan-active"), delay);
+      };
+      hero.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") engage(); }, { passive: true });
+      hero.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") release(220); }, { passive: true });
+      hero.addEventListener("pointerdown", event => { if (event.pointerType === "touch") engage(); }, { passive: true });
+      hero.addEventListener("pointerup", event => { if (event.pointerType === "touch") release(3800); }, { passive: true });
+      hero.addEventListener("pointercancel", () => release(0), { passive: true });
+    })();
+
+    // Drift and react with small signal marks instead of a circular particle field.
+    (() => {
+      const about = document.querySelector("#about");
+      const canvas = about?.querySelector("[data-signal-shards]");
       const context = canvas?.getContext("2d", { alpha: true });
-      if (!hero || !canvas || !context) return;
+      if (!about || !canvas || !context) return;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const colors = ["103, 232, 249", "45, 212, 191", "167, 139, 250", "251, 191, 36"];
       const pointer = { x: -1000, y: -1000, activeUntil: 0, hovering: false };
       const marks = [];
-      let width = 0, height = 0, frame = 0, lastFrame = 0, visible = true;
+      let width = 0, height = 0, frame = 0, lastFrame = 0, visible = false;
 
       function resize() {
         const bounds = canvas.getBoundingClientRect();
@@ -1957,25 +2021,31 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
         requestDraw();
       }
 
-      hero.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse") { pointer.hovering = true; hero.classList.add("is-shards-active"); }
+      about.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") { pointer.hovering = true; about.classList.add("is-shards-active"); }
       }, { passive: true });
-      hero.addEventListener("pointermove", event => { if (event.pointerType === "mouse") trackPointer(event); }, { passive: true });
-      hero.addEventListener("pointerleave", event => {
-        if (event.pointerType === "mouse") { pointer.hovering = false; hero.classList.remove("is-shards-active"); pointer.x = -1000; requestDraw(); }
+      about.addEventListener("pointermove", event => { if (event.pointerType === "mouse") trackPointer(event); }, { passive: true });
+      about.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse") { pointer.hovering = false; about.classList.remove("is-shards-active"); pointer.x = -1000; requestDraw(); }
       }, { passive: true });
-      hero.addEventListener("pointerdown", event => {
-        if (event.pointerType === "touch") { trackPointer(event); pointer.activeUntil = performance.now() + 1300; hero.classList.add("is-shards-active"); requestDraw(); }
+      about.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch") { trackPointer(event); pointer.activeUntil = performance.now() + 1300; about.classList.add("is-shards-active"); requestDraw(); }
       }, { passive: true });
-      hero.addEventListener("pointerup", event => {
-        if (event.pointerType === "touch") window.setTimeout(() => { pointer.activeUntil = 0; hero.classList.remove("is-shards-active"); requestDraw(); }, 1300);
+      about.addEventListener("pointerup", event => {
+        if (event.pointerType === "touch") window.setTimeout(() => { pointer.activeUntil = 0; about.classList.remove("is-shards-active"); requestDraw(); }, 1300);
       }, { passive: true });
-      hero.addEventListener("pointercancel", () => { pointer.activeUntil = 0; pointer.hovering = false; hero.classList.remove("is-shards-active"); requestDraw(); }, { passive: true });
+      about.addEventListener("pointercancel", () => { pointer.activeUntil = 0; pointer.hovering = false; about.classList.remove("is-shards-active"); requestDraw(); }, { passive: true });
       window.addEventListener("resize", resize, { passive: true });
       document.addEventListener("visibilitychange", () => {
-        visible = !document.hidden;
-        if (visible) requestDraw(); else { cancelAnimationFrame(frame); frame = 0; }
+        if (visible && !document.hidden) requestDraw(); else { cancelAnimationFrame(frame); frame = 0; }
       });
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible && !document.hidden) requestDraw(); else { cancelAnimationFrame(frame); frame = 0; }
+        }, { threshold: 0 });
+        observer.observe(about);
+      } else visible = true;
       resize();
     })();
     // Add the portfolio's lift and accent-light response to key landing cards.
