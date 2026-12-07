@@ -111,82 +111,54 @@
       }
     }
 
-    .hero-blueprint-field {
+    .hero-aurora-field {
       z-index: 2;
       width: 100%;
       height: 100%;
-      color: #67e8f9;
-      opacity: .7;
-      transition: opacity 320ms ease;
+      opacity: .12;
+      mix-blend-mode: screen;
+      transition: opacity 900ms ease;
     }
 
-    html[data-theme="light"] .hero-blueprint-field {
-      color: #0e8285;
-    }
+    html[data-theme="light"] .hero-aurora-field { opacity: .28; mix-blend-mode: multiply; }
+    #hero.is-aurora-active .hero-aurora-field { opacity: .78; }
+    html[data-theme="light"] #hero.is-aurora-active .hero-aurora-field { opacity: .52; }
 
-    .hero-blueprint-line {
+    .hero-aurora-ribbon {
       fill: none;
-      stroke: currentColor;
-      stroke-width: 1.3;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
       stroke-linecap: round;
       stroke-linejoin: round;
-      opacity: 0;
-      transition: opacity 420ms ease;
-      vector-effect: non-scaling-stroke;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .hero-blueprint-guide {
-      fill: none;
-      stroke: currentColor;
-      stroke-dasharray: 7 8;
-      stroke-width: .8;
-      opacity: 0;
-      transition: opacity 450ms ease;
+    .hero-aurora-ribbon--mist { stroke-width: 180; filter: url(#aurora-soft-glow); opacity: .7; }
+    .hero-aurora-ribbon--veil { stroke-width: 72; filter: url(#aurora-glow); opacity: .62; }
+    .hero-aurora-ribbon--edge { stroke-width: 2; opacity: .52; }
+
+    #hero.is-aurora-active .hero-aurora-ribbon--mist { animation: aurora-breathe 11s ease-in-out infinite alternate; }
+    #hero.is-aurora-active .hero-aurora-ribbon--veil { animation: aurora-drift 8s ease-in-out infinite alternate; }
+    #hero.is-aurora-active .hero-aurora-ribbon--edge { animation: aurora-drift 6s ease-in-out infinite alternate-reverse; }
+
+    @keyframes aurora-breathe {
+      from { transform: translate(-1.5%, -1%) scaleY(.94); opacity: .42; }
+      to { transform: translate(1.5%, 1%) scaleY(1.06); opacity: .82; }
     }
 
-    .hero-blueprint-label {
-      fill: currentColor;
-      font: 10px monospace;
-      letter-spacing: 1.8px;
-      opacity: 0;
-      transition: opacity 350ms ease;
-    }
-
-    #hero.is-blueprint-active .hero-blueprint-line {
-      animation: blueprint-line-reveal 1.5s cubic-bezier(.2, .7, .2, 1) forwards;
-    }
-
-    #hero.is-blueprint-active .hero-blueprint-label {
-      opacity: .72;
-      transition-delay: .55s;
-    }
-
-    #hero.is-blueprint-active .hero-blueprint-field {
-      opacity: .68;
-    }
-
-    #hero.is-blueprint-active .hero-blueprint-guide {
-      opacity: .36;
-    }
-
-    @keyframes blueprint-line-reveal {
-      0% { stroke-dashoffset: 1; opacity: .15; }
-      100% { stroke-dashoffset: 0; opacity: .75; }
+    @keyframes aurora-drift {
+      from { transform: translate(-1%, 1%) skewY(-1deg); }
+      to { transform: translate(1%, -1%) skewY(1deg); }
     }
 
     @media (max-width: 640px) {
-      .hero-blueprint-field { opacity: .58; }
-      .hero-blueprint-label { font-size: 14px; }
+      .hero-aurora-field { opacity: .18; }
+      html[data-theme="light"] .hero-aurora-field { opacity: .32; }
+      #hero.is-aurora-active .hero-aurora-field { opacity: .72; }
+      html[data-theme="light"] #hero.is-aurora-active .hero-aurora-field { opacity: .48; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #hero.is-blueprint-active .hero-blueprint-line {
-        animation: none;
-        stroke-dashoffset: 0;
-        opacity: .88;
-      }
+      #hero.is-aurora-active .hero-aurora-ribbon { animation: none; }
     }
 
     .rsl-hover-card {
@@ -1363,23 +1335,28 @@
     <div class="hero-tech-grid pointer-events-none absolute inset-0"></div>
     <div class="hero-overlay absolute inset-0 bg-gradient-to-r from-[#071518]/90 via-[#071518]/55 to-[#071518]/65">
     </div>
-    <svg class="hero-blueprint-field pointer-events-none absolute inset-0" viewBox="0 0 1000 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-      <g>
-        <path class="hero-blueprint-guide" d="M575 370H950M575 630H950M605 342V658M930 342V658"></path>
-        <path class="hero-blueprint-line" pathLength="1" d="M780 500 660 390M780 500 900 390M780 500 660 610M780 500 900 610"></path>
-        <circle class="hero-blueprint-line" pathLength="1" cx="640" cy="375" r="39"></circle>
-        <circle class="hero-blueprint-line" pathLength="1" cx="920" cy="375" r="39"></circle>
-        <circle class="hero-blueprint-line" pathLength="1" cx="640" cy="625" r="39"></circle>
-        <circle class="hero-blueprint-line" pathLength="1" cx="920" cy="625" r="39"></circle>
-        <path class="hero-blueprint-line" pathLength="1" d="M748 470 780 450 812 470 812 520 780 540 748 520Z"></path>
-        <path class="hero-blueprint-line" pathLength="1" d="M780 540V566M766 566H794M772 566V581Q780 590 788 581V566"></path>
-        <circle class="hero-blueprint-line" pathLength="1" cx="780" cy="500" r="9"></circle>
-        <path class="hero-blueprint-line" pathLength="1" d="M623 375H657M640 358V392M903 375H937M920 358V392M623 625H657M640 608V642M903 625H937M920 608V642"></path>
-        <path class="hero-blueprint-line" pathLength="1" d="M590 315V280H680M880 280H970V315M590 685V720H680M880 720H970V685M780 328V365M780 635V672"></path>
-        <path class="hero-blueprint-line" pathLength="1" d="M640 270V248M920 270V248M640 730V752M920 730V752"></path>
-        <text class="hero-blueprint-label" x="590" y="236">FLIGHT SYSTEM / A-04</text>
-        <text class="hero-blueprint-label" x="835" y="765">FOUR-ROTOR PLATFORM · TOP VIEW</text>
-      </g>
+    <svg class="hero-aurora-field pointer-events-none absolute inset-0" viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="aurora-spectrum" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#38bdf8" stop-opacity="0" />
+          <stop offset=".28" stop-color="#2dd4bf" stop-opacity=".7" />
+          <stop offset=".56" stop-color="#a3e635" stop-opacity=".52" />
+          <stop offset=".78" stop-color="#a78bfa" stop-opacity=".68" />
+          <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="aurora-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22d3ee" stop-opacity="0" />
+          <stop offset=".45" stop-color="#67e8f9" stop-opacity=".8" />
+          <stop offset=".72" stop-color="#818cf8" stop-opacity=".62" />
+          <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+        </linearGradient>
+        <filter id="aurora-soft-glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="42" /></filter>
+        <filter id="aurora-glow" x="-25%" y="-70%" width="150%" height="240%"><feGaussianBlur stdDeviation="16" /></filter>
+      </defs>
+      <path class="hero-aurora-ribbon hero-aurora-ribbon--mist" stroke="url(#aurora-spectrum)" d="M380 840C620 690 520 530 790 420S1110 430 1240 190 1450 70 1640 30" />
+      <path class="hero-aurora-ribbon hero-aurora-ribbon--veil" stroke="url(#aurora-blue)" d="M410 900C650 760 600 600 850 500S1110 510 1270 270 1470 150 1640 100" />
+      <path class="hero-aurora-ribbon hero-aurora-ribbon--mist" stroke="url(#aurora-blue)" d="M720 1030C800 760 980 720 1060 540S1110 300 1320 180 1510 80 1660 0" />
+      <path class="hero-aurora-ribbon hero-aurora-ribbon--edge" stroke="url(#aurora-spectrum)" d="M410 900C650 760 600 600 850 500S1110 510 1270 270 1470 150 1640 100" />
     </svg>
     <div
       class="pointer-events-none absolute -bottom-48 left-1/3 h-96 w-[42rem] rounded-full bg-cyan-400/[.10] blur-[120px]">
@@ -1942,25 +1919,21 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
   </footer>
   <script>
 
-    // Reveal the engineering blueprint while the visitor explores the hero.
+    // Bring the aurora to life while the visitor explores the hero.
     (() => {
       const hero = document.querySelector("#hero");
       if (!hero) return;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let hideTimer = 0;
 
-      hero.querySelectorAll(".hero-blueprint-line").forEach((line, index) => {
-        line.style.animationDelay = `${index * 65}ms`;
-      });
-
       function reveal() {
         window.clearTimeout(hideTimer);
-        hero.classList.add("is-blueprint-active");
+        hero.classList.add("is-aurora-active");
       }
 
       function hideAfter(delay = 0) {
         window.clearTimeout(hideTimer);
-        hideTimer = window.setTimeout(() => hero.classList.remove("is-blueprint-active"), delay);
+        hideTimer = window.setTimeout(() => hero.classList.remove("is-aurora-active"), delay);
       }
 
       hero.addEventListener("pointerenter", event => {
