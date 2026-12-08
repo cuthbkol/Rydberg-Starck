@@ -2083,6 +2083,79 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       resize();
     })();
 
+    // Route the lower ecosystem circuits through card gaps so each trace meets the card edges.
+    (() => {
+      const section = document.querySelector("#services");
+      const field = section?.querySelector(".ecosystem-circuit-field");
+      const cards = [...(section?.querySelectorAll(".landing-service-card") || [])];
+      if (!section || !field || !cards.length) return;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const routes = document.createElementNS(svgNS, "g");
+      routes.setAttribute("aria-hidden", "true");
+      field.append(routes);
+
+      const layoutRect = (element) => {
+        let left = 0;
+        let top = 0;
+        let node = element;
+        while (node && node !== section) {
+          left += node.offsetLeft;
+          top += node.offsetTop;
+          node = node.offsetParent;
+        }
+        return { left, top, width: element.offsetWidth, height: element.offsetHeight };
+      };
+
+      const drawCardCircuits = () => {
+        const sectionWidth = section.clientWidth;
+        const sectionHeight = section.clientHeight;
+        if (!sectionWidth || !sectionHeight) return;
+        routes.replaceChildren();
+
+        const rows = [];
+        cards.map(layoutRect).sort((a, b) => a.top - b.top || a.left - b.left).forEach((card) => {
+          let row = rows.find((candidate) => Math.abs(candidate.top - card.top) < 20);
+          if (!row) rows.push(row = { top: card.top, cards: [] });
+          row.cards.push(card);
+        });
+
+        rows.forEach((row, rowIndex) => {
+          const y = ((row.top + row.cards[0].height * .46) / sectionHeight) * 1000;
+          const points = row.cards.sort((a, b) => a.left - b.left).map((card) => ({
+            left: (card.left / sectionWidth) * 1000,
+            right: ((card.left + card.width) / sectionWidth) * 1000
+          }));
+          const segments = [`M 0 ${y} H ${points[0].left}`];
+          points.forEach((point, index) => {
+            if (index < points.length - 1) {
+              const next = points[index + 1];
+              const bendX = (point.right + next.left) / 2;
+              const bendY = y + (rowIndex % 2 ? -8 : 8);
+              segments.push(`M ${point.right} ${y} H ${bendX} V ${bendY} H ${next.left} V ${y}`);
+            }
+          });
+          segments.push(`M ${points[points.length - 1].right} ${y} H 1000`);
+          const d = segments.join(" ");
+
+          const route = document.createElementNS(svgNS, "path");
+          route.setAttribute("class", "ecosystem-circuit-route");
+          route.setAttribute("d", d);
+          routes.append(route);
+
+          const signal = document.createElementNS(svgNS, "path");
+          signal.setAttribute("class", `ecosystem-circuit-signal${rowIndex % 2 ? " ecosystem-circuit-signal--warm" : ""}`);
+          signal.setAttribute("pathLength", "1000");
+          signal.setAttribute("d", d);
+          routes.append(signal);
+        });
+      };
+
+      drawCardCircuits();
+      window.addEventListener("resize", drawCardCircuits, { passive: true });
+      if ("ResizeObserver" in window) new ResizeObserver(drawCardCircuits).observe(section);
+    })();
+
     // Add the portfolio's lift and accent-light response to key landing cards.
     (() => {
       const cards = document.querySelectorAll("#services .landing-service-card, #purpose article, #team article, #landing-insights .group, #site-footer > div, #partners .partner-logo-set:first-child .logo-card");
