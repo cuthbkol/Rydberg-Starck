@@ -70,16 +70,16 @@
   to {
     stroke-dasharray: 1000 0;
     stroke-dashoffset: 0;
-    filter: drop-shadow(0 0 8px currentColor);
+    filter: drop-shadow(0 0 5px currentColor);
   }
 }
 
 @keyframes rsl-card-action-glow {
   to {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 72%, transparent),
-      0 0 24px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 48%, transparent),
-      0 0 48px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 26%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 52%, transparent),
+      0 0 18px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 30%, transparent),
+      0 0 36px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 16%, transparent);
   }
 }
 
@@ -159,15 +159,15 @@ html[data-theme="light"] .rsl-social-circuit-pulse {
 @media (prefers-reduced-motion: reduce) {
   .rsl-card-circuit { transition: none; }
   .rsl-circuit-card--info .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 0 transparent); }
-  .rsl-circuit-card--action .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 8px currentColor); }
+  .rsl-circuit-card--action .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 5px currentColor); }
   .rsl-circuit-card--action:hover,
   .rsl-circuit-card--action:focus-visible,
   .rsl-circuit-card--action:active {
     animation: none !important;
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 72%, transparent),
-      0 0 24px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 48%, transparent),
-      0 0 48px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 26%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 52%, transparent),
+      0 0 18px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 30%, transparent),
+      0 0 36px color-mix(in srgb, var(--rsl-circuit-color, #67e8f9) 16%, transparent);
   }
   .rsl-social-circuit-pulse circle { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; }
 }
