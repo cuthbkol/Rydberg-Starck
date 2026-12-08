@@ -1,4 +1,69 @@
 /* Shared compact navigation for the Rydberg Starck site. */
+.rsl-circuit-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.rsl-card-circuit {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  border-radius: inherit;
+  color: var(--rsl-circuit-color, #67e8f9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+
+.rsl-card-circuit rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-dasharray: 24 976;
+  stroke-dashoffset: 1000;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px currentColor);
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes rsl-card-signal-run {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rsl-circuit-card:hover > .rsl-card-circuit,
+  .rsl-circuit-card:focus-visible > .rsl-card-circuit {
+    opacity: 1;
+  }
+
+  .rsl-circuit-card:hover > .rsl-card-circuit rect,
+  .rsl-circuit-card:focus-visible > .rsl-card-circuit rect {
+    animation: rsl-card-signal-run 1.35s ease-out 1;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .rsl-circuit-card:active > .rsl-card-circuit {
+    opacity: 1;
+  }
+
+  .rsl-circuit-card:active > .rsl-card-circuit rect {
+    animation: rsl-card-signal-run 1.1s ease-out 1;
+  }
+}
+
+html[data-theme="light"] .rsl-card-circuit {
+  color: var(--rsl-circuit-color, #0e8285);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsl-card-circuit { transition: none; }
+  .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
+}
+
 .rsl-nav-row {
   position: relative;
   display: flex !important;

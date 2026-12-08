@@ -257,53 +257,9 @@
       transition: transform 260ms cubic-bezier(.2, .7, .2, 1), filter 260ms ease;
     }
 
-    .landing-service-card > :not(.service-circuit-pulse) {
+    .landing-service-card > :not(.rsl-card-circuit) {
       position: relative;
       z-index: 1;
-    }
-
-    .service-circuit-pulse {
-      position: absolute;
-      z-index: 0;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      color: #67e8f9;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .service-circuit-pulse rect {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.6;
-      stroke-dasharray: 24 976;
-      stroke-dashoffset: 1000;
-      stroke-linecap: round;
-      filter: drop-shadow(0 0 4px currentColor);
-      vector-effect: non-scaling-stroke;
-    }
-
-    @keyframes service-signal-run {
-      to { stroke-dashoffset: 0; }
-    }
-
-    #services .landing-service-card:nth-child(3) .service-circuit-pulse,
-    #services .landing-service-card:nth-child(4) .service-circuit-pulse {
-      color: #f58220;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .landing-service-card:hover .service-circuit-pulse,
-      .landing-service-card:focus-visible .service-circuit-pulse {
-        opacity: 1;
-      }
-
-      .landing-service-card:hover .service-circuit-pulse rect,
-      .landing-service-card:focus-visible .service-circuit-pulse rect {
-        animation: service-signal-run 1.35s ease-out 1;
-      }
     }
 
     .landing-service-card:hover > span[aria-hidden="true"] svg,
@@ -318,19 +274,11 @@
         filter: drop-shadow(0 0 7px rgba(103, 232, 249, .6));
       }
 
-      .landing-service-card:active .service-circuit-pulse {
-        opacity: 1;
-      }
-
-      .landing-service-card:active .service-circuit-pulse rect {
-        animation: service-signal-run 1.1s ease-out 1;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .landing-service-card > span[aria-hidden="true"] svg { transition: none; }
-      .ecosystem-circuit-signal,
-      .landing-service-card .service-circuit-pulse rect { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
+      .ecosystem-circuit-signal { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
     }
 
     #site-footer {
@@ -2161,23 +2109,6 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       const cards = document.querySelectorAll("#services .landing-service-card, #purpose article, #team article, #landing-insights .group, #site-footer > div, #partners .partner-logo-set:first-child .logo-card");
       cards.forEach(card => {
         card.classList.add("rsl-hover-card");
-        if (card.matches("#services .landing-service-card")) {
-          const pulse = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          pulse.setAttribute("viewBox", "0 0 100 100");
-          pulse.setAttribute("preserveAspectRatio", "none");
-          pulse.setAttribute("aria-hidden", "true");
-          pulse.setAttribute("focusable", "false");
-          pulse.classList.add("service-circuit-pulse");
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-          path.setAttribute("x", "1");
-          path.setAttribute("y", "1");
-          path.setAttribute("width", "98");
-          path.setAttribute("height", "98");
-          path.setAttribute("rx", "7");
-          path.setAttribute("pathLength", "1000");
-          pulse.append(path);
-          card.prepend(pulse);
-        }
         card.addEventListener("pointermove", event => {
           if (event.pointerType !== "mouse") return;
           const bounds = card.getBoundingClientRect();

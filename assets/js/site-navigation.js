@@ -104,3 +104,35 @@
     });
   });
 })();
+
+(() => {
+  const cards = document.querySelectorAll('article, a[class*="card"], button[class*="card"], [class*="-card"]');
+  const svgNS = 'http://www.w3.org/2000/svg';
+
+  cards.forEach((card) => {
+    if (card.dataset.rslCircuitReady === 'true') return;
+    card.dataset.rslCircuitReady = 'true';
+    card.classList.add('rsl-circuit-card');
+
+    const circuit = document.createElementNS(svgNS, 'svg');
+    circuit.setAttribute('viewBox', '0 0 100 100');
+    circuit.setAttribute('preserveAspectRatio', 'none');
+    circuit.setAttribute('aria-hidden', 'true');
+    circuit.setAttribute('focusable', 'false');
+    circuit.classList.add('rsl-card-circuit');
+
+    const trace = document.createElementNS(svgNS, 'rect');
+    trace.setAttribute('x', '1');
+    trace.setAttribute('y', '1');
+    trace.setAttribute('width', '98');
+    trace.setAttribute('height', '98');
+    trace.setAttribute('rx', '7');
+    trace.setAttribute('pathLength', '1000');
+    circuit.append(trace);
+    card.prepend(circuit);
+
+    if (card.matches('#services .landing-service-card:nth-child(3), #services .landing-service-card:nth-child(4)')) {
+      card.style.setProperty('--rsl-circuit-color', '#f58220');
+    }
+  });
+})();
