@@ -139,7 +139,7 @@
 
 (() => {
   const socials = document.querySelectorAll(
-    'a[aria-label*="facebook" i], a[aria-label*="linkedin" i], a[aria-label*="instagram" i], a[aria-label*="youtube" i], a[aria-label*=" on x" i]'
+    'a[aria-label*="facebook" i], a[aria-label*="linkedin" i], a[aria-label*="instagram" i], a[aria-label*="youtube" i], a[aria-label*=" on x" i], a[aria-label*="tiktok" i]'
   );
   const svgNS = 'http://www.w3.org/2000/svg';
 
