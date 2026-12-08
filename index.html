@@ -51,6 +51,7 @@
       color: #67e8f9;
       opacity: .66;
       overflow: visible;
+      transition: opacity 420ms ease;
     }
 
     html[data-theme="light"] .ecosystem-circuit-field {
@@ -71,21 +72,29 @@
     .ecosystem-circuit-signal {
       fill: none;
       stroke: currentColor;
-      stroke-dasharray: 12 988;
+      stroke-dasharray: 18 182;
       stroke-dashoffset: 1000;
       stroke-linecap: round;
       stroke-width: 2;
-      opacity: .9;
+      opacity: .78;
+      transition: opacity 420ms ease, stroke-width 420ms ease, filter 420ms ease;
       filter: drop-shadow(0 0 4px currentColor);
       vector-effect: non-scaling-stroke;
-      animation: circuit-signal-run 7.5s linear infinite;
+      animation: circuit-signal-run 10s linear infinite;
+    }
+
+    #services.is-circuit-engaged .ecosystem-circuit-field { opacity: .96; }
+    #services.is-circuit-engaged .ecosystem-circuit-signal {
+      opacity: 1;
+      stroke-width: 2.8;
+      filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor);
     }
 
     .ecosystem-circuit-signal--warm { color: #f58220; }
     html[data-theme="light"] .ecosystem-circuit-signal--warm { color: #c76313; }
 
     .ecosystem-circuit-signal:nth-of-type(4n) {
-      animation-duration: 9.5s;
+      animation-duration: 12s;
       animation-delay: -3.2s;
     }
 
@@ -105,7 +114,7 @@
     @media (prefers-reduced-motion: reduce) {
       .ecosystem-circuit-signal {
         animation: none;
-        stroke-dasharray: 100 900;
+        stroke-dasharray: 18 182;
         stroke-dashoffset: 0;
         opacity: .48;
       }
@@ -2072,6 +2081,27 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; if (visible) queue(); else { cancelAnimationFrame(raf); raf=0; } }).observe(section);
       else visible = true;
       resize();
+    })();
+
+    // Add the portfolio's lift and accent-light response to key landing cards.
+    // Let the Ecosystem routes answer pointer and touch input with brighter pulses.
+    (() => {
+      const section = document.querySelector("#services");
+      if (!section) return;
+      let releaseTimer = 0;
+      const activate = () => {
+        window.clearTimeout(releaseTimer);
+        section.classList.add("is-circuit-engaged");
+      };
+      const release = (delay = 0) => {
+        window.clearTimeout(releaseTimer);
+        releaseTimer = window.setTimeout(() => section.classList.remove("is-circuit-engaged"), delay);
+      };
+      section.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") activate(); }, { passive: true });
+      section.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") release(260); }, { passive: true });
+      section.addEventListener("pointerdown", event => { if (event.pointerType === "touch") activate(); }, { passive: true });
+      section.addEventListener("pointerup", event => { if (event.pointerType === "touch") release(1500); }, { passive: true });
+      section.addEventListener("pointercancel", () => release(0), { passive: true });
     })();
 
     // Add the portfolio's lift and accent-light response to key landing cards.
