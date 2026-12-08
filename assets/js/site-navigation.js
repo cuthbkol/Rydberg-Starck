@@ -113,6 +113,8 @@
     if (card.dataset.rslCircuitReady === 'true') return;
     card.dataset.rslCircuitReady = 'true';
     card.classList.add('rsl-circuit-card');
+    const isActionable = card.matches('a[href], button:not(:disabled), [role="button"], [tabindex]:not([tabindex="-1"])') || card.hasAttribute('onclick');
+    card.classList.add(isActionable ? 'rsl-circuit-card--action' : 'rsl-circuit-card--info');
 
     const circuit = document.createElementNS(svgNS, 'svg');
     circuit.setAttribute('viewBox', '0 0 100 100');
