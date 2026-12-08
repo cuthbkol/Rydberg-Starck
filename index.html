@@ -10,22 +10,22 @@
   <style>
     .hero-expertise-window {
       position: relative;
-      height: 82px;
+      height: 78px;
       padding-left: 16px;
       isolation: isolate;
     }
 
     .hero-expertise-track {
-      margin-top: -12px;
+      margin-top: 15px;
       font-size: clamp(1rem, 2.25vw, 1.9rem);
       transition: transform 700ms cubic-bezier(.22, 1, .36, 1);
       mask-image: linear-gradient(180deg, transparent, #000 17%, #000 83%, transparent);
     }
 
     .hero-expertise-item {
-      height: 58px;
+      height: 48px;
       white-space: nowrap;
-      opacity: .13;
+      opacity: .09;
       transition: opacity 500ms ease, text-shadow 500ms ease;
     }
 
@@ -51,7 +51,7 @@
       top: 15px;
       left: 0;
       width: 5px;
-      height: 14px;
+      height: 12px;
       border-radius: 999px;
       background: #67e8f9;
       box-shadow: 0 0 10px rgba(103, 232, 249, .9);
@@ -2211,7 +2211,7 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
     const expertiseTrack = document.querySelector("[data-expertise-track]");
     const expertiseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (expertiseTrack && !expertiseMotion.matches) {
-      const expertiseItemHeight = 58;
+      const expertiseItemHeight = 48;
       const expertiseCount = expertiseTrack.children.length - 1;
       let expertiseIndex = 0;
       window.setInterval(() => {
@@ -2221,7 +2221,7 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
         [...expertiseTrack.children].forEach((item, index) => {
           item.classList.toggle("is-active", index === expertiseIndex);
         });
-        const markerPosition = 19 * (expertiseIndex % 3);
+        const markerPosition = 18 * (expertiseIndex % 3);
         expertiseTrack.parentElement.style.setProperty("--ticker-marker-y", `${markerPosition}px`);
         if (expertiseIndex === expertiseCount) {
           window.setTimeout(() => {
