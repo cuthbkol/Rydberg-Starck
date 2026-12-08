@@ -59,7 +59,11 @@
 }
 
 @keyframes rsl-card-signal-run {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dasharray: 1000 0;
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 0 transparent);
+  }
 }
 
 @keyframes rsl-card-energize {
@@ -136,8 +140,8 @@ html[data-theme="light"] .rsl-social-circuit-pulse {
 
 @media (prefers-reduced-motion: reduce) {
   .rsl-card-circuit { transition: none; }
-  .rsl-circuit-card--info .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
-  .rsl-circuit-card--action .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; }
+  .rsl-circuit-card--info .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 0 transparent); }
+  .rsl-circuit-card--action .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 8px currentColor); }
   .rsl-social-circuit-pulse circle { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; }
 }
 
