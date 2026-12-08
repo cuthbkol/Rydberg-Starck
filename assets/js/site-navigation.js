@@ -11,6 +11,41 @@
 
     const themeToggle = nav.querySelector('#theme-toggle');
     const menuLinks = [...nav.querySelectorAll('a')].filter((link) => link !== logo);
+    const normalizePath = (path) => path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+    const currentPath = normalizePath(window.location.pathname);
+    menuLinks.forEach((link) => {
+      const target = new URL(link.href, window.location.href);
+      const isSectionLink = target.pathname === window.location.pathname && target.hash;
+      const isCurrent = isSectionLink
+        ? target.hash === window.location.hash
+        : normalizePath(target.pathname) === currentPath;
+      if (isCurrent) link.setAttribute('aria-current', 'page');
+      else if (link.getAttribute('aria-current') === 'page') link.removeAttribute('aria-current');
+    });
+
+    const featuredLink = menuLinks.find((link) => {
+      const target = new URL(link.href, window.location.href);
+      return target.pathname.endsWith('/digital-malawi.html');
+    });
+    if (featuredLink && !featuredLink.querySelector('.rsl-nav-circuit')) {
+      featuredLink.classList.add('rsl-nav-link--feature');
+      const circuit = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      circuit.setAttribute('viewBox', '0 0 100 100');
+      circuit.setAttribute('preserveAspectRatio', 'none');
+      circuit.setAttribute('aria-hidden', 'true');
+      circuit.setAttribute('focusable', 'false');
+      circuit.classList.add('rsl-nav-circuit');
+      const trace = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      trace.setAttribute('x', '1');
+      trace.setAttribute('y', '1');
+      trace.setAttribute('width', '98');
+      trace.setAttribute('height', '98');
+      trace.setAttribute('rx', '6');
+      trace.setAttribute('pathLength', '1000');
+      circuit.append(trace);
+      featuredLink.append(circuit);
+    }
+
     const drawer = document.createElement('div');
     const drawerId = `rsl-site-menu-${index + 1}`;
     drawer.className = 'rsl-nav-drawer';
