@@ -130,9 +130,9 @@
     .lab-hero {
       position: relative;
       isolation: isolate;
-      min-height: 620px;
+      min-height: 680px;
       border-bottom: 1px solid var(--lab-line);
-      background: radial-gradient(ellipse at 76% 45%, rgba(18, 107, 110, .28), transparent 42%), linear-gradient(110deg, var(--lab-bg) 5%, color-mix(in srgb, var(--lab-bg) 83%, #13484a) 100%)
+      background: radial-gradient(ellipse at 73% 48%, rgba(245, 130, 32, .12), transparent 35%), radial-gradient(ellipse at 88% 18%, rgba(18, 107, 110, .18), transparent 36%), linear-gradient(110deg, var(--lab-bg) 5%, color-mix(in srgb, var(--lab-bg) 83%, #13484a) 100%)
     }
 
     .lab-hero:before {
@@ -147,23 +147,27 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, .88fr) minmax(450px, 1.12fr);
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
       align-items: center;
       gap: 3rem;
       max-width: 1280px;
-      min-height: 620px;
+      min-height: 680px;
       margin: auto;
-      padding: 5rem 2rem
+      padding: 5.5rem 2rem
     }
 
     .hero-copy h1 {
-      max-width: 660px;
+      max-width: 700px;
       margin: 1.1rem 0 0;
-      font-size: clamp(3.2rem, 7vw, 6.7rem);
+      font-size: clamp(3.4rem, 5.7vw, 5.7rem);
       font-weight: 900;
-      letter-spacing: -.075em;
-      line-height: .91
+      letter-spacing: -.07em;
+      line-height: .98
     }
+
+    .hero-title-line { display: block; white-space: nowrap }
+
+    .hero-copy h1 .hero-title-line:first-child { color: var(--lab-text) }
 
     .hero-copy h1 span {
       display: block;
@@ -172,7 +176,7 @@
 
     .hero-copy>p {
       max-width: 560px;
-      margin: 1.6rem 0 0;
+      margin: 1.35rem 0 0;
       color: var(--lab-muted);
       font-size: 1.08rem;
       line-height: 1.8
@@ -212,16 +216,18 @@
     }
 
     .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.6rem;
-      margin-top: 2.6rem
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 2.2rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--lab-line)
     }
 
     .hero-stat strong {
       display: block;
       color: var(--lab-text);
-      font-size: .92rem
+      font-size: .84rem
     }
 
     .hero-stat span {
@@ -229,26 +235,26 @@
       margin-top: .3rem;
       color: var(--lab-muted);
       font-family: ui-monospace, monospace;
-      font-size: .66rem;
-      letter-spacing: .12em;
+      font-size: .61rem;
+      letter-spacing: .08em;
       text-transform: uppercase
     }
 
     .hero-visual {
       position: relative;
       display: grid;
-      min-height: 480px;
+      min-height: 500px;
       place-items: center
     }
 
     .globe {
       position: relative;
-      width: min(38vw, 440px);
+      width: min(34vw, 390px);
       aspect-ratio: 1;
-      border: 1px solid rgba(83, 221, 218, .48);
+      border: 1px solid rgba(245, 130, 32, .58);
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 31%, rgba(103, 223, 219, .46), rgba(23, 126, 129, .19) 23%, rgba(9, 51, 56, .72) 58%, rgba(2, 15, 19, .96) 79%);
-      box-shadow: inset -34px -20px 80px rgba(0, 0, 0, .58), 0 0 90px rgba(16, 170, 173, .2);
+      background: radial-gradient(circle at 34% 30%, rgba(245, 130, 32, .2), rgba(23, 75, 76, .22) 28%, rgba(8, 31, 34, .84) 66%, rgba(2, 15, 19, .98) 82%);
+      box-shadow: inset -42px -18px 76px rgba(0, 0, 0, .65), 0 0 70px rgba(245, 130, 32, .12);
       overflow: hidden
     }
 
@@ -261,12 +267,12 @@
     }
 
     .globe:before {
-      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(97, 218, 215, .21) 48px 49px, transparent 50px 60px), repeating-linear-gradient(90deg, transparent 0 48px, rgba(97, 218, 215, .19) 49px 50px, transparent 51px 64px);
+      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(245, 160, 82, .2) 48px 49px, transparent 50px 60px), repeating-linear-gradient(90deg, transparent 0 48px, rgba(245, 160, 82, .16) 49px 50px, transparent 51px 64px);
       mask-image: radial-gradient(ellipse, transparent 18%, #000 19%, #000 67%, transparent 68%)
     }
 
     .globe:after {
-      background: linear-gradient(105deg, transparent 48%, rgba(79, 215, 213, .16) 49%, transparent 50%), linear-gradient(0deg, transparent 48%, rgba(79, 215, 213, .14) 49%, transparent 50%);
+      background: linear-gradient(105deg, transparent 48%, rgba(245, 160, 82, .2) 49%, transparent 50%), linear-gradient(0deg, transparent 48%, rgba(245, 160, 82, .14) 49%, transparent 50%);
       opacity: .8
     }
 
@@ -275,26 +281,26 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: .6
+      opacity: .28
     }
 
     .globe-land path {
-      fill: rgba(85, 210, 194, .4);
-      stroke: rgba(139, 244, 222, .52);
+      fill: rgba(85, 210, 194, .22);
+      stroke: rgba(139, 244, 222, .35);
       stroke-width: 1
     }
 
     .globe-orbit {
       position: absolute;
       inset: 11% -14%;
-      border: 1px solid rgba(82, 218, 216, .43);
+      border: 1px solid rgba(245, 160, 82, .4);
       border-radius: 50%;
       transform: rotate(-19deg)
     }
 
     .globe-orbit.orbit-two {
       inset: 18% -8%;
-      border-color: rgba(82, 218, 216, .2);
+      border-color: rgba(245, 160, 82, .18);
       transform: rotate(57deg)
     }
 
@@ -305,7 +311,7 @@
       border: 2px solid #e1ffff;
       border-radius: 50%;
       background: var(--lab-accent);
-      box-shadow: 0 0 18px 6px rgba(66, 212, 208, .65);
+      box-shadow: 0 0 15px 4px rgba(245, 130, 32, .45);
       animation: pin-pulse 2.8s ease-in-out infinite
     }
 
@@ -351,13 +357,13 @@
     }
 
     .globe-label.label-top {
-      top: 12%;
-      right: 3%
+      top: 5%;
+      right: 2%
     }
 
     .globe-label.label-bottom {
-      bottom: 14%;
-      left: 1%
+      bottom: 15%;
+      left: 2%
     }
 
     .scan-line {
@@ -366,14 +372,14 @@
       left: 0;
       right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(98, 239, 231, .8), transparent);
-      box-shadow: 0 0 18px rgba(98, 239, 231, .8);
+      background: linear-gradient(90deg, transparent, rgba(255, 174, 86, .85), transparent);
+      box-shadow: 0 0 18px rgba(245, 130, 32, .6);
       animation: globe-scan 5s ease-in-out infinite
     }
 
     .hero-caption {
       position: absolute;
-      bottom: 1.3rem;
+      bottom: .25rem;
       left: 50%;
       transform: translateX(-50%);
       color: var(--lab-muted);
@@ -1380,7 +1386,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="lab-kicker">Starck Lab · Engineering &amp; drone technology</span>
-          <h1 id="lab-title">Build above.<span>See beyond.</span></h1>
+          <h1 id="lab-title"><span class="hero-title-line">Build above.</span><span class="hero-title-line">See beyond.</span></h1>
           <p>From aerial intelligence to connected devices, Starck Lab is where engineering ideas take shape, get tested
             and move closer to the real world.</p>
           <div class="hero-actions"><a class="lab-button primary" href="#eagles-eye">Explore the lab <span
@@ -1395,10 +1401,6 @@
         <div class="hero-visual" role="img"
           aria-label="A stylized globe with a drone flight path and connected observation points">
           <div class="globe">
-            <svg class="globe-land" viewBox="0 0 400 400" aria-hidden="true">
-              <path
-                d="M70 96l26-24 33 5 17 18-9 20-28 5-8 19-21-5-19-20zm57 58 26-5 12 17-9 23-1 37-15 27-12-19 3-28-14-21zm81-98 36-15 28 11 8 18 31 9 12 23-19 12-3 21-24 6-9 24-21 10-21-17-25-2-13-18 11-18-14-21 9-20zm48 126 19-8 27 10 23 25-8 24-19 4-13 22-18-8-6-24-17-14zm-82 84 17-7 16 16-7 26-17 19-14-12 2-21z" />
-            </svg>
             <div class="globe-orbit"></div>
             <div class="globe-orbit orbit-two"></div>
             <div class="scan-line"></div>
