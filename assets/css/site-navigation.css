@@ -133,6 +133,10 @@ html[data-theme="light"] .rsl-nav-drawer a[aria-current="page"] {
 @media (min-width: 1100px) {
   .rsl-menu-toggle { display: none !important; }
 
+  .rsl-nav-row > a:first-child { order: 1; }
+  .rsl-nav-drawer.is-desktop { order: 2; }
+  .rsl-nav-controls { order: 3; margin-left: 0; }
+
   .rsl-nav-drawer.is-desktop {
     position: static;
     display: flex !important;
