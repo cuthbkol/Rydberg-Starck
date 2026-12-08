@@ -29,6 +29,35 @@
   vector-effect: non-scaling-stroke;
 }
 
+.rsl-social-circuit {
+  position: relative;
+  isolation: isolate;
+}
+
+.rsl-social-circuit-pulse {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--rsl-circuit-color, #67e8f9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+
+.rsl-social-circuit-pulse circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-dasharray: 24 976;
+  stroke-dashoffset: 1000;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px currentColor);
+  vector-effect: non-scaling-stroke;
+}
+
 @keyframes rsl-card-signal-run {
   to { stroke-dashoffset: 0; }
 }
@@ -43,6 +72,16 @@
   .rsl-circuit-card:focus-visible > .rsl-card-circuit rect {
     animation: rsl-card-signal-run 1.35s ease-out 1;
   }
+
+  .rsl-social-circuit:hover > .rsl-social-circuit-pulse,
+  .rsl-social-circuit:focus-visible > .rsl-social-circuit-pulse {
+    opacity: 1;
+  }
+
+  .rsl-social-circuit:hover > .rsl-social-circuit-pulse circle,
+  .rsl-social-circuit:focus-visible > .rsl-social-circuit-pulse circle {
+    animation: rsl-card-signal-run 1.35s ease-out 1;
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -53,15 +92,28 @@
   .rsl-circuit-card:active > .rsl-card-circuit rect {
     animation: rsl-card-signal-run 1.1s ease-out 1;
   }
+
+  .rsl-social-circuit:active > .rsl-social-circuit-pulse {
+    opacity: 1;
+  }
+
+  .rsl-social-circuit:active > .rsl-social-circuit-pulse circle {
+    animation: rsl-card-signal-run 1.1s ease-out 1;
+  }
 }
 
 html[data-theme="light"] .rsl-card-circuit {
   color: var(--rsl-circuit-color, #0e8285);
 }
 
+html[data-theme="light"] .rsl-social-circuit-pulse {
+  color: var(--rsl-circuit-color, #0e8285);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rsl-card-circuit { transition: none; }
-  .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
+  .rsl-card-circuit rect,
+  .rsl-social-circuit-pulse circle { animation: none !important; stroke-dasharray: 110 890; stroke-dashoffset: 0; }
 }
 
 .rsl-nav-row {

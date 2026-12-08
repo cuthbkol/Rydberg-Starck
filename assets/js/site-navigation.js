@@ -136,3 +136,31 @@
     }
   });
 })();
+
+(() => {
+  const socials = document.querySelectorAll(
+    'a[aria-label*="facebook" i], a[aria-label*="linkedin" i], a[aria-label*="instagram" i], a[aria-label*="youtube" i], a[aria-label*=" on x" i]'
+  );
+  const svgNS = 'http://www.w3.org/2000/svg';
+
+  socials.forEach((link) => {
+    if (!link.querySelector('svg') || link.dataset.rslSocialCircuitReady === 'true') return;
+    link.dataset.rslSocialCircuitReady = 'true';
+    link.classList.add('rsl-social-circuit');
+
+    const circuit = document.createElementNS(svgNS, 'svg');
+    circuit.setAttribute('viewBox', '0 0 100 100');
+    circuit.setAttribute('preserveAspectRatio', 'none');
+    circuit.setAttribute('aria-hidden', 'true');
+    circuit.setAttribute('focusable', 'false');
+    circuit.classList.add('rsl-social-circuit-pulse');
+
+    const trace = document.createElementNS(svgNS, 'circle');
+    trace.setAttribute('cx', '50');
+    trace.setAttribute('cy', '50');
+    trace.setAttribute('r', '47');
+    trace.setAttribute('pathLength', '1000');
+    circuit.append(trace);
+    link.prepend(circuit);
+  });
+})();
