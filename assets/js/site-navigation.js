@@ -50,17 +50,36 @@
     row.append(drawer);
     nav.dataset.compactReady = 'true';
 
+    const desktopLayout = window.matchMedia('(min-width: 1100px)');
+    const syncLayout = () => {
+      const desktop = desktopLayout.matches;
+      button.hidden = desktop;
+      drawer.classList.toggle('is-desktop', desktop);
+      if (desktop) {
+        drawer.hidden = false;
+        drawer.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+      } else {
+        drawer.hidden = button.getAttribute('aria-expanded') !== 'true';
+      }
+    };
+    desktopLayout.addEventListener?.('change', syncLayout);
+    syncLayout();
+
     const closeMenu = (restoreFocus = false) => {
       button.setAttribute('aria-expanded', 'false');
       button.setAttribute('aria-label', 'Open site menu');
       drawer.classList.remove('is-open');
-      window.setTimeout(() => {
-        if (button.getAttribute('aria-expanded') === 'false') drawer.hidden = true;
-      }, 230);
+      if (!desktopLayout.matches) {
+        window.setTimeout(() => {
+          if (button.getAttribute('aria-expanded') === 'false') drawer.hidden = true;
+        }, 230);
+      }
       if (restoreFocus) button.focus();
     };
 
     button.addEventListener('click', () => {
+      if (desktopLayout.matches) return;
       const isOpen = button.getAttribute('aria-expanded') === 'true';
       if (isOpen) {
         closeMenu();

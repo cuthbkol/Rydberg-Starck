@@ -130,6 +130,39 @@ html[data-theme="light"] .rsl-nav-drawer a[aria-current="page"] {
   .rsl-nav-drawer a { transition-duration: .01ms; }
 }
 
+@media (min-width: 1100px) {
+  .rsl-menu-toggle { display: none !important; }
+
+  .rsl-nav-drawer.is-desktop {
+    position: static;
+    display: flex !important;
+    width: auto;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.15rem, .55vw, .7rem);
+    margin: 0 1rem 0 1.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    overflow: visible;
+    backdrop-filter: none;
+  }
+
+  .rsl-nav-drawer.is-desktop a {
+    flex: 0 0 auto;
+    padding: .55rem clamp(.35rem, .65vw, .75rem);
+    font-size: clamp(.76rem, .84vw, .9rem);
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .rsl-nav-drawer { background: transparent; box-shadow: none; }
+}
+
 @media (max-width: 520px) {
   .rsl-nav-row { gap: .45rem; }
 
