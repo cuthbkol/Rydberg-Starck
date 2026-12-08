@@ -10,53 +10,17 @@
   <style>
     .hero-expertise-window {
       position: relative;
-      height: 82px;
-      padding-left: 16px;
-      isolation: isolate;
+      height: 64px;
     }
 
     .hero-expertise-track {
-      margin-top: -12px;
-      font-size: clamp(1rem, 2.25vw, 1.9rem);
+      font-size: clamp(1.15rem, 2.4vw, 2rem);
       transition: transform 700ms cubic-bezier(.22, 1, .36, 1);
-      mask-image: linear-gradient(180deg, transparent, #000 17%, #000 83%, transparent);
     }
 
     .hero-expertise-item {
-      height: 58px;
+      height: 64px;
       white-space: nowrap;
-      opacity: .13;
-      transition: opacity 500ms ease, text-shadow 500ms ease;
-    }
-
-    .hero-expertise-item.is-active {
-      opacity: 1;
-      text-shadow: 0 0 24px rgba(6, 182, 212, .18);
-    }
-
-    .hero-expertise-window::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      top: 15px;
-      bottom: 15px;
-      left: 2px;
-      width: 1px;
-      background: linear-gradient(180deg, rgba(103, 232, 249, .08), rgba(103, 232, 249, .7), rgba(103, 232, 249, .08));
-    }
-
-    .hero-expertise-window .expertise-ticker-marker {
-      position: absolute;
-      z-index: 3;
-      top: 15px;
-      left: 0;
-      width: 5px;
-      height: 14px;
-      border-radius: 999px;
-      background: #67e8f9;
-      box-shadow: 0 0 10px rgba(103, 232, 249, .9);
-      transform: translateY(var(--ticker-marker-y, 0));
-      transition: transform 700ms cubic-bezier(.22, 1, .36, 1);
     }
 
     .site-nav {
@@ -427,15 +391,21 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .hero-expertise-track { font-size: clamp(.96rem, 4.7vw, 1.28rem); }
-      .hero-expertise-item { white-space: normal; }
+    .hero-expertise-window::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 76px;
+      height: 3px;
+      margin-top: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, rgba(6, 182, 212, 0));
+      box-shadow: 0 0 18px rgba(6, 182, 212, .65);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-expertise-track,
-      .hero-expertise-item,
-      .hero-expertise-window .expertise-ticker-marker {
+      .hero-expertise-track {
         transition: none;
       }
     }
@@ -1377,9 +1347,8 @@
       <div class="page-reveal text-white">
         <h1 class="mb-3 text-2xl font-semibold md:text-3xl">We are experts in</h1>
         <div class="hero-expertise-window overflow-hidden" aria-label="Our areas of expertise">
-          <span class="expertise-ticker-marker" aria-hidden="true"></span>
           <div class="hero-expertise-track font-bold leading-tight text-[#06B6D4]" data-expertise-track>
-            <div class="hero-expertise-item is-active flex items-center">Digital transformation</div>
+            <div class="hero-expertise-item flex items-center">Digital transformation</div>
             <div class="hero-expertise-item flex items-center">Custom software, apps &amp; websites</div>
             <div class="hero-expertise-item flex items-center">Enterprise systems &amp; fintech</div>
             <div class="hero-expertise-item flex items-center">Engineering solutions</div>
@@ -2211,26 +2180,17 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
     const expertiseTrack = document.querySelector("[data-expertise-track]");
     const expertiseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (expertiseTrack && !expertiseMotion.matches) {
-      const expertiseItemHeight = 58;
+      const expertiseItemHeight = 64;
       const expertiseCount = expertiseTrack.children.length - 1;
       let expertiseIndex = 0;
       window.setInterval(() => {
         expertiseIndex += 1;
         expertiseTrack.style.transition = "";
         expertiseTrack.style.transform = `translateY(-${expertiseIndex * expertiseItemHeight}px)`;
-        [...expertiseTrack.children].forEach((item, index) => {
-          item.classList.toggle("is-active", index === expertiseIndex);
-        });
-        const markerPosition = 19 * (expertiseIndex % 3);
-        expertiseTrack.parentElement.style.setProperty("--ticker-marker-y", `${markerPosition}px`);
         if (expertiseIndex === expertiseCount) {
           window.setTimeout(() => {
             expertiseTrack.style.transition = "none";
             expertiseTrack.style.transform = "translateY(0)";
-            [...expertiseTrack.children].forEach((item, index) => {
-              item.classList.toggle("is-active", index === 0);
-            });
-            expertiseTrack.parentElement.style.setProperty("--ticker-marker-y", "0px");
             expertiseIndex = 0;
           }, 740);
         }
