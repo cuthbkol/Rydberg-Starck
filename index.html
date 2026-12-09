@@ -597,23 +597,6 @@
     }
 
     .team-molecule-shell { position:relative;margin-top:2.5rem }
-    .team-floating-molecule { position:absolute;z-index:0;width:52px;height:52px;overflow:visible;color:rgba(139,231,239,.72);opacity:.76;pointer-events:none;animation:team-molecule-drift 17s ease-in-out infinite alternate }
-    .team-floating-molecule path { fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round }
-    .team-floating-molecule circle { fill:#092B2B;stroke:currentColor;stroke-width:1.8 }
-    .team-fusion-fragment { transform-box:fill-box;transform-origin:center;animation:team-molecule-fuse var(--fusion-duration,14s) ease-in-out var(--fusion-delay,0s) infinite }
-    .team-fusion-bond { stroke-dasharray:18 180;stroke-dashoffset:18;opacity:0;animation:team-molecule-bond-cycle var(--fusion-duration,14s) ease-in-out var(--fusion-delay,0s) infinite }
-    .team-floating-molecule--a { left:3%;top:4%;width:48px;height:48px;--fusion-duration:13s;--fusion-delay:-3s;animation-duration:16s;animation-delay:-5s }
-    .team-floating-molecule--b { left:47%;top:7%;width:42px;height:42px;--fusion-duration:17s;--fusion-delay:-11s;animation-duration:21s;animation-delay:-13s }
-    .team-floating-molecule--c { right:3%;top:18%;width:56px;height:56px;--fusion-duration:15s;--fusion-delay:-7s;animation-duration:19s;animation-delay:-8s }
-    .team-floating-molecule--d { left:2%;top:54%;width:42px;height:42px;--fusion-duration:19s;--fusion-delay:-16s;animation-duration:23s;animation-delay:-18s }
-    .team-floating-molecule--e { right:2%;top:58%;width:44px;height:44px;--fusion-duration:14s;--fusion-delay:-4s;animation-duration:18s;animation-delay:-10s }
-    .team-floating-molecule--f { left:25%;top:78%;width:40px;height:40px;--fusion-duration:18s;--fusion-delay:-13s;animation-duration:24s;animation-delay:-20s }
-    .team-floating-molecule--g { right:24%;top:82%;width:48px;height:48px;--fusion-duration:16s;--fusion-delay:-9s;animation-duration:20s;animation-delay:-14s }
-    .team-floating-molecule--h { left:75%;top:6%;width:38px;height:38px;--fusion-duration:20s;--fusion-delay:-17s;animation-duration:22s;animation-delay:-7s }
-    .team-floating-molecule--i { left:51%;top:94%;width:38px;height:38px;--fusion-duration:15s;--fusion-delay:-6s;animation-duration:25s;animation-delay:-16s }
-    @keyframes team-molecule-drift { 0% { transform:translate3d(0,0,0) rotate(-3deg) } 50% { transform:translate3d(6px,-8px,0) rotate(2deg) } 100% { transform:translate3d(-4px,5px,0) rotate(5deg) } }
-    @keyframes team-molecule-fuse { 0%,12%,88%,100% { transform:translate(8px,-3px) scale(.94) } 30%,68% { transform:translate(0,0) scale(1) } }
-    @keyframes team-molecule-bond-cycle { 0%,12%,88%,100% { opacity:0;stroke-dashoffset:18 } 30%,68% { opacity:.92;stroke-dashoffset:0 } }
     .team-molecule-grid { position:relative;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,190px);column-gap:1.25rem;row-gap:34px }
     #team .team-molecule-grid>article { width:clamp(145px,17vw,190px);aspect-ratio:1;min-width:0;min-height:0;justify-self:center;align-self:center;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:1rem;text-align:center;box-shadow:inset 0 0 28px rgba(103,232,249,.045) }
     #team .team-molecule-grid>article>div { flex-direction:column;align-items:center;gap:.45rem;text-align:center }
@@ -635,16 +618,6 @@
 
     @media(max-width:767px) {
       .team-molecule-grid { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,146px);column-gap:.75rem;row-gap:44px }
-      .team-floating-molecule { opacity:.36 }
-      .team-floating-molecule--a { left:2%;top:3%;width:25px;height:25px }
-      .team-floating-molecule--b { left:calc(50% - 14px);top:21%;width:28px;height:28px }
-      .team-floating-molecule--c { right:2%;top:12%;width:24px;height:24px }
-      .team-floating-molecule--d { left:calc(50% - 14px);top:49%;width:28px;height:28px }
-      .team-floating-molecule--e { right:1%;top:33%;width:24px;height:24px }
-      .team-floating-molecule--f { left:1%;top:64%;width:24px;height:24px }
-      .team-floating-molecule--g { left:calc(50% - 13px);right:auto;top:77%;width:26px;height:26px }
-      .team-floating-molecule--h { right:2%;left:auto;top:53%;width:23px;height:23px }
-      .team-floating-molecule--i { left:2%;top:43%;width:22px;height:22px }
       #team .team-molecule-grid>article { width:min(100%,140px);padding:.65rem }
       #team .team-molecule-grid>article>div>span { width:2.35rem;height:2.35rem;font-size:.8rem }
       #team .team-molecule-grid>article h3 { font-size:.76rem }
@@ -661,9 +634,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .team-floating-molecule,.team-fusion-fragment,.team-fusion-bond { animation:none }
-      .team-fusion-fragment { transform:none }
-      .team-fusion-bond { opacity:.85;stroke-dashoffset:0 }
     }
 
     #hero,
@@ -1633,15 +1603,6 @@
           operations to turn good ideas into useful work.</p>
       </div>
       <div class="team-molecule-shell">
-        <svg class="team-floating-molecule team-floating-molecule--a" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 22 25 31"/><g class="team-fusion-fragment"><path d="M39 31 49 20M39 31 50 42"/><circle cx="39" cy="31" r="4"/><circle cx="49" cy="20" r="3.5"/><circle cx="50" cy="42" r="3.5"/></g><path class="team-fusion-bond" d="M25 31 39 31"/><circle cx="12" cy="22" r="3.5"/><circle cx="25" cy="31" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--b" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M13 25 25 29"/><g class="team-fusion-fragment"><path d="M39 35 50 23M39 35 51 48"/><circle cx="39" cy="35" r="4"/><circle cx="50" cy="23" r="3.5"/><circle cx="51" cy="48" r="3.5"/></g><path class="team-fusion-bond" d="M25 29 39 35"/><circle cx="13" cy="25" r="3.5"/><circle cx="25" cy="29" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--c" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 41 26 34"/><g class="team-fusion-fragment"><path d="M40 29 49 18M40 29 52 39"/><circle cx="40" cy="29" r="4"/><circle cx="49" cy="18" r="3.5"/><circle cx="52" cy="39" r="3.5"/></g><path class="team-fusion-bond" d="M26 34 40 29"/><circle cx="14" cy="41" r="3.5"/><circle cx="26" cy="34" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--d" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 31 25 31"/><g class="team-fusion-fragment"><path d="M39 31 49 22M39 31 50 42"/><circle cx="39" cy="31" r="4"/><circle cx="49" cy="22" r="3.5"/><circle cx="50" cy="42" r="3.5"/></g><path class="team-fusion-bond" d="M25 31 39 31"/><circle cx="11" cy="31" r="3.5"/><circle cx="25" cy="31" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--e" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 21 26 30"/><g class="team-fusion-fragment"><path d="M40 34 52 25M40 34 50 48"/><circle cx="40" cy="34" r="4"/><circle cx="52" cy="25" r="3.5"/><circle cx="50" cy="48" r="3.5"/></g><path class="team-fusion-bond" d="M26 30 40 34"/><circle cx="14" cy="21" r="3.5"/><circle cx="26" cy="30" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--f" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 40 25 32"/><g class="team-fusion-fragment"><path d="M39 28 50 18M39 28 51 42"/><circle cx="39" cy="28" r="4"/><circle cx="50" cy="18" r="3.5"/><circle cx="51" cy="42" r="3.5"/></g><path class="team-fusion-bond" d="M25 32 39 28"/><circle cx="12" cy="40" r="3.5"/><circle cx="25" cy="32" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--g" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M13 24 26 32"/><g class="team-fusion-fragment"><path d="M40 32 52 21M40 32 51 45"/><circle cx="40" cy="32" r="4"/><circle cx="52" cy="21" r="3.5"/><circle cx="51" cy="45" r="3.5"/></g><path class="team-fusion-bond" d="M26 32 40 32"/><circle cx="13" cy="24" r="3.5"/><circle cx="26" cy="32" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--h" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 35 26 30"/><g class="team-fusion-fragment"><path d="M40 30 50 19M40 30 51 42"/><circle cx="40" cy="30" r="4"/><circle cx="50" cy="19" r="3.5"/><circle cx="51" cy="42" r="3.5"/></g><path class="team-fusion-bond" d="M26 30 40 30"/><circle cx="12" cy="35" r="3.5"/><circle cx="26" cy="30" r="4.2"/></svg>
-        <svg class="team-floating-molecule team-floating-molecule--i" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 25 25 33"/><g class="team-fusion-fragment"><path d="M39 34 50 22M39 34 51 46"/><circle cx="39" cy="34" r="4"/><circle cx="50" cy="22" r="3.5"/><circle cx="51" cy="46" r="3.5"/></g><path class="team-fusion-bond" d="M25 33 39 34"/><circle cx="14" cy="25" r="3.5"/><circle cx="25" cy="33" r="4.2"/></svg>
         <svg class="team-molecule-bonds team-molecule-bonds-desktop" viewBox="0 0 1000 638" preserveAspectRatio="none" aria-hidden="true">
           <path class="team-molecule-bond" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
           <path class="team-molecule-bond-core" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
