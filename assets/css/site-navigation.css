@@ -18,7 +18,8 @@
   transition: opacity .16s ease;
 }
 
-.rsl-card-circuit rect {
+.rsl-card-circuit rect,
+.rsl-card-circuit circle {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -104,12 +105,16 @@
   }
 
   .rsl-circuit-card--info:hover > .rsl-card-circuit rect,
-  .rsl-circuit-card--info:focus-visible > .rsl-card-circuit rect {
+  .rsl-circuit-card--info:hover > .rsl-card-circuit circle,
+  .rsl-circuit-card--info:focus-visible > .rsl-card-circuit rect,
+  .rsl-circuit-card--info:focus-visible > .rsl-card-circuit circle {
     animation: rsl-card-signal-run 1.35s ease-out 1 forwards;
   }
 
   .rsl-circuit-card--action:hover > .rsl-card-circuit rect,
-  .rsl-circuit-card--action:focus-visible > .rsl-card-circuit rect {
+  .rsl-circuit-card--action:hover > .rsl-card-circuit circle,
+  .rsl-circuit-card--action:focus-visible > .rsl-card-circuit rect,
+  .rsl-circuit-card--action:focus-visible > .rsl-card-circuit circle {
     animation: rsl-card-energize 1.35s ease-out 1 forwards;
   }
 
@@ -134,11 +139,13 @@
     opacity: 1;
   }
 
-  .rsl-circuit-card--info:active > .rsl-card-circuit rect {
+  .rsl-circuit-card--info:active > .rsl-card-circuit rect,
+  .rsl-circuit-card--info:active > .rsl-card-circuit circle {
     animation: rsl-card-signal-run 1.1s ease-out 1 forwards;
   }
 
-  .rsl-circuit-card--action:active > .rsl-card-circuit rect {
+  .rsl-circuit-card--action:active > .rsl-card-circuit rect,
+  .rsl-circuit-card--action:active > .rsl-card-circuit circle {
     animation: rsl-card-energize 1.1s ease-out 1 forwards;
   }
 
@@ -165,8 +172,10 @@ html[data-theme="light"] .rsl-social-circuit-pulse {
 
 @media (prefers-reduced-motion: reduce) {
   .rsl-card-circuit { transition: none; }
-  .rsl-circuit-card--info .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 0 transparent); }
-  .rsl-circuit-card--action .rsl-card-circuit rect { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 5px currentColor); }
+  .rsl-circuit-card--info .rsl-card-circuit rect,
+  .rsl-circuit-card--info .rsl-card-circuit circle { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 0 transparent); }
+  .rsl-circuit-card--action .rsl-card-circuit rect,
+  .rsl-circuit-card--action .rsl-card-circuit circle { animation: none !important; stroke-dasharray: 1000 0; stroke-dashoffset: 0; filter: drop-shadow(0 0 5px currentColor); }
   .rsl-circuit-card--action:hover,
   .rsl-circuit-card--action:focus-visible,
   .rsl-circuit-card--action:active {

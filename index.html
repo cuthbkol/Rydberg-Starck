@@ -597,8 +597,12 @@
     }
 
     .team-molecule-shell { position:relative;margin-top:2.5rem }
-    .team-molecule-grid { position:relative;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,118px);column-gap:1.25rem;row-gap:1.5rem }
-    #team .team-molecule-grid>article { min-width:0 }
+    .team-molecule-grid { position:relative;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,190px);column-gap:1.25rem;row-gap:34px }
+    #team .team-molecule-grid>article { width:clamp(145px,17vw,190px);aspect-ratio:1;min-width:0;min-height:0;justify-self:center;align-self:center;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:1rem;text-align:center;box-shadow:inset 0 0 28px rgba(103,232,249,.045) }
+    #team .team-molecule-grid>article>div { flex-direction:column;align-items:center;gap:.45rem;text-align:center }
+    #team .team-molecule-grid>article>div>span { width:3rem;height:3rem }
+    #team .team-molecule-grid>article h3 { font-size:.9rem;line-height:1.12 }
+    #team .team-molecule-grid>article p { font-size:.74rem;line-height:1.2 }
     #team .team-molecule-grid>article:nth-child(1) { grid-column:2/span 2;grid-row:1 }
     #team .team-molecule-grid>article:nth-child(2) { grid-column:6/span 2;grid-row:1 }
     #team .team-molecule-grid>article:nth-child(3) { grid-column:1/span 2;grid-row:2 }
@@ -613,7 +617,11 @@
     .team-molecule-bonds-mobile { display:none }
 
     @media(max-width:767px) {
-      .team-molecule-grid { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,132px);column-gap:.75rem;row-gap:1rem }
+      .team-molecule-grid { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,146px);column-gap:.75rem;row-gap:44px }
+      #team .team-molecule-grid>article { width:min(100%,140px);padding:.65rem }
+      #team .team-molecule-grid>article>div>span { width:2.35rem;height:2.35rem;font-size:.8rem }
+      #team .team-molecule-grid>article h3 { font-size:.76rem }
+      #team .team-molecule-grid>article p { font-size:.65rem }
       #team .team-molecule-grid>article:nth-child(1) { grid-column:1;grid-row:1 }
       #team .team-molecule-grid>article:nth-child(2) { grid-column:2;grid-row:1 }
       #team .team-molecule-grid>article:nth-child(3) { grid-column:2;grid-row:2 }
@@ -1592,15 +1600,15 @@
           operations to turn good ideas into useful work.</p>
       </div>
       <div class="team-molecule-shell">
-        <svg class="team-molecule-bonds team-molecule-bonds-desktop" viewBox="0 0 1000 402" preserveAspectRatio="none" aria-hidden="true">
-          <path class="team-molecule-bond" d="M193 118L172 142M351 118L395 142M649 118L605 142M807 118L828 142M178 260L188 284M606 260L649 284M822 260L776 284" />
-          <path class="team-molecule-bond-core" d="M193 118L172 142M351 118L395 142M649 118L605 142M807 118L828 142M178 260L188 284M606 260L649 284M822 260L776 284" />
-          <g class="team-molecule-joints"><circle cx="193" cy="118" r="3.2"/><circle cx="172" cy="142" r="3.2"/><circle cx="351" cy="118" r="3.2"/><circle cx="395" cy="142" r="3.2"/><circle cx="649" cy="118" r="3.2"/><circle cx="605" cy="142" r="3.2"/><circle cx="807" cy="118" r="3.2"/><circle cx="828" cy="142" r="3.2"/><circle cx="178" cy="260" r="3.2"/><circle cx="188" cy="284" r="3.2"/><circle cx="606" cy="260" r="3.2"/><circle cx="649" cy="284" r="3.2"/><circle cx="822" cy="260" r="3.2"/><circle cx="776" cy="284" r="3.2"/></g>
+        <svg class="team-molecule-bonds team-molecule-bonds-desktop" viewBox="0 0 1000 638" preserveAspectRatio="none" aria-hidden="true">
+          <path class="team-molecule-bond" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
+          <path class="team-molecule-bond-core" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
+          <g class="team-molecule-joints"><circle cx="206" cy="165" r="3.2"/><circle cx="158" cy="249" r="3.2"/><circle cx="306" cy="148" r="3.2"/><circle cx="440" cy="266" r="3.2"/><circle cx="694" cy="148" r="3.2"/><circle cx="560" cy="266" r="3.2"/><circle cx="794" cy="165" r="3.2"/><circle cx="842" cy="249" r="3.2"/><circle cx="158" cy="389" r="3.2"/><circle cx="206" cy="473" r="3.2"/><circle cx="560" cy="372" r="3.2"/><circle cx="694" cy="490" r="3.2"/><circle cx="842" cy="389" r="3.2"/><circle cx="794" cy="473" r="3.2"/></g>
         </svg>
-        <svg class="team-molecule-bonds team-molecule-bonds-mobile" viewBox="0 0 400 576" preserveAspectRatio="none" aria-hidden="true">
-          <path class="team-molecule-bond" d="M189 132L211 148M303 132L303 148M211 132L189 148M96 280L96 296M207 277L193 283M303 280L303 296M303 412L303 444M180 412L220 444" />
-          <path class="team-molecule-bond-core" d="M189 132L211 148M303 132L303 148M211 132L189 148M96 280L96 296M207 277L193 283M303 280L303 296M303 412L303 444M180 412L220 444" />
-          <g class="team-molecule-joints"><circle cx="189" cy="132" r="3.2"/><circle cx="211" cy="148" r="3.2"/><circle cx="303" cy="132" r="3.2"/><circle cx="303" cy="148" r="3.2"/><circle cx="211" cy="132" r="3.2"/><circle cx="189" cy="148" r="3.2"/><circle cx="96" cy="280" r="3.2"/><circle cx="96" cy="296" r="3.2"/><circle cx="207" cy="277" r="3.2"/><circle cx="193" cy="283" r="3.2"/><circle cx="303" cy="280" r="3.2"/><circle cx="303" cy="296" r="3.2"/><circle cx="303" cy="412" r="3.2"/><circle cx="303" cy="444" r="3.2"/><circle cx="180" cy="412" r="3.2"/><circle cx="220" cy="444" r="3.2"/></g>
+        <svg class="team-molecule-bonds team-molecule-bonds-mobile" viewBox="0 0 400 716" preserveAspectRatio="none" aria-hidden="true">
+          <path class="team-molecule-bond" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
+          <path class="team-molecule-bond-core" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
+          <g class="team-molecule-joints"><circle cx="156.6" cy="126.8" r="3.2"/><circle cx="243.4" cy="209.2" r="3.2"/><circle cx="300" cy="143" r="3.2"/><circle cx="300" cy="193" r="3.2"/><circle cx="243.4" cy="126.8" r="3.2"/><circle cx="156.6" cy="209.2" r="3.2"/><circle cx="100" cy="341" r="3.2"/><circle cx="100" cy="375" r="3.2"/><circle cx="300" cy="341" r="3.2"/><circle cx="300" cy="375" r="3.2"/><circle cx="156.6" cy="506.8" r="3.2"/><circle cx="243.4" cy="589.2" r="3.2"/></g>
         </svg>
         <div class="team-molecule-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <article

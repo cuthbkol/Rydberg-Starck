@@ -135,12 +135,19 @@
     circuit.setAttribute('focusable', 'false');
     circuit.classList.add('rsl-card-circuit');
 
-    const trace = document.createElementNS(svgNS, 'rect');
-    trace.setAttribute('x', '1');
-    trace.setAttribute('y', '1');
-    trace.setAttribute('width', '98');
-    trace.setAttribute('height', '98');
-    trace.setAttribute('rx', '7');
+    const isStaffCard = Boolean(card.closest('#team'));
+    const trace = document.createElementNS(svgNS, isStaffCard ? 'circle' : 'rect');
+    if (isStaffCard) {
+      trace.setAttribute('cx', '50');
+      trace.setAttribute('cy', '50');
+      trace.setAttribute('r', '47');
+    } else {
+      trace.setAttribute('x', '1');
+      trace.setAttribute('y', '1');
+      trace.setAttribute('width', '98');
+      trace.setAttribute('height', '98');
+      trace.setAttribute('rx', '7');
+    }
     trace.setAttribute('pathLength', '1000');
     circuit.append(trace);
     card.prepend(circuit);
