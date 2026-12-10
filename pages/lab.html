@@ -948,9 +948,7 @@
       background-repeat: no-repeat
     }
 
-    html[data-theme="light"] .lab-hero {
-      background-image: linear-gradient(90deg, rgba(242, 247, 247, .94) 0%, rgba(242, 247, 247, .82) 36%, rgba(242, 247, 247, .48) 72%, rgba(242, 247, 247, .28) 100%), linear-gradient(0deg, rgba(242, 247, 247, .48), rgba(242, 247, 247, .08) 48%, rgba(242, 247, 247, .36)), url("../assets/Images/drone-flying-hero.jpg")
-    }
+    html[data-theme="light"] .lab-hero { --lab-bg:#071518; --lab-panel:#0c2022; --lab-panel-2:#10282a; --lab-line:rgba(255,190,125,.2); --lab-text:#effafa; --lab-muted:#acc2c3; --lab-accent:#F58220; --lab-accent-2:#FBAB32; }
 
     @media(max-width:900px) {
       .lab-hero { background-position: center 56% }
@@ -989,42 +987,6 @@
 
     .globe-pin {
       box-shadow: 0 0 18px 6px rgba(245, 130, 32, .62)
-    }
-
-    html[data-theme="light"] .globe {
-      border-color: rgba(171, 98, 32, .78);
-      background: radial-gradient(circle at 32% 27%, #f7fbef 0%, #d9ebe2 25%, #9fc9bd 56%, #4d8580 82%, #285b5e 100%);
-      box-shadow: inset -34px -20px 66px rgba(9, 40, 42, .3), 0 16px 48px rgba(14, 48, 48, .2)
-    }
-
-    html[data-theme="light"] .globe:before {
-      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(183, 99, 31, .34) 48px 49px, transparent 50px 60px), repeating-linear-gradient(90deg, transparent 0 48px, rgba(183, 99, 31, .3) 49px 50px, transparent 51px 64px)
-    }
-
-    html[data-theme="light"] .globe:after {
-      background: linear-gradient(105deg, transparent 48%, rgba(183, 99, 31, .34) 49%, transparent 50%), linear-gradient(0deg, transparent 48%, rgba(183, 99, 31, .24) 49%, transparent 50%);
-      opacity: .9
-    }
-
-    html[data-theme="light"] .globe-land { opacity: .88 }
-
-    html[data-theme="light"] .globe-land path {
-      fill: rgba(18, 93, 93, .76);
-      stroke: rgba(7, 55, 58, .88)
-    }
-
-    html[data-theme="light"] .globe-orbit { border-color: rgba(162, 91, 36, .62) }
-    html[data-theme="light"] .globe-orbit.orbit-two { border-color: rgba(162, 91, 36, .38) }
-
-    html[data-theme="light"] .globe-pin {
-      border-color: #fff;
-      box-shadow: 0 0 12px 3px rgba(201, 103, 30, .46)
-    }
-
-    html[data-theme="light"] .globe-label {
-      border-color: rgba(18, 68, 70, .32);
-      background: rgba(248, 252, 250, .94);
-      box-shadow: 0 10px 26px rgba(8, 39, 40, .16)
     }
 
     .scan-line {
