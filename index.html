@@ -609,12 +609,13 @@
     #team .team-molecule-grid>article:nth-child(3) { grid-column:1/span 2;grid-row:2 }
     #team .team-molecule-grid>article:nth-child(4) { grid-column:4/span 2;grid-row:2 }
     #team .team-molecule-grid>article:nth-child(5) { grid-column:7/span 2;grid-row:2 }
-    #team .team-molecule-grid>article:nth-child(6) { grid-column:2/span 2;grid-row:3 }
-    #team .team-molecule-grid>article:nth-child(7) { grid-column:6/span 2;grid-row:3 }
+    #team .team-molecule-grid>article:nth-child(6) { grid-column:6/span 2;grid-row:3 }
+    #team .team-molecule-grid>article:nth-child(7) { grid-column:2/span 2;grid-row:3 }
     .team-molecule-bonds { position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible }
     .team-molecule-bond { fill:none;stroke:rgba(103,232,249,.3);stroke-width:2.2;stroke-linecap:round }
     .team-molecule-bond-core { fill:none;stroke:rgba(179,247,250,.32);stroke-width:.8;stroke-linecap:round }
     .team-molecule-joint { fill:#67e8f9;stroke:#092b2b;stroke-width:1.5;filter:drop-shadow(0 0 4px rgba(103,232,249,.42)) }
+    html:not([data-theme="light"]) #team .team-molecule-joints { display:none }
     .team-molecule-bonds-mobile { display:none }
 
     @media(max-width:767px) {
@@ -628,8 +629,8 @@
       #team .team-molecule-grid>article:nth-child(3) { grid-column:2;grid-row:2 }
       #team .team-molecule-grid>article:nth-child(4) { grid-column:1;grid-row:2 }
       #team .team-molecule-grid>article:nth-child(5) { grid-column:1;grid-row:3 }
-      #team .team-molecule-grid>article:nth-child(6) { grid-column:2;grid-row:3 }
-      #team .team-molecule-grid>article:nth-child(7) { grid-column:2;grid-row:4 }
+      #team .team-molecule-grid>article:nth-child(6) { grid-column:2;grid-row:4 }
+      #team .team-molecule-grid>article:nth-child(7) { grid-column:2;grid-row:3 }
       .team-molecule-bonds-desktop { display:none }
       .team-molecule-bonds-mobile { display:block }
     }
