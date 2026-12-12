@@ -57,6 +57,57 @@
     .about-list li { display:flex; gap:.75rem; border:1px solid transparent; border-radius:.75rem; padding:.7rem .65rem; color:var(--about-text); font-size:.88rem; line-height:1.5; transition:border-color .2s,background .2s; }
     .about-list li:hover { border-color:var(--about-line); background:rgba(103,232,249,.06); }
     .about-list li span { color:var(--about-accent); }
+    .about-snapshot { display:grid; gap:.85rem; margin-top:1.25rem; }
+    .about-snapshot div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-top:1px solid var(--about-line); padding-top:.8rem; }
+    .about-snapshot dt { color:var(--about-muted); font-size:.78rem; }
+    .about-snapshot dd { margin:0; color:var(--about-text); font-size:.82rem; font-weight:750; text-align:right; }
+    .about-timeline { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); background:#092B2B; color:#effafa; }
+    html[data-theme="light"] .about-timeline { background:#dfeceb; color:#10282a; }
+    .about-section-heading { max-width:760px; margin-bottom:2rem; }
+    .about-section-heading h2 { margin:.65rem 0 0; font-size:clamp(1.9rem,3.5vw,3rem); font-weight:850; letter-spacing:-.05em; line-height:1.05; }
+    .about-section-heading p { margin:.8rem 0 0; color:var(--about-muted); line-height:1.7; }
+    html[data-theme="light"] .about-section-heading p { color:#49666a; }
+    .about-timeline-inner { display:grid; max-width:1280px; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(2rem,5vw,5rem); margin:0 auto; }
+    .about-timeline-inner .about-section-heading { max-width:none; margin:0; }
+    .about-timeline-grid { display:grid; grid-template-columns:repeat(2,minmax(0,260px)); gap:.8rem; }
+    .about-milestone { position:relative; display:flex; aspect-ratio:1; flex-direction:column; justify-content:flex-start; overflow:hidden; border:1px solid rgba(160,205,207,.2); border-radius:1rem; background:rgba(255,255,255,.035); padding:1.2rem; backdrop-filter:blur(14px); }
+    .about-milestone:before { position:absolute; top:0; left:1.2rem; width:3rem; height:2px; background:linear-gradient(90deg,#67e8f9,transparent); content:""; }
+    .about-milestone time { display:block; color:#67e8f9; font-family:ui-monospace,monospace; font-size:clamp(1.9rem,3vw,2.5rem); font-weight:850; letter-spacing:-.06em; line-height:1; }
+    .about-milestone h3 { margin:.7rem 0 .3rem; font-size:.98rem; font-weight:800; }
+    .about-milestone p { margin:0; color:#adc2c4; font-size:.82rem; line-height:1.5; }
+    html[data-theme="light"] .about-milestone { border-color:rgba(18,98,98,.2); background:rgba(255,255,255,.64); }
+    html[data-theme="light"] .about-milestone time { color:#0e8285; }
+    html[data-theme="light"] .about-milestone p { color:#49666a; }
+    .about-guidance { --about-bg:#071918; --about-panel:rgba(255,255,255,.055); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#c0d0d1; --about-accent:#67e8f9; position:relative; isolation:isolate; overflow:hidden; color:var(--about-text); background-color:#126262; background-image:linear-gradient(90deg,rgba(7,25,24,.78),rgba(18,98,98,.68)),linear-gradient(135deg,rgba(28,160,162,.3),rgba(18,98,98,.24)),url("../assets/Images/about-guiding-principles-bg.jpg"); background-blend-mode:normal,screen,multiply; background-size:auto,auto,cover; background-position:center,center,center 48%; }
+    html[data-theme="light"] .about-guidance { color:var(--about-text); }
+    .about-purpose,.about-principles { background:transparent; }
+    .about-purpose { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); }
+    .about-purpose-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .about-purpose-card { position:relative; min-height:220px; overflow:hidden; border:1px solid var(--about-line); border-radius:1.25rem; background:var(--about-panel); padding:clamp(1.5rem,3vw,2.25rem); backdrop-filter:blur(14px); }
+    .about-purpose-card small { color:var(--about-accent); font-family:ui-monospace,monospace; font-size:.67rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .about-purpose-card h3 { margin:1rem 0 .65rem; font-size:1.35rem; font-weight:850; letter-spacing:-.03em; }
+    .about-purpose-card p { max-width:58ch; margin:0; color:var(--about-muted); line-height:1.75; }
+    .about-values { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.7rem; margin-top:1.5rem; }
+    .about-value { border:1px solid var(--about-line); border-radius:.9rem; background:rgba(7,25,24,.3); padding:1rem; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .about-value span { display:block; color:var(--about-accent); font-family:ui-monospace,monospace; font-size:.63rem; font-weight:800; letter-spacing:.12em; }
+    .about-value h3 { margin:.65rem 0 .3rem; font-size:.9rem; font-weight:800; }
+    .about-value p { margin:0; color:var(--about-muted); font-size:.76rem; line-height:1.55; }
+    .about-principles { padding:4.5rem max(1.5rem,calc((100% - 1280px)/2)); }
+    .about-principles-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+    .about-principle { min-height:165px; border:1px solid var(--about-line); border-radius:1rem; background:rgba(7,25,24,.3); padding:1.1rem; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .about-principle small { color:var(--about-accent); font-family:ui-monospace,monospace; font-size:.65rem; font-weight:800; letter-spacing:.14em; }
+    .about-principle h3 { margin:.75rem 0 .35rem; font-size:.96rem; font-weight:800; }
+    .about-principle p { margin:0; color:var(--about-muted); font-size:.8rem; line-height:1.55; }
+    .about-impact { padding:4rem max(1.5rem,calc((100% - 1280px)/2)); background:#092B2B; color:#effafa; }
+    html[data-theme="light"] .about-impact { background:#dfeceb; color:#10282a; }
+    .about-impact-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.8rem; }
+    .about-impact-item { border:1px solid rgba(160,205,207,.2); border-radius:1rem; background:rgba(255,255,255,.035); padding:1.15rem; }
+    .about-impact-item strong { display:block; color:#67e8f9; font-size:clamp(1.45rem,2.4vw,2rem); font-weight:900; letter-spacing:-.04em; }
+    .about-impact-item span { display:block; margin-top:.35rem; color:#adc2c4; font-size:.76rem; line-height:1.45; }
+    html[data-theme="light"] .about-impact-item { border-color:rgba(18,98,98,.2); background:rgba(255,255,255,.65); }
+    html[data-theme="light"] .about-impact-item strong { color:#0e8285; }
+    html[data-theme="light"] .about-impact-item span { color:#49666a; }
+    html[data-theme="light"] .about-impact .about-path-arrow { color:#0e8285; }
     .about-next { width:100%; margin:0; padding:5rem max(1.5rem,calc((100% - 1280px)/2)) 6rem; background:#092B2B; }
     html[data-theme="light"] .about-hero { --about-bg:#071518; --about-panel:rgba(255,255,255,.035); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#adc2c4; --about-accent:#67e8f9; }
     html[data-theme="light"] .about-hero .about-copy h1 { color:#fff; }
@@ -82,8 +133,9 @@
     .about-footer a:hover { color:#67e8f9; }
     html[data-theme="light"] .about-footer { border-color:rgba(18,98,98,.16); background:#eef6f7; color:#49666a; }
     html[data-theme="light"] .about-footer a { color:#10282a; }
-    @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-paths { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } }
+    @media(max-width:1000px) { .about-timeline-inner { grid-template-columns:1fr; gap:1.5rem; } }
+    @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-paths { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-values { grid-template-columns:repeat(3,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-impact-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-timeline,.about-purpose,.about-impact,.about-principles { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-timeline-grid { grid-template-columns:minmax(0,260px); justify-content:center; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
@@ -105,23 +157,88 @@
         <div class="about-copy">
           <span class="about-kicker">Rydberg Starck Limited · Blantyre, Malawi</span>
           <h1 id="about-title">About <span>Rydberg Starck.</span></h1>
-          <p>Technology, engineering, and creativity for practical impact.</p>
+          <p>We bring technology, engineering, and creative thinking together to solve practical problems, grow local capability, and widen access to opportunity.</p>
           <div class="about-actions"><a class="about-button about-button--primary" href="contact.html">Talk to our team <span aria-hidden="true">↗</span></a></div>
         </div>
-        <aside class="about-panel" aria-label="About our work">
-          <div class="about-panel-head"><h2>What we do</h2><span>Our work / 04</span></div>
-          <p>Rydberg Starck Limited is a Malawi-based technology and engineering company. We develop digital solutions and build technical capability through training, applied research, and consultancy. Our work connects people and organizations with tools that solve real problems.</p>
-          <ul class="about-list">
-            <li><span aria-hidden="true">✦</span><span>Digital technology and software</span></li>
-            <li><span aria-hidden="true">✦</span><span>Technical and digital skills development</span></li>
-            <li><span aria-hidden="true">✦</span><span>Research, engineering, and prototyping</span></li>
-            <li><span aria-hidden="true">✦</span><span>Consultancy and business support</span></li>
-          </ul>
+        <aside class="about-panel" aria-label="Company at a glance">
+          <div class="about-panel-head"><h2>Company at a glance</h2><span>Blantyre / Malawi</span></div>
+          <p>Rydberg Starck Limited is a Malawi-registered private technology and engineering company, building solutions and skills for people, organizations, and communities.</p>
+          <dl class="about-snapshot">
+            <div><dt>Established</dt><dd>27 May 2022</dd></div>
+            <div><dt>Operations began</dt><dd>January 2023</dd></div>
+            <div><dt>Registered under</dt><dd>Companies Act No. 15 of 2013</dd></div>
+          </dl>
         </aside>
       </div>
     </section>
+    <section class="about-timeline" aria-labelledby="about-timeline-title">
+      <div class="about-timeline-inner">
+        <div class="about-section-heading">
+          <span class="about-kicker">Our beginnings</span>
+          <h2 id="about-timeline-title">Built with purpose. Growing through action.</h2>
+          <p>From formal establishment to active operations, Rydberg Starck has grown around a practical idea: technology should create useful possibilities for people.</p>
+        </div>
+        <div class="about-timeline-grid">
+          <article class="about-milestone"><time datetime="2022-05-27">2022</time><h3>Company established</h3><p>Rydberg Starck Limited was established in Malawi on 27 May 2022.</p></article>
+          <article class="about-milestone"><time datetime="2023-01">2023</time><h3>Operations began</h3><p>Operations began in January 2023, bringing digital solutions, engineering, training, and community work into practice.</p></article>
+        </div>
+      </div>
+    </section>
+    <div class="about-guidance">
+    <section class="about-purpose" aria-labelledby="about-purpose-title">
+      <div class="about-section-heading">
+        <span class="about-kicker">What guides us</span>
+        <h2 id="about-purpose-title">Technology that opens possibilities.</h2>
+        <p>Our vision and mission connect the work we do today with the future we want to help build.</p>
+      </div>
+      <div class="about-purpose-grid">
+        <article class="about-purpose-card"><small>Our vision</small><h3>A more empowered, tech-savvy community</h3><p>To be a catalyst for technological transformation, supporting an empowered community and sustainable development in Malawi and beyond.</p></article>
+        <article class="about-purpose-card"><small>Our mission</small><h3>Simplify life and work through technology</h3><p>We use digital technology, engineering, and creative practice to develop solutions that improve everyday life and contribute to lasting social impact.</p></article>
+      </div>
+      <div class="about-values" aria-label="Our core values">
+        <article class="about-value"><span>01 / CREATE</span><h3>Innovation</h3><p>Make room for new ideas and useful solutions.</p></article>
+        <article class="about-value"><span>02 / DELIVER</span><h3>Excellence</h3><p>Bring care and high standards to the work.</p></article>
+        <article class="about-value"><span>03 / ENABLE</span><h3>Empowerment</h3><p>Help people build confidence and capability.</p></article>
+        <article class="about-value"><span>04 / SUSTAIN</span><h3>Sustainability</h3><p>Consider long-term social and environmental value.</p></article>
+        <article class="about-value"><span>05 / CONNECT</span><h3>Collaboration</h3><p>Work with others toward shared outcomes.</p></article>
+        <article class="about-value"><span>06 / CONTRIBUTE</span><h3>Community</h3><p>Keep local needs and opportunity in view.</p></article>
+      </div>
+    </section>
+    <section class="about-principles" aria-labelledby="about-principles-title">
+      <div class="about-section-heading">
+        <span class="about-kicker">How we work</span>
+        <h2 id="about-principles-title">Better work is built together.</h2>
+        <p>We’re committed to practical habits that help teams stay aligned, keep learning, and adapt as needs change.</p>
+      </div>
+      <div class="about-principles-grid">
+        <article class="about-principle"><small>01 / CONNECT</small><h3>Work across teams</h3><p>Share project updates, make knowledge easy to find, and build collaboration between units.</p></article>
+        <article class="about-principle"><small>02 / MEASURE</small><h3>Make progress clear</h3><p>Use meaningful measures and feedback to understand results and identify what can improve.</p></article>
+        <article class="about-principle"><small>03 / LEARN</small><h3>Keep developing</h3><p>Support relevant training and share useful lessons across the team.</p></article>
+        <article class="about-principle"><small>04 / EQUIP</small><h3>Resource responsibly</h3><p>Review tools, capacity, and workload so people can do good work sustainably.</p></article>
+        <article class="about-principle"><small>05 / CREATE</small><h3>Encourage initiative</h3><p>Make space for people to propose ideas and take ownership of improvements.</p></article>
+        <article class="about-principle"><small>06 / RECOGNIZE</small><h3>Value contributions</h3><p>Recognize meaningful work and strengthen trust and morale within teams.</p></article>
+        <article class="about-principle"><small>07 / LISTEN</small><h3>Close the feedback loop</h3><p>Invite honest feedback, respond to it, and make follow-through visible.</p></article>
+        <article class="about-principle"><small>08 / ADAPT</small><h3>Stay responsive</h3><p>Review priorities as technology, markets, and community needs evolve.</p></article>
+      </div>
+    </section>
+    </div>
+    <section class="about-impact" aria-labelledby="about-impact-title">
+      <div class="about-section-heading">
+        <span class="about-kicker">Digital Malawi Project</span>
+        <h2 id="about-impact-title">Learning that reaches people.</h2>
+        <p>Our community work puts practical digital skills and entrepreneurship within reach. Explore the project for more about the programs and results.</p>
+      </div>
+      <div class="about-impact-grid">
+        <div class="about-impact-item"><strong>1,500+</strong><span>People reached</span></div>
+        <div class="about-impact-item"><strong>635</strong><span>Digital skills participants</span></div>
+        <div class="about-impact-item"><strong>857</strong><span>ICT literacy participants</span></div>
+        <div class="about-impact-item"><strong>219</strong><span>Entrepreneurs trained</span></div>
+        <div class="about-impact-item"><strong>57%</strong><span>Female participation</span></div>
+      </div>
+      <a class="about-path-arrow mt-6 inline-flex" href="digital-malawi.html">Explore the Digital Malawi Project <span aria-hidden="true">↗</span></a>
+    </section>
     <section class="about-next" aria-labelledby="about-next-title">
-      <div class="about-next-head"><div><span class="about-kicker">Explore the ecosystem</span><h2 id="about-next-title">Explore more</h2></div><p>Choose a path and learn how we turn ideas into practical next steps.</p></div>
+      <div class="about-next-head"><div><span class="about-kicker">Our work in practice</span><h2 id="about-next-title">How we put ideas to work</h2></div><p>Explore the services and programs where our technology, skills, research, and advisory work come together.</p></div>
       <div class="about-paths">
         <a class="about-path-card" href="digital-solutions.html"><small>01 / Digital</small><h3>Digital Technology Solutions</h3><p>Practical software and digital platforms designed around the way your organization works.</p><span class="about-path-arrow">Explore solutions ↗</span></a>
         <a class="about-path-card" href="training.html"><small>02 / Catalyst</small><h3>Training and Skills Development</h3><p>Build confidence with practical digital and technical skills.</p><span class="about-path-arrow">Discover Catalyst ↗</span></a>
