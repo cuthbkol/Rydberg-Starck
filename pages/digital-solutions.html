@@ -17,7 +17,15 @@
       background-size: 64px 64px;
       mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,.7) 58%, transparent 100%);
     }
-    .hero-console { box-shadow: 0 35px 110px rgba(0,0,0,.42), 0 0 0 1px rgba(34,211,238,.12); }
+    .hero-console { border-color:rgba(160,205,207,.24);background:rgba(13,32,35,.58);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);box-shadow:0 35px 110px rgba(0,0,0,.42),0 0 0 1px rgba(34,211,238,.12); }
+    .signal-node-card { background:#0b1a1d; }
+    .digital-solutions-hero { position:relative;isolation:isolate;overflow:hidden;background:#071518; }
+    .digital-solutions-hero-image { position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.9;filter:saturate(.72) contrast(1.08); }
+    .digital-solutions-hero:before { position:absolute;z-index:-1;inset:0;background-image:linear-gradient(90deg,rgba(7,21,24,.82) 0%,rgba(7,21,24,.66) 48%,rgba(7,21,24,.58) 100%),linear-gradient(rgba(111,220,219,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,220,219,.035) 1px,transparent 1px);background-size:auto,62px 62px,62px 62px;content:"";mask-image:linear-gradient(90deg,transparent,#000 18%,#000 90%,transparent); }
+    .digital-solutions-circuit { position:absolute;z-index:0;inset:0;width:100%;height:100%;color:#67e8f9;opacity:.24;pointer-events:none; }
+    .digital-solutions-circuit path { fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke; }
+    .digital-solutions-circuit circle { fill:#071518;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke; }
+    .digital-solutions-hero-content { position:relative;z-index:1; }
     .icam-device { border: 1px solid rgba(160,220,225,.2); border-radius: 1.5rem 1.5rem .6rem .6rem; padding: .7rem .7rem .85rem; background: linear-gradient(145deg,#24383b,#0b1719 55%,#1b292b); box-shadow: 0 35px 90px rgba(0,0,0,.42),0 0 0 1px rgba(103,232,249,.08); }
     .icam-screen { overflow:hidden; border:1px solid rgba(255,255,255,.14); border-radius:.9rem; background:#fff; }
     .icam-browser-bar { min-height:3.1rem; display:flex; align-items:center; gap:.65rem; border-bottom:1px solid #dce5e7; background:#f5f8f9; padding:.55rem .8rem; }
@@ -147,6 +155,7 @@
     html[data-theme="light"] .theme-switch-track{background:#0e8285}
     html[data-theme="light"] .theme-switch-track span{transform:translateX(.85rem)}
     html[data-theme="light"] #icam-showcase{border-color:#d4e1e2;background:#eaf2f3}
+    html:not([data-theme="light"]):not([data-theme="mixed"]) #icam-showcase{background-color:#092B2B}
     html[data-theme="light"] #starck-erp-showcase{border-color:#d4e1e2;background:#f4f8f8}
     html[data-theme="light"] #solution-range{border-color:#d4e1e2;background:#eef5f6}
     html[data-theme="light"] main>section:nth-of-type(5){border-color:#d4e1e2;background:#f4f8f8}
@@ -254,12 +263,14 @@
   </header>
 
   <main>
-    <!-- A systems-led hero: the interface is built in HTML/CSS, with no stock-photo dependency. -->
-    <section class="theme-panel--dark relative isolate overflow-hidden border-b border-white/10 bg-[#071518]">
+    <!-- Image-led hero with the same dark overlay and circuit treatment as the Contact page. -->
+    <section class="digital-solutions-hero theme-panel--dark relative isolate overflow-hidden border-b border-white/10 bg-[#071518]">
+      <img class="digital-solutions-hero-image" src="../assets/Images/digital-solutions-hero.jpg" alt="" aria-hidden="true">
+      <svg class="digital-solutions-circuit" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 150h165v88h170v82h135M1440 132h-176v100h-136v74h-148M420 0v95h92v104h110M1100 700V575h-96v-92H860M0 575h190v-78h150v-68h105M1440 530h-185v-84h-140v-68h-110"/><circle cx="470" cy="320" r="4"/><circle cx="980" cy="306" r="4"/><circle cx="622" cy="199" r="4"/><circle cx="860" cy="483" r="4"/><circle cx="445" cy="429" r="4"/><circle cx="1005" cy="575" r="4"/></svg>
       <div class="blueprint-grid pointer-events-none absolute inset-0 -z-10"></div>
       <div class="pointer-events-none absolute -right-40 top-0 -z-10 h-[580px] w-[780px] rounded-full bg-cyan-400/10 blur-[130px]"></div>
       <div class="pointer-events-none absolute -left-60 bottom-0 -z-10 h-80 w-[680px] rounded-full bg-[#F58220]/[.08] blur-[120px]"></div>
-      <div class="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:px-8 lg:pb-28 lg:pt-24">
+      <div class="digital-solutions-hero-content mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:px-8 lg:pb-28 lg:pt-24">
         <div class="reveal max-w-2xl">
           <p class="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.24em] text-cyan-200"><span class="h-px w-8 bg-cyan-300"></span> Digital Technology Solutions <span class="text-white/35">/</span> Malawi</p>
           <h1 class="text-5xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">Technology that makes <span class="bg-gradient-to-r from-cyan-200 via-cyan-400 to-[#1ca0a2] bg-clip-text text-transparent">work move.</span></h1>
@@ -279,7 +290,7 @@
           <div class="hero-console relative overflow-hidden rounded-[1.75rem] border border-cyan-100/15 bg-[#0a2024]/95">
             <div class="console-scan pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-transparent via-cyan-300/[.09] to-transparent"></div>
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
-              <div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl border border-cyan-200/20 bg-cyan-200/10 text-sm font-black text-cyan-200">RS</span><div><p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Rydberg Starck</p><p class="text-sm font-bold">Digital systems studio</p></div></div>
+              <div class="flex items-center gap-3"><img src="../assets/Images/frmt-logo-icon.png" alt="Rydberg Starck logo icon" class="size-9 shrink-0 object-contain"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Rydberg Starck</p><p class="text-sm font-bold">Digital systems studio</p></div></div>
               <span class="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[.07] px-3 py-1.5 text-[.68rem] font-bold uppercase tracking-widest text-emerald-200"><span class="size-1.5 rounded-full bg-emerald-300"></span> Built with purpose</span>
             </div>
             <div class="grid gap-0 md:grid-cols-[180px_1fr]">
@@ -302,9 +313,9 @@
                     <path class="signal-flow" d="M101 78H206M354 78H458M280 111V151" fill="none" stroke="rgba(103,232,249,.45)" stroke-width="1.5"></path>
                   </svg>
                   <div class="relative grid grid-cols-3 items-center gap-2 sm:gap-4">
-                    <div class="rounded-xl border border-white/10 bg-white/[.035] p-3 text-center sm:p-4"><span class="text-[.6rem] font-bold uppercase tracking-[.16em] text-white/35">Understand</span><p class="mt-2 text-xs font-bold sm:text-sm">People &amp; needs</p></div>
+                    <div class="signal-node-card rounded-xl border border-white/10 bg-white/[.035] p-3 text-center sm:p-4"><span class="text-[.6rem] font-bold uppercase tracking-[.16em] text-white/35">Understand</span><p class="mt-2 text-xs font-bold sm:text-sm">People &amp; needs</p></div>
                     <div class="rounded-xl border border-cyan-200/35 bg-cyan-200/[.09] p-3 text-center shadow-[0_0_35px_rgba(34,211,238,.08)] sm:p-4"><span class="text-[.6rem] font-bold uppercase tracking-[.16em] text-cyan-100/60">Design + build</span><p class="mt-2 text-xs font-black text-cyan-100 sm:text-sm">Digital system</p></div>
-                    <div class="rounded-xl border border-white/10 bg-white/[.035] p-3 text-center sm:p-4"><span class="text-[.6rem] font-bold uppercase tracking-[.16em] text-white/35">Deliver</span><p class="mt-2 text-xs font-bold sm:text-sm">Useful outcomes</p></div>
+                    <div class="signal-node-card rounded-xl border border-white/10 bg-white/[.035] p-3 text-center sm:p-4"><span class="text-[.6rem] font-bold uppercase tracking-[.16em] text-white/35">Deliver</span><p class="mt-2 text-xs font-bold sm:text-sm">Useful outcomes</p></div>
                   </div>
                   <div class="relative mt-7 grid grid-cols-3 gap-2 border-t border-white/[.07] pt-4 text-center font-mono text-[.57rem] uppercase tracking-wider text-white/35 sm:text-[.65rem]">
                     <span id="console-tag-1">Workflow tools</span><span id="console-tag-2">Web + mobile</span><span id="console-tag-3">Insights</span>
