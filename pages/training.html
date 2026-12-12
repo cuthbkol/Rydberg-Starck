@@ -60,12 +60,6 @@
     .has-catalyst-reveal .catalyst-reveal.is-visible{opacity:1;transform:none}
     .program-card{min-height:100%}.program-card>span:nth-child(2){line-height:1.2}
     @media(prefers-reduced-motion:reduce){.catalyst-reveal,.has-catalyst-reveal .catalyst-reveal,.has-catalyst-reveal .catalyst-reveal.is-visible{opacity:1;transform:none;transition:none}}
-    #catalyst-stories:fullscreen{box-sizing:border-box;width:100vw;height:100vh;padding:clamp(1rem,3vw,3rem);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at top,#12383b,#071518 68%);border:0;border-radius:0}
-    #catalyst-stories:fullscreen figure{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:center}
-    #catalyst-stories:fullscreen #catalyst-story-slide{flex:1;min-height:0;max-height:calc(100vh - 12rem);aspect-ratio:auto}
-    #catalyst-story-progress{transform:scaleX(0);transform-origin:left}
-    #catalyst-story-progress.is-running{animation:catalyst-story-timer 7s linear forwards}
-    @keyframes catalyst-story-timer{to{transform:scaleX(1)}}
     #catalyst-hero{position:relative;isolation:isolate;min-height:690px;background:radial-gradient(ellipse at 82% 30%,rgba(18,98,98,.24),transparent 42%),radial-gradient(ellipse at 18% 82%,rgba(103,232,249,.08),transparent 35%),#071518;color:#effafa}
     #catalyst-hero>img{z-index:-2;opacity:.9;filter:saturate(.72) contrast(1.08)}
     #catalyst-hero:before{position:absolute;z-index:-1;inset:0;background-image:linear-gradient(90deg,rgba(7,21,24,.82) 0%,rgba(7,21,24,.66) 48%,rgba(7,21,24,.58) 100%),linear-gradient(rgba(111,220,219,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,220,219,.035) 1px,transparent 1px);background-size:auto,62px 62px,62px 62px;content:"";mask-image:linear-gradient(90deg,transparent,#000 18%,#000 90%,transparent)}
@@ -88,10 +82,8 @@
     .catalyst-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.35rem}
     .catalyst-hero-stats strong{display:block;color:#67e8f9;font-family:ui-monospace,monospace;font-size:1.7rem}
     .catalyst-hero-stats span{display:block;margin-top:.25rem;color:#adc2c4;font-size:.75rem;line-height:1.4}
-    #catalyst-stories{background:#092B2B}
-    html[data-theme="light"] #catalyst-stories{background:#dfeceb;color:#10282a}
-    html[data-theme="light"] #catalyst-stories h2,html[data-theme="light"] #catalyst-stories>div>div>p:last-child{color:#10282a}
-    html[data-theme="light"] #catalyst-stories .text-white\/70{color:#49666a}
+    #programs{width:100%;max-width:none;box-sizing:border-box;padding:4rem max(1.5rem,calc((100% - 1280px)/2));background:#092B2B}
+    html[data-theme="light"] #programs{background:#dfeceb}
     @media(max-width:900px){.catalyst-hero-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:2.5rem}}
     @media(max-width:680px){#catalyst-hero,.catalyst-hero-layout{min-height:0}.catalyst-hero-layout{width:min(100% - 2rem,1280px);grid-template-columns:1fr;gap:2rem;padding:6.2rem 0 3.5rem}.catalyst-hero-copy h1{font-size:clamp(3.2rem,14vw,5rem)}.catalyst-hero-panel{border-radius:1rem}}
     html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
@@ -159,31 +151,6 @@
         </aside>
       </div>
     </section>
-
-    <section id="catalyst-stories" class="relative isolate overflow-hidden border-y border-cyan-300/15 bg-[#071518] text-white">
-      <div class="catalyst-grid pointer-events-none absolute inset-0 -z-10 opacity-70"></div>
-      <div class="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        <div class="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
-          <div><p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">Catalyst · Program stories</p><h2 class="mt-3 text-3xl font-black sm:text-4xl">Learning that moves the future forward.</h2></div>
-          <p class="max-w-2xl leading-relaxed text-white/70">Explore the work in motion, starting with Starck Flight Academy and the Kalibu Academy Drone Club. Each album offers a quick look at the learners, teams and communities building Malawi’s digital future.</p>
-        </div>
-        <div class="mt-7 flex flex-wrap gap-2" role="group" aria-label="Choose a Catalyst photo collection">
-          <button type="button" data-catalyst-album="flight" aria-pressed="true" class="catalyst-album rounded-full border border-cyan-300 bg-cyan-300 px-4 py-2 text-sm font-bold text-[#071518] transition">Starck Flight Academy</button>
-          <button type="button" data-catalyst-album="kids" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">Kids Coding</button>
-          <button type="button" data-catalyst-album="youth" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">Digital Malawi · Youth Skills</button>
-          <button type="button" data-catalyst-album="mass" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">ICT Mass Literacy</button>
-          <button type="button" data-catalyst-album="egenco" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">EGENCO Corporate Training</button>
-          <button type="button" data-catalyst-album="ictam" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">ICTAM Awards</button>
-          <button type="button" data-catalyst-album="girls" aria-pressed="false" class="catalyst-album rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-cyan-300/50">Girls in ICT</button>
-        </div>
-        <p id="catalyst-story-album-label" class="mt-4 font-mono text-xs font-bold uppercase tracking-[.16em] text-cyan-200">Starck Flight Academy / Kalibu Academy Drone Club</p>
-        <div id="catalyst-story-carousel" class="mt-3 overflow-hidden rounded-3xl border border-white/10 bg-white/[.04] shadow-[0_25px_80px_rgba(0,0,0,.35)]" aria-label="Catalyst photo slideshow">
-          <figure><div class="relative"><img id="catalyst-story-slide" src="../assets/Images/catalyst-gallery/starck-flight-academy-kalibu-01.jpg" alt="Kalibu Academy students gather around a drone during a Starck Flight Academy session" class="aspect-[16/10] max-h-[620px] w-full object-contain sm:aspect-[16/9]" decoding="async"><div class="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-white/15"><span id="catalyst-story-progress" class="block h-full w-full bg-gradient-to-r from-cyan-300 via-[#1ca0a2] to-[#F58220]"></span></div></div><figcaption id="catalyst-story-caption" class="border-t border-white/10 px-5 py-3 text-sm text-white/75" aria-live="polite"></figcaption></figure>
-          <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6"><div class="flex gap-2"><button id="catalyst-story-prev" type="button" aria-label="Previous Catalyst photo" class="rounded-full border border-white/20 px-4 py-2 font-bold hover:bg-white/10">← <span class="hidden sm:inline">Previous</span></button><button id="catalyst-story-next" type="button" aria-label="Next Catalyst photo" class="rounded-full border border-white/20 px-4 py-2 font-bold hover:bg-white/10"><span class="hidden sm:inline">Next</span> →</button></div><p id="catalyst-story-count" class="text-sm text-white/60" aria-live="polite"></p><div class="flex gap-2"><button id="catalyst-story-play" type="button" aria-pressed="false" class="rounded-full bg-cyan-300 px-4 py-2 font-bold text-[#071518] hover:bg-cyan-200">Play slideshow</button><button id="catalyst-story-fullscreen" type="button" aria-label="Enter full screen" class="rounded-full border border-white/20 px-4 py-2 font-bold hover:bg-white/10">⛶ <span class="hidden sm:inline">Full screen</span></button></div></div>
-        </div>
-      </div>
-    </section>
-
     <section id="programs" class="mx-auto max-w-7xl px-6 py-16 sm:py-20">
       <div class="max-w-3xl">
         <p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">Our programs</p>
@@ -462,74 +429,7 @@
     });
     showPhoto();
   </script>
-  <script>
-    (()=>{
-      const root="../assets/Images/catalyst-gallery/";
-      const albums={
-        flight:{label:"Starck Flight Academy / Kalibu Academy Drone Club",photos:[
-          ["starck-flight-academy-kalibu-01.jpg","Kalibu Academy learners gather around a drone during a Starck Flight Academy session."],
-          ["starck-flight-academy-kalibu-02.jpg","Students get hands-on guidance with the drone and its controller."],
-          ["starck-flight-academy-kalibu-03.jpg","Learners take part in a practical drone activity on the school grounds."],
-          ["starck-flight-academy-kalibu-04.jpg","A drone takes flight above the Kalibu Academy grounds."],
-          ["starck-flight-academy-kalibu-05.jpg","The flight academy group comes together after a learning session."],
-          ["starck-flight-academy-kalibu-06.jpg","Young participants share a moment from their drone technology experience."]]},
-        kids:{label:"Catalyst / Kids Coding",photos:[
-          ["kids-coding-01.jpg","The coding club space is ready for a new round of hands-on learning."],
-          ["kids-coding-02.jpg","Young learners explore coding activities together."],
-          ["kids-coding-03.jpg","A student works through a coding challenge at the computer."],
-          ["kids-coding-04.jpg","Club members practice their digital skills at a workstation."],
-          ["kids-coding-05.jpg","Learners build confidence as they use computers together."],
-          ["kids-coding-06.jpg","A coding club participant works through an activity on screen."]]},
-        youth:{label:"Digital Malawi Project / Youth Digital Skills",photos:[
-          ["digital-malawi-youth-skills-01.jpg","Participants build practical computer skills during a Digital Malawi Project session."],
-          ["digital-malawi-youth-skills-02.jpg","A learner practices digital skills on a laptop."],
-          ["digital-malawi-youth-skills-03.jpg","A facilitator guides a classroom learning session."],
-          ["digital-malawi-youth-skills-04.jpg","Learners and facilitators gather after a Digital Malawi training."]]},
-        mass:{label:"Catalyst / ICT Mass Literacy",photos:[
-          ["ict-mass-literacy-01.jpg","Community members take part in an outdoor ICT Mass Literacy session."],
-          ["ict-mass-literacy-02.jpg","Participants follow a practical lesson together under the shade."],
-          ["ict-mass-literacy-03.jpg","A facilitator leads a community learning session."],
-          ["ict-mass-literacy-04.jpg","A participant receives one-to-one support during a digital skills activity."]]},
-        egenco:{label:"Catalyst / EGENCO Corporate ICT Training",photos:[
-          ["egenco-corporate-training-01.jpg","An EGENCO team member practices digital skills at a laptop."],
-          ["egenco-corporate-training-02.jpg","A participant works through a computer-based task."],
-          ["egenco-corporate-training-03.jpg","A trainer presents a practical ICT lesson to EGENCO staff."],
-          ["egenco-corporate-training-04.jpg","EGENCO participants mark a milestone during their training."],
-          ["egenco-corporate-training-05.jpg","The EGENCO training cohort gathers after a learning session."]]},
-        ictam:{label:"Catalyst / ICTAM Innovation Awards",photos:[
-          ["ictam-awards-01.jpg","Rydberg Starck representatives attend the ICTAM Innovation Awards."],
-          ["ictam-awards-02.jpg","The team celebrates a moment at the ICTAM awards ceremony."],
-          ["ictam-awards-03.jpg","Award recipients and guests gather on stage at the ICTAM event."]]},
-        girls:{label:"Catalyst / Girls in ICT",photos:[
-          ["girls-ict-community.jpg","Learners and facilitators gather for Girls in ICT."],
-          ["girls-ict-learning-session.jpg","Participants follow a learning session together."],
-          ["girls-ict-workshop-presentation.jpg","A facilitator shares practical ideas with learners."],
-          ["girls-ict-training-venue.jpg","A room prepared for a day of digital skills learning."],
-          ["girls-ict-panel.jpg","Learners and guests take part in a discussion."],
-          ["girls-ict-facilitator.jpg","A speaker shares her perspective with the group."],
-          ["girls-ict-participant-voice.jpg","A participant contributes during the session."],
-          ["girls-ict-recognition-01.jpg","Celebrating a learner’s progress."],
-          ["girls-ict-recognition-02.jpg","A moment of recognition at the Girls in ICT event."],
-          ["girls-ict-recognition-03.jpg","A learner receives recognition for her achievement."],
-          ["girls-ict-cohort.jpg","Participants and facilitators celebrate the program."]]}
-      };
-      const carousel=document.getElementById("catalyst-story-carousel"),image=document.getElementById("catalyst-story-slide"),caption=document.getElementById("catalyst-story-caption"),count=document.getElementById("catalyst-story-count"),progress=document.getElementById("catalyst-story-progress"),play=document.getElementById("catalyst-story-play"),full=document.getElementById("catalyst-story-fullscreen"),albumLabel=document.getElementById("catalyst-story-album-label");
-      if(!carousel)return;let active="flight",index=0,playing=false,timer;
-      const photos=()=>albums[active].photos;
-      const resetProgress=()=>{progress.classList.remove("is-running");progress.style.animation="none";void progress.offsetWidth;progress.style.animation="";if(playing)progress.classList.add("is-running")};
-      const draw=()=>{const [file,label]=photos()[index];image.src=root+file;image.alt=label;caption.textContent=label;albumLabel.textContent=albums[active].label;count.textContent=`${String(index+1).padStart(2,"0")} / ${String(photos().length).padStart(2,"0")}`;resetProgress()};
-      const schedule=()=>{clearTimeout(timer);if(playing)timer=setTimeout(()=>{index=(index+1)%photos().length;draw();schedule()},7000)};
-      const setPlaying=value=>{playing=value;play.textContent=value?"Pause slideshow":"Play slideshow";play.setAttribute("aria-pressed",String(value));schedule();resetProgress()};
-      document.querySelectorAll("[data-catalyst-album]").forEach(button=>button.addEventListener("click",()=>{active=button.dataset.catalystAlbum;index=0;document.querySelectorAll("[data-catalyst-album]").forEach(b=>{const selected=b===button;b.setAttribute("aria-pressed",String(selected));b.classList.toggle("border-cyan-300",selected);b.classList.toggle("bg-cyan-300",selected);b.classList.toggle("text-[#071518]",selected);b.classList.toggle("border-white/15",!selected);b.classList.toggle("bg-white/5",!selected);b.classList.toggle("text-white",!selected)});draw();schedule()}));
-      document.getElementById("catalyst-story-prev").addEventListener("click",()=>{index=(index-1+photos().length)%photos().length;draw();schedule()});
-      document.getElementById("catalyst-story-next").addEventListener("click",()=>{index=(index+1)%photos().length;draw();schedule()});
-      play.addEventListener("click",()=>setPlaying(!playing));
-      full.addEventListener("click",async()=>{try{if(document.fullscreenElement===carousel)await document.exitFullscreen();else await carousel.requestFullscreen()}catch(_){full.title="Full screen is unavailable here"}});
-      document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false)});
-      draw();
-    })();
-  </script>
-  <script defer src="../assets/js/site-navigation.js?v=20261209-nav-uniform"></script>
+  <script defer src="../assets/js/site-navigation.js?v=20261212-home-services"></script>
 </body>
 </html>
 

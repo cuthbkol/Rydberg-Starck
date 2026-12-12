@@ -130,9 +130,9 @@
     .lab-hero {
       position: relative;
       isolation: isolate;
-      min-height: 680px;
+      min-height: 690px;
       border-bottom: 1px solid var(--lab-line);
-      background: radial-gradient(ellipse at 73% 48%, rgba(245, 130, 32, .12), transparent 35%), radial-gradient(ellipse at 88% 18%, rgba(18, 107, 110, .18), transparent 36%), linear-gradient(110deg, var(--lab-bg) 5%, color-mix(in srgb, var(--lab-bg) 83%, #13484a) 100%)
+      background: #071518
     }
 
     .lab-hero:before {
@@ -151,9 +151,9 @@
       align-items: center;
       gap: 3rem;
       max-width: 1280px;
-      min-height: 680px;
+      min-height: 690px;
       margin: auto;
-      padding: 5.5rem 2rem
+      padding: 7.5rem 0 5rem
     }
 
     .hero-copy h1 {
@@ -240,156 +240,19 @@
       text-transform: uppercase
     }
 
-    .hero-visual {
-      position: relative;
-      display: grid;
-      min-height: 500px;
-      place-items: center
-    }
+    .hero-visual { position: relative; overflow: hidden; min-height: 0; border: 1px solid rgba(160,205,207,.2); border-radius: 1.25rem; background: rgba(255,255,255,.035); padding: clamp(1.4rem,3vw,2.2rem); backdrop-filter: blur(14px); }
+    .hero-visual:before { position:absolute; top:0; left:2rem; width:4rem; height:2px; background:linear-gradient(90deg,var(--lab-accent-2),transparent); content:""; }
+    .lab-panel-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:1.3rem; border-bottom:1px solid rgba(160,205,207,.2); }
+    .lab-panel-head h2 { margin:0; font-size:1.1rem; font-weight:800; }
+    .lab-panel-head span { color:var(--lab-muted); font-family:ui-monospace,monospace; font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; }
+    .lab-focus-list { display:grid; gap:.7rem; margin:1.1rem 0 0; padding:0; list-style:none; }
+    .lab-focus-list li { display:flex; align-items:flex-start; gap:.9rem; border:1px solid transparent; border-radius:.75rem; padding:.75rem; }
+    .lab-focus-index { display:grid; width:2.5rem; height:2.5rem; flex:0 0 auto; place-items:center; border:1px solid rgba(160,205,207,.2); border-radius:.7rem; color:var(--lab-accent-2); font-family:ui-monospace,monospace; font-size:.75rem; font-weight:800; }
+    .lab-focus-list strong { display:block; font-size:.9rem; }
+    .lab-focus-list small { display:block; margin-top:.22rem; color:var(--lab-muted); font-size:.78rem; line-height:1.5; }
+    .lab-panel-status { display:flex; align-items:center; gap:.55rem; margin:1rem .75rem 0; color:var(--lab-muted); font-family:ui-monospace,monospace; font-size:.65rem; letter-spacing:.06em; }
+    .lab-panel-status:before { width:.45rem; height:.45rem; border-radius:50%; background:#67e8a5; box-shadow:0 0 10px rgba(103,232,165,.55); content:""; }
 
-    .globe {
-      position: relative;
-      width: min(34vw, 390px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(245, 130, 32, .58);
-      border-radius: 50%;
-      background: radial-gradient(circle at 34% 30%, rgba(245, 130, 32, .2), rgba(23, 75, 76, .22) 28%, rgba(8, 31, 34, .84) 66%, rgba(2, 15, 19, .98) 82%);
-      box-shadow: inset -42px -18px 76px rgba(0, 0, 0, .65), 0 0 70px rgba(245, 130, 32, .12);
-      overflow: hidden
-    }
-
-    .globe:before,
-    .globe:after {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      content: ""
-    }
-
-    .globe:before {
-      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(245, 160, 82, .2) 48px 49px, transparent 50px 60px), repeating-linear-gradient(90deg, transparent 0 48px, rgba(245, 160, 82, .16) 49px 50px, transparent 51px 64px);
-      mask-image: radial-gradient(ellipse, transparent 18%, #000 19%, #000 67%, transparent 68%)
-    }
-
-    .globe:after {
-      background: linear-gradient(105deg, transparent 48%, rgba(245, 160, 82, .2) 49%, transparent 50%), linear-gradient(0deg, transparent 48%, rgba(245, 160, 82, .14) 49%, transparent 50%);
-      opacity: .8
-    }
-
-    .globe-land {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: .28
-    }
-
-    .globe-land path {
-      fill: rgba(85, 210, 194, .22);
-      stroke: rgba(139, 244, 222, .35);
-      stroke-width: 1
-    }
-
-    .globe-orbit {
-      position: absolute;
-      inset: 11% -14%;
-      border: 1px solid rgba(245, 160, 82, .4);
-      border-radius: 50%;
-      transform: rotate(-19deg)
-    }
-
-    .globe-orbit.orbit-two {
-      inset: 18% -8%;
-      border-color: rgba(245, 160, 82, .18);
-      transform: rotate(57deg)
-    }
-
-    .globe-pin {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border: 2px solid #e1ffff;
-      border-radius: 50%;
-      background: var(--lab-accent);
-      box-shadow: 0 0 15px 4px rgba(245, 130, 32, .45);
-      animation: pin-pulse 2.8s ease-in-out infinite
-    }
-
-    .globe-pin.pin-one {
-      left: 30%;
-      top: 41%
-    }
-
-    .globe-pin.pin-two {
-      left: 57%;
-      top: 54%;
-      animation-delay: .8s
-    }
-
-    .globe-pin.pin-three {
-      left: 67%;
-      top: 29%;
-      animation-delay: 1.5s
-    }
-
-    .globe-label {
-      position: absolute;
-      z-index: 2;
-      border: 1px solid var(--lab-line);
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--lab-bg) 68%, transparent);
-      padding: .7rem .85rem;
-      backdrop-filter: blur(10px)
-    }
-
-    .globe-label strong {
-      display: block;
-      font-family: ui-monospace, monospace;
-      font-size: .72rem;
-      letter-spacing: .08em
-    }
-
-    .globe-label span {
-      display: block;
-      margin-top: .25rem;
-      color: var(--lab-muted);
-      font-size: .67rem
-    }
-
-    .globe-label.label-top {
-      top: 5%;
-      right: 2%
-    }
-
-    .globe-label.label-bottom {
-      bottom: 15%;
-      left: 2%
-    }
-
-    .scan-line {
-      position: absolute;
-      z-index: 1;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 174, 86, .85), transparent);
-      box-shadow: 0 0 18px rgba(245, 130, 32, .6);
-      animation: globe-scan 5s ease-in-out infinite
-    }
-
-    .hero-caption {
-      position: absolute;
-      bottom: .25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--lab-muted);
-      font-family: ui-monospace, monospace;
-      font-size: .65rem;
-      letter-spacing: .17em;
-      text-align: center;
-      text-transform: uppercase;
-      white-space: nowrap
-    }
 
     .lab-section {
       position: relative;
@@ -941,12 +804,7 @@
       background: radial-gradient(ellipse at 76% 45%, rgba(245, 130, 32, .24), transparent 42%), linear-gradient(110deg, var(--lab-bg) 5%, color-mix(in srgb, var(--lab-bg) 83%, #4b2b17) 100%)
     }
 
-    .lab-hero {
-      background-image: linear-gradient(90deg, rgba(4, 14, 17, .94) 0%, rgba(4, 14, 17, .78) 36%, rgba(4, 14, 17, .48) 72%, rgba(4, 14, 17, .34) 100%), linear-gradient(0deg, rgba(4, 14, 17, .66), rgba(4, 14, 17, .16) 48%, rgba(4, 14, 17, .4)), url("../assets/Images/drone-flying-hero.jpg");
-      background-position: center 56%;
-      background-size: cover;
-      background-repeat: no-repeat
-    }
+    .lab-hero-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 56%; opacity:.9; filter:saturate(.72) contrast(1.08); }
 
     html[data-theme="light"] .lab-hero { --lab-bg:#071518; --lab-panel:#0c2022; --lab-panel-2:#10282a; --lab-line:rgba(255,190,125,.2); --lab-text:#effafa; --lab-muted:#acc2c3; --lab-accent:#F58220; --lab-accent-2:#FBAB32; }
 
@@ -954,352 +812,8 @@
       .lab-hero { background-position: center 56% }
     }
 
-    .lab-hero:before {
-      background-image: linear-gradient(rgba(251, 171, 50, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(251, 171, 50, .045) 1px, transparent 1px)
-    }
+    .lab-hero:before { z-index:-1; background-image:linear-gradient(90deg,rgba(7,21,24,.82) 0%,rgba(7,21,24,.66) 48%,rgba(7,21,24,.58) 100%),linear-gradient(rgba(111,220,219,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,220,219,.035) 1px,transparent 1px);background-size:auto,62px 62px,62px 62px;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 90%,transparent) }
 
-    .globe {
-      border-color: rgba(251, 171, 50, .55);
-      background: radial-gradient(circle at 35% 31%, rgba(245, 130, 32, .42), rgba(201, 103, 30, .18) 23%, rgba(74, 43, 23, .72) 58%, rgba(2, 15, 19, .96) 79%);
-      box-shadow: inset -34px -20px 80px rgba(0, 0, 0, .58), 0 0 90px rgba(245, 130, 32, .18)
-    }
-
-    .globe:before {
-      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(251, 171, 50, .22) 48px 49px, transparent 50px 60px), repeating-linear-gradient(90deg, transparent 0 48px, rgba(251, 171, 50, .2) 49px 50px, transparent 51px 64px)
-    }
-
-    .globe:after {
-      background: linear-gradient(105deg, transparent 48%, rgba(251, 171, 50, .16) 49%, transparent 50%), linear-gradient(0deg, transparent 48%, rgba(251, 171, 50, .14) 49%, transparent 50%)
-    }
-
-    .globe-land path {
-      fill: rgba(245, 130, 32, .32);
-      stroke: rgba(255, 197, 130, .58)
-    }
-
-    .globe-orbit {
-      border-color: rgba(251, 171, 50, .45)
-    }
-
-    .globe-orbit.orbit-two {
-      border-color: rgba(251, 171, 50, .24)
-    }
-
-    .globe-pin {
-      box-shadow: 0 0 18px 6px rgba(245, 130, 32, .62)
-    }
-
-    .scan-line {
-      background: linear-gradient(90deg, transparent, rgba(251, 171, 50, .86), transparent);
-      box-shadow: 0 0 18px rgba(251, 171, 50, .8)
-    }
-
-    .eagles-section {
-      background: #092B2B
-    }
-
-    .eagles-section:before {
-      background-image: linear-gradient(rgba(251, 171, 50, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(251, 171, 50, .05) 1px, transparent 1px)
-    }
-
-    html[data-theme="light"] .eagles-section {
-      background: #092B2B
-    }
-
-    .flight-card:after {
-      background: radial-gradient(ellipse at 20% 100%, rgba(245, 130, 32, .13), transparent 50%)
-    }
-
-    .flight-map {
-      background: radial-gradient(ellipse at 53% 48%, rgba(245, 130, 32, .2), transparent 42%), linear-gradient(155deg, rgba(95, 53, 20, .2), transparent 70%)
-    }
-
-    .flight-map svg path {
-      stroke: rgba(251, 171, 50, .38) !important
-    }
-
-    .flight-map svg path:nth-of-type(2) {
-      stroke: rgba(251, 171, 50, .28) !important
-    }
-
-    .flight-map svg path:nth-of-type(3) {
-      stroke: #FBAB32 !important
-    }
-
-    .flight-map svg circle {
-      fill: #FBAB32 !important
-    }
-
-    .flight-map svg path:last-of-type {
-      stroke: #F58220 !important
-    }
-
-    .flight-map svg linearGradient stop:first-child {
-      stop-color: #F58220
-    }
-
-    .printer-scene {
-      background: radial-gradient(ellipse at 50% 90%, rgba(245, 130, 32, .16), transparent 59%), linear-gradient(180deg, rgba(1, 13, 16, .12), rgba(1, 13, 16, .4))
-    }
-
-    html[data-theme="light"] .printer-scene {
-      background: radial-gradient(ellipse at 50% 90%, rgba(245, 130, 32, .14), transparent 59%), linear-gradient(180deg, #f9f2eb, #eee1d3)
-    }
-
-    .printer-frame {
-      border-color: rgba(218, 160, 105, .75)
-    }
-
-    .printer-gantry {
-      background: linear-gradient(90deg, #70451f, #ffd39b 48%, #70451f);
-      box-shadow: 0 0 12px rgba(245, 130, 32, .3)
-    }
-
-    .printer-head {
-      border-color: #d89a5e;
-      background: linear-gradient(90deg, #70451f, #e8ad70, #593414)
-    }
-
-    .print-brand-wrap {
-      filter: drop-shadow(0 0 12px rgba(245, 130, 32, .24))
-    }
-
-    .printer-floor {
-      opacity: .8
-    }
-
-    .iot-scene {
-      background: radial-gradient(ellipse at center, rgba(201, 103, 30, .2), transparent 66%)
-    }
-
-    .iot-grid {
-      background-image: linear-gradient(rgba(251, 171, 50, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(251, 171, 50, .09) 1px, transparent 1px)
-    }
-
-    .iot-hub {
-      border-color: rgba(251, 171, 50, .72);
-      background: linear-gradient(145deg, rgba(245, 130, 32, .24), rgba(6, 32, 36, .86));
-      box-shadow: 0 0 35px rgba(245, 130, 32, .22)
-    }
-
-    .iot-node {
-      box-shadow: 0 0 18px rgba(245, 130, 32, .2)
-    }
-
-    .iot-links path {
-      stroke: rgba(251, 171, 50, .48)
-    }
-
-    .lab-footer a:hover {
-      color: var(--lab-accent)
-    }
-
-    @keyframes pin-pulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 12px 3px rgba(66, 212, 208, .45)
-      }
-
-      50% {
-        box-shadow: 0 0 24px 8px rgba(66, 212, 208, .8)
-      }
-    }
-
-    @keyframes pin-pulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 12px 3px rgba(245, 130, 32, .48)
-      }
-
-      50% {
-        box-shadow: 0 0 24px 8px rgba(245, 130, 32, .82)
-      }
-    }
-
-    @keyframes globe-scan {
-      0% {
-        top: 15%;
-        opacity: 0
-      }
-
-      12%,
-      88% {
-        opacity: .85
-      }
-
-      100% {
-        top: 84%;
-        opacity: 0
-      }
-    }
-
-    @keyframes map-sweep {
-      0% {
-        transform: translateX(-190px);
-        opacity: 0
-      }
-
-      18%,
-      82% {
-        opacity: .85
-      }
-
-      100% {
-        transform: translateX(190px);
-        opacity: 0
-      }
-    }
-
-    @keyframes head-print {
-
-      0%,
-      8% {
-        transform: translateX(-30px)
-      }
-
-      26%,
-      36% {
-        transform: translateX(28px)
-      }
-
-      53%,
-      63% {
-        transform: translateX(-24px)
-      }
-
-      79%,
-      89% {
-        transform: translateX(20px)
-      }
-
-      100% {
-        transform: translateX(-30px)
-      }
-    }
-
-    @keyframes logo-layers {
-
-      0%,
-      8% {
-        clip-path: inset(100% 0 0 0)
-      }
-
-      88%,
-      100% {
-        clip-path: inset(0 0 0 0)
-      }
-    }
-
-    @keyframes laser-build {
-
-      0%,
-      8% {
-        bottom: 40px;
-        opacity: 0
-      }
-
-      14% {
-        opacity: 1
-      }
-
-      85% {
-        bottom: 89px;
-        opacity: .9
-      }
-
-      100% {
-        bottom: 91px;
-        opacity: 0
-      }
-    }
-
-    @keyframes node-float {
-
-      0%,
-      100% {
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-6px)
-      }
-    }
-
-    @keyframes data-flow {
-      to {
-        stroke-dashoffset: -36
-      }
-    }
-
-    @media(max-width:900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: .5rem;
-        padding-top: 4rem;
-        padding-bottom: 4rem
-      }
-
-      .hero-visual {
-        min-height: 400px
-      }
-
-      .globe {
-        width: min(62vw, 390px)
-      }
-
-      .section-heading {
-        grid-template-columns: 1fr;
-        gap: 1rem
-      }
-
-      .flight-card {
-        grid-template-columns: 1fr
-      }
-
-      .flight-map {
-        min-height: 300px
-      }
-
-      .systems-grid {
-        grid-template-columns: 1fr 1fr
-      }
-    }
-
-    @media(max-width:640px) {
-      .hero-grid {
-        min-height: auto;
-        padding: 4rem 1.2rem 3rem
-      }
-
-      .hero-copy h1 {
-        font-size: clamp(3rem, 15vw, 5rem)
-      }
-
-      .hero-copy>p {
-        font-size: .98rem
-      }
-
-      .hero-visual {
-        min-height: 330px
-      }
-
-      .globe {
-        width: min(78vw, 340px)
-      }
-
-      .globe-label.label-top {
-        right: 0
-      }
-
-      .globe-label.label-bottom {
-        left: 0
-      }
-
-      .hero-caption {
-        font-size: .54rem
-      }
 
       .lab-section {
         padding: 4.5rem 1rem
@@ -1396,6 +910,7 @@
   </header>
   <main class="lab-page">
     <section class="lab-hero" aria-labelledby="lab-title">
+      <img class="lab-hero-image" src="../assets/Images/drone-flying-hero.jpg" alt="" aria-hidden="true">
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="lab-kicker">Starck Lab · Engineering &amp; drone technology</span>
@@ -1405,25 +920,16 @@
           <div class="hero-actions"><a class="lab-button primary" href="#eagles-eye">Explore the lab <span
                 aria-hidden="true">↘</span></a><a class="lab-button" href="contact.html">Talk to our team <span
                 aria-hidden="true">→</span></a></div>
-          <div class="hero-stats" aria-label="Starck Lab focus areas">
-            <div class="hero-stat"><strong>Engineering</strong><span>Design · build · test</span></div>
-            <div class="hero-stat"><strong>Unmanned flight</strong><span>Observe · map · learn</span></div>
-            <div class="hero-stat"><strong>Connected tech</strong><span>Sense · connect · respond</span></div>
-          </div>
         </div>
-        <div class="hero-visual" role="img"
-          aria-label="A stylized globe with a drone flight path and connected observation points">
-          <div class="globe">
-            <div class="globe-orbit"></div>
-            <div class="globe-orbit orbit-two"></div>
-            <div class="scan-line"></div>
-            <span class="globe-pin pin-one"></span><span class="globe-pin pin-two"></span><span
-              class="globe-pin pin-three"></span>
-          </div>
-          <div class="globe-label label-top"><strong>FLIGHT PATH / 03</strong><span>Live survey route</span></div>
-          <div class="globe-label label-bottom"><strong>13°57′ S · 33°47′ E</strong><span>Blantyre · Malawi</span></div>
-          <p class="hero-caption">A connected view from the Eagle’s Eye</p>
-        </div>
+        <aside class="hero-visual" aria-label="Starck Lab capabilities">
+          <div class="lab-panel-head"><h2>Lab capabilities</h2><span>Explore / 01</span></div>
+          <ul class="lab-focus-list">
+            <li><span class="lab-focus-index">01</span><span><strong>Engineering</strong><small>Design, build and test practical ideas.</small></span></li>
+            <li><span class="lab-focus-index">02</span><span><strong>Unmanned flight</strong><small>Observe, map and learn from a new perspective.</small></span></li>
+            <li><span class="lab-focus-index">03</span><span><strong>Connected technology</strong><small>Bring sensors, devices and useful data together.</small></span></li>
+          </ul>
+          <p class="lab-panel-status">Malawi based · Ideas tested in the real world</p>
+        </aside>
       </div>
     </section>
 
@@ -1573,7 +1079,7 @@
     }
     const progress = document.getElementById("page-progress"); let progressFrame = 0; const updateProgress = () => { if (!progress || progressFrame) return; progressFrame = requestAnimationFrame(() => { const maxScroll = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (maxScroll > 0 ? scrollY / maxScroll : 0) + ")"; progressFrame = 0 }) }; updateProgress(); addEventListener("scroll", updateProgress, { passive: true }); addEventListener("resize", updateProgress, { passive: true });
   </script>
-  <script defer src="../assets/js/site-navigation.js?v=20261209-nav-uniform"></script>
+  <script defer src="../assets/js/site-navigation.js?v=20261212-home-services"></script>
 </body>
 
 </html>

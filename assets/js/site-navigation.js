@@ -10,9 +10,40 @@
     if (!logo) return;
 
     const themeToggle = nav.querySelector('#theme-toggle');
-    const menuLinks = [...nav.querySelectorAll('a')].filter((link) => link !== logo);
+    const existingLinks = [...nav.querySelectorAll('a')].filter((link) => link !== logo);
+    const homeUrl = new URL(logo.getAttribute('href'), window.location.href);
+    const pagesUrl = new URL('pages/', homeUrl);
     const normalizePath = (path) => path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
     const currentPath = normalizePath(window.location.pathname);
+    const isHomePage = currentPath === normalizePath(homeUrl.pathname);
+    const canonicalLinks = [
+      ['Home', homeUrl.href],
+      ['About', new URL('about.html', pagesUrl).href],
+      ['Services', isHomePage ? new URL('#services', homeUrl).href : new URL('services.html', pagesUrl).href],
+      ['Gallery', new URL('gallery.html', pagesUrl).href],
+      ['Digital Malawi Project', new URL('digital-malawi.html', pagesUrl).href],
+      ['Lab', new URL('lab.html', pagesUrl).href],
+      ['Contact', new URL('contact.html', pagesUrl).href],
+    ];
+    const normalizeLabel = (label) => label.trim().replace(/\s+/g, ' ').toLowerCase();
+    const usedLinks = new Set();
+    const linkTemplate = existingLinks[0];
+    const menuLinks = canonicalLinks.map(([label, href]) => {
+      const expected = normalizeLabel(label);
+      const link = existingLinks.find((item) => {
+        if (usedLinks.has(item)) return false;
+        const itemLabel = normalizeLabel(item.textContent);
+        return itemLabel === expected || (label === 'Digital Malawi Project' && itemLabel === 'blog');
+      }) || Object.assign(document.createElement('a'), { className: linkTemplate?.className || '' });
+      usedLinks.add(link);
+      link.textContent = label;
+      link.href = href;
+      link.removeAttribute('aria-current');
+      return link;
+    });
+    existingLinks.forEach((link) => {
+      if (!usedLinks.has(link)) link.remove();
+    });
     menuLinks.forEach((link) => {
       const target = new URL(link.href, window.location.href);
       const isSectionLink = target.pathname === window.location.pathname && target.hash;
