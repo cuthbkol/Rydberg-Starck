@@ -61,23 +61,10 @@
     .about-snapshot div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-top:1px solid var(--about-line); padding-top:.8rem; }
     .about-snapshot dt { color:var(--about-muted); font-size:.78rem; }
     .about-snapshot dd { margin:0; color:var(--about-text); font-size:.82rem; font-weight:750; text-align:right; }
-    .about-timeline { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); background:#092B2B; color:#effafa; }
-    html[data-theme="light"] .about-timeline { background:#dfeceb; color:#10282a; }
     .about-section-heading { max-width:760px; margin-bottom:2rem; }
     .about-section-heading h2 { margin:.65rem 0 0; font-size:clamp(1.9rem,3.5vw,3rem); font-weight:850; letter-spacing:-.05em; line-height:1.05; }
     .about-section-heading p { margin:.8rem 0 0; color:var(--about-muted); line-height:1.7; }
     html[data-theme="light"] .about-section-heading p { color:#49666a; }
-    .about-timeline-inner { display:grid; max-width:1280px; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(2rem,5vw,5rem); margin:0 auto; }
-    .about-timeline-inner .about-section-heading { max-width:none; margin:0; }
-    .about-timeline-grid { display:grid; grid-template-columns:repeat(2,minmax(0,260px)); gap:.8rem; }
-    .about-milestone { position:relative; display:flex; aspect-ratio:1; flex-direction:column; justify-content:flex-start; overflow:hidden; border:1px solid rgba(160,205,207,.2); border-radius:1rem; background:rgba(255,255,255,.035); padding:1.2rem; backdrop-filter:blur(14px); }
-    .about-milestone:before { position:absolute; top:0; left:1.2rem; width:3rem; height:2px; background:linear-gradient(90deg,#67e8f9,transparent); content:""; }
-    .about-milestone time { display:block; color:#67e8f9; font-family:ui-monospace,monospace; font-size:clamp(1.9rem,3vw,2.5rem); font-weight:850; letter-spacing:-.06em; line-height:1; }
-    .about-milestone h3 { margin:.7rem 0 .3rem; font-size:.98rem; font-weight:800; }
-    .about-milestone p { margin:0; color:#adc2c4; font-size:.82rem; line-height:1.5; }
-    html[data-theme="light"] .about-milestone { border-color:rgba(18,98,98,.2); background:rgba(255,255,255,.64); }
-    html[data-theme="light"] .about-milestone time { color:#0e8285; }
-    html[data-theme="light"] .about-milestone p { color:#49666a; }
     .about-guidance { --about-bg:#071918; --about-panel:rgba(255,255,255,.055); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#c0d0d1; --about-accent:#67e8f9; position:relative; isolation:isolate; overflow:hidden; color:var(--about-text); background-color:#126262; background-image:linear-gradient(90deg,rgba(7,25,24,.78),rgba(18,98,98,.68)),linear-gradient(135deg,rgba(28,160,162,.3),rgba(18,98,98,.24)),url("../assets/Images/about-guiding-principles-bg.jpg"); background-blend-mode:normal,screen,multiply; background-size:auto,auto,cover; background-position:center,center,center 48%; }
     html[data-theme="light"] .about-guidance { color:var(--about-text); }
     .about-purpose,.about-principles { background:transparent; }
@@ -133,9 +120,8 @@
     .about-footer a:hover { color:#67e8f9; }
     html[data-theme="light"] .about-footer { border-color:rgba(18,98,98,.16); background:#eef6f7; color:#49666a; }
     html[data-theme="light"] .about-footer a { color:#10282a; }
-    @media(max-width:1000px) { .about-timeline-inner { grid-template-columns:1fr; gap:1.5rem; } }
     @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-paths { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-values { grid-template-columns:repeat(3,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-impact-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-timeline,.about-purpose,.about-impact,.about-principles { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-timeline-grid { grid-template-columns:minmax(0,260px); justify-content:center; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-purpose,.about-impact,.about-principles { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
@@ -169,19 +155,6 @@
             <div><dt>Registered under</dt><dd>Companies Act No. 15 of 2013</dd></div>
           </dl>
         </aside>
-      </div>
-    </section>
-    <section class="about-timeline" aria-labelledby="about-timeline-title">
-      <div class="about-timeline-inner">
-        <div class="about-section-heading">
-          <span class="about-kicker">Our beginnings</span>
-          <h2 id="about-timeline-title">Built with purpose. Growing through action.</h2>
-          <p>From formal establishment to active operations, Rydberg Starck has grown around a practical idea: technology should create useful possibilities for people.</p>
-        </div>
-        <div class="about-timeline-grid">
-          <article class="about-milestone"><time datetime="2022-05-27">2022</time><h3>Company established</h3><p>Rydberg Starck Limited was established in Malawi on 27 May 2022.</p></article>
-          <article class="about-milestone"><time datetime="2023-01">2023</time><h3>Operations began</h3><p>Operations began in January 2023, bringing digital solutions, engineering, training, and community work into practice.</p></article>
-        </div>
       </div>
     </section>
     <div class="about-guidance">
