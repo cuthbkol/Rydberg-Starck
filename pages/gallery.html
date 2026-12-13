@@ -53,11 +53,42 @@
     .gallery-cta { border-color:rgba(103,232,249,.4); color:#a5f3fc; }
     .gallery-cta:hover { background:rgba(103,232,249,.1); }
     .gallery-filter { transition:background .2s,border-color .2s,color .2s; }
-    .gallery-carousel { border-color:var(--gallery-line); background:var(--gallery-panel); color:var(--gallery-text); }
-    .gallery-carousel-caption { border-color:var(--gallery-line); color:var(--gallery-muted); }
-    .gallery-control { border-color:var(--gallery-line); color:var(--gallery-text); }
-    .gallery-count,.gallery-tip { color:var(--gallery-muted); }
-    .gallery-thumb { border-color:var(--gallery-line); background:var(--gallery-panel); }
+    .gallery-tip { color:var(--gallery-muted); }
+    .drift-wall { --dw-tile-w:200px; --dw-tile-h:132px; --dw-gap:18px; --dw-radius:14px; --dw-lift:64px; --dw-dim:.62; --dw-overlay:#071518; position:relative; isolation:isolate; width:100%; height:clamp(460px,55vw,600px); overflow:hidden; border:1px solid var(--gallery-line); border-radius:1.5rem; background:radial-gradient(ellipse at 50% 50%,rgba(18,98,98,.22),transparent 70%),rgba(255,255,255,.02); perspective:1200px; perspective-origin:50% 50%; -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 60%,transparent 100%),linear-gradient(to top,#000 60%,transparent 100%); -webkit-mask-composite:source-in; mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 60%,transparent 100%),linear-gradient(to top,#000 60%,transparent 100%); mask-composite:intersect; }
+    .drift-wall__plane { position:absolute; top:50%; left:50%; display:flex; flex-direction:row; transform-style:preserve-3d; transform-origin:50% 50%; will-change:transform; }
+    .drift-wall__col { position:relative; width:calc(var(--dw-tile-w) + var(--dw-gap)); transform-style:preserve-3d; }
+    .drift-wall__track { display:flex; flex-direction:column; transform-style:preserve-3d; will-change:transform; }
+    .drift-wall__tile { position:relative; display:block; width:100%; height:calc(var(--dw-tile-h) + var(--dw-gap)); flex:0 0 auto; padding:0; border:0; outline:none; background:transparent; cursor:pointer; transform-style:preserve-3d; }
+    .drift-wall__inner { position:absolute; inset:calc(var(--dw-gap) / 2); display:block; overflow:hidden; border:1px solid rgba(160,205,207,.22); border-radius:var(--dw-radius); background:#0b1719; opacity:var(--dw-dim); transform:translateZ(0); pointer-events:none; transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .42s cubic-bezier(.22,1,.36,1),border-color .42s; }
+    .drift-wall__tile img { display:block; width:100%; height:100%; object-fit:cover; filter:saturate(.92); user-select:none; -webkit-user-drag:none; transition:filter .42s cubic-bezier(.22,1,.36,1); }
+    .drift-wall__overlay { position:absolute; inset:0; background:var(--dw-overlay); opacity:.24; pointer-events:none; transition:opacity .42s cubic-bezier(.22,1,.36,1); }
+    .drift-wall__tile.is-active .drift-wall__inner,.drift-wall__tile:focus-visible .drift-wall__inner { z-index:1; border-color:rgba(103,232,249,.78); opacity:1; transform:translateZ(var(--dw-lift)); box-shadow:0 24px 60px -18px rgba(0,0,0,.7); }
+    .drift-wall__tile.is-active img,.drift-wall__tile:focus-visible img { filter:saturate(1.05); }
+    .drift-wall__tile.is-active .drift-wall__overlay,.drift-wall__tile:focus-visible .drift-wall__overlay { opacity:0; }
+    .drift-wall__tile[aria-current="true"] .drift-wall__inner { border-color:rgba(103,232,249,.88); box-shadow:0 0 0 1px rgba(103,232,249,.4); }
+    .drift-wall__tile:focus-visible .drift-wall__inner { box-shadow:0 24px 60px -18px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.9); }
+    @media(max-width:680px) { .drift-wall { height:460px; border-radius:1.15rem; } }
+    @media(prefers-reduced-motion:reduce) { .drift-wall__plane,.drift-wall__track { will-change:auto; } .drift-wall__inner,.drift-wall__tile img,.drift-wall__overlay { transition:none; } }
+    .gallery-lightbox[hidden] { display:none; }
+    .gallery-lightbox { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:clamp(.65rem,3vw,2rem); color:#effafa; }
+    .gallery-lightbox__backdrop { position:absolute; inset:0; background:rgba(3,12,14,.88); backdrop-filter:blur(12px); }
+    .gallery-lightbox__window { position:relative; z-index:1; display:flex; width:min(100%,1440px); max-height:100%; flex-direction:column; overflow:hidden; border:1px solid rgba(160,205,207,.28); border-radius:1.2rem; background:rgba(11,28,30,.82); box-shadow:0 30px 100px rgba(0,0,0,.5); backdrop-filter:blur(22px); }
+    .gallery-lightbox__top,.gallery-lightbox__tools { display:flex; min-height:3.5rem; align-items:center; justify-content:space-between; gap:.7rem; padding:.65rem .9rem; }
+    .gallery-lightbox__top { border-bottom:1px solid rgba(160,205,207,.16); }
+    .gallery-lightbox__top p { margin:0; color:#a9c6c8; }
+    .gallery-lightbox__view { display:grid; min-height:0; flex:1; grid-template-columns:3.3rem minmax(0,1fr) 3.3rem; align-items:center; gap:.5rem; padding:.5rem; }
+    .gallery-lightbox__figure { display:flex; min-width:0; max-height:calc(100vh - 9rem); flex-direction:column; align-items:center; justify-content:center; margin:0; }
+    .gallery-lightbox__stage { display:grid; width:100%; max-height:calc(100vh - 12rem); place-items:center; overflow:auto; }
+    .gallery-lightbox__stage img { display:block; max-width:100%; max-height:calc(100vh - 13rem); object-fit:contain; transform:scale(var(--lightbox-zoom,1)); transform-origin:center; transition:transform .2s ease; }
+    .gallery-lightbox__figure figcaption { max-width:70ch; padding:.75rem .5rem .15rem; color:#d4e4e5; text-align:center; font-size:.9rem; line-height:1.5; }
+    .gallery-lightbox__button { display:inline-flex; min-width:2.65rem; min-height:2.65rem; align-items:center; justify-content:center; border:1px solid rgba(160,205,207,.28); border-radius:999px; background:rgba(255,255,255,.07); padding:.55rem .85rem; color:#effafa; font-weight:750; transition:background .18s,border-color .18s,transform .18s; }
+    .gallery-lightbox__button:hover { transform:translateY(-1px); border-color:rgba(103,232,249,.68); background:rgba(103,232,249,.14); }
+    .gallery-lightbox__arrow { width:3rem; height:3rem; font-size:1.25rem; }
+    .gallery-lightbox__tools { justify-content:center; border-top:1px solid rgba(160,205,207,.16); }
+    #lightbox-zoom-level { min-width:3.5rem; color:#bdd2d3; text-align:center; }
+    html[data-theme="light"] .gallery-lightbox__window { border-color:rgba(160,205,207,.4); background:rgba(7,26,28,.9); }
+    @media(max-width:600px) { .gallery-lightbox { padding:.45rem; } .gallery-lightbox__window { border-radius:.9rem; } .gallery-lightbox__view { grid-template-columns:2.5rem minmax(0,1fr) 2.5rem; gap:.15rem; padding:.25rem; } .gallery-lightbox__arrow { width:2.35rem; height:2.35rem; min-width:2.35rem; min-height:2.35rem; } .gallery-lightbox__tools { gap:.4rem; padding:.5rem; } .gallery-lightbox__button { min-width:2.35rem; min-height:2.35rem; padding:.45rem .7rem; } }
+    @media(prefers-reduced-motion:reduce) { .gallery-lightbox__stage img,.gallery-lightbox__button { transition:none; } }
     html[data-theme="light"] .gallery-highlights { background:#dfeceb; color:#10282a; }
     html[data-theme="light"] .gallery-highlights .section-kicker { color:#0e8285; }
     html[data-theme="light"] .gallery-highlights .section-description { color:#49666a; }
@@ -65,12 +96,8 @@
     html[data-theme="light"] .gallery-collection h2 { color:#10282a; }
     html[data-theme="light"] .gallery-cta { border-color:rgba(14,130,133,.32); color:#0e8285; }
     html[data-theme="light"] .gallery-cta:hover { background:rgba(14,130,133,.08); }
-    html[data-theme="light"] .gallery-carousel { background:rgba(255,255,255,.74); }
-    html[data-theme="light"] #gallery-carousel:fullscreen { background:radial-gradient(ellipse at top,#dfeceb,#eef6f7 68%); }
     html[data-theme="light"] .gallery-filter:not([aria-pressed="true"]) { border-color:rgba(18,98,98,.2); background:rgba(255,255,255,.68); color:#31575b; }
-    html[data-theme="light"] .gallery-control { border-color:rgba(18,98,98,.22); color:#31575b; }
-    html[data-theme="light"] .gallery-count,html[data-theme="light"] .gallery-tip { color:#49666a; }
-    html[data-theme="light"] .gallery-thumb { border-color:rgba(18,98,98,.22); background:rgba(255,255,255,.66); }
+    html[data-theme="light"] .gallery-tip { color:#49666a; }
     .gallery-footer { border-top:1px solid var(--gallery-line); background:#071518; padding:1.6rem 1.5rem; color:#adc2c4; text-align:center; font-size:.78rem; }
     .gallery-footer a { color:#effafa; text-decoration:none; }
     .gallery-footer a:hover { color:#67e8f9; }
@@ -78,14 +105,7 @@
     html[data-theme="light"] .gallery-footer a { color:#10282a; }
     @media(max-width:900px) { .gallery-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } }
     @media(max-width:680px) { .gallery-hero,.gallery-layout { min-height:0; } .gallery-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .gallery-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .gallery-panel { border-radius:1rem; } }
-    .gallery-grid{background-image:linear-gradient(rgba(113,219,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(113,219,226,.045) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
-    .gallery-progress{transform:scaleX(0);transform-origin:left}.gallery-progress.is-running{animation:gallery-timer 7s linear forwards}
-    @keyframes gallery-timer{to{transform:scaleX(1)}}@keyframes gallery-reveal{from{opacity:.5;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
-    #gallery-slide.photo-enter{animation:gallery-reveal 650ms cubic-bezier(.2,.75,.25,1) both}
-    #gallery-carousel:fullscreen{box-sizing:border-box;width:100vw;height:100vh;padding:clamp(1rem,3vw,3rem);display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0;background:radial-gradient(ellipse at top,#12383b,#071518 68%)}
-    #gallery-carousel:fullscreen figure{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:center}#gallery-carousel:fullscreen #gallery-slide{flex:1;min-height:0;max-height:calc(100vh - 13rem);aspect-ratio:auto}
-    .gallery-thumb[aria-current="true"]{border-color:#67e8f9;box-shadow:0 0 0 2px rgba(103,232,249,.28)}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#gallery-slide.photo-enter,.gallery-progress.is-running{animation:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
   <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261209-nav-uniform">
 </head>
@@ -112,22 +132,9 @@
         </aside>
       </div>
     </section>
-    <section class="gallery-highlights py-16 sm:py-20" aria-labelledby="highlights-heading">
-      <div class="mx-auto max-w-7xl px-6">
-        <p class="section-kicker mb-3 text-sm font-bold uppercase tracking-[.2em]">Watch our work</p>
-        <h2 id="highlights-heading" class="mb-4 text-3xl font-black sm:text-4xl">RSL Highlights</h2>
-        <p class="section-description mb-10 max-w-2xl leading-relaxed">A look at our work in action: the people, programs, and ideas behind Rydberg Starck.</p>
-        <div class="grid gap-5 sm:grid-cols-2 lg:gap-7">
-          <iframe title="Rydberg Starck highlight video 1" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/XZIKX7ddnHs" allowfullscreen></iframe>
-          <iframe title="Rydberg Starck highlight video 2" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/ufwvngKBg1w" allowfullscreen></iframe>
-          <iframe title="Rydberg Starck highlight video 3" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/N0YD1Il5Qhk" allowfullscreen></iframe>
-          <iframe title="Rydberg Starck highlight video 4" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/28z6cqWEyzk" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
     <section class="gallery-collection py-14 sm:py-20" aria-labelledby="gallery-heading">
       <div class="mx-auto max-w-7xl px-6">
-      <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="section-kicker text-sm font-bold uppercase tracking-[.2em] text-cyan-300">Stories in motion</p><h2 id="gallery-heading" class="mt-3 text-3xl font-black sm:text-4xl">A closer look at the work.</h2><p class="section-description mt-4 max-w-2xl leading-relaxed">Choose a collection, then move through the moments at your pace or let the slideshow run.</p></div><a href="training.html" class="gallery-cta inline-flex items-center gap-2 rounded-full border px-5 py-3 font-bold transition">Explore Catalyst <span aria-hidden="true">↗</span></a></div>
+      <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="section-kicker text-sm font-bold uppercase tracking-[.2em] text-cyan-300">Stories in motion</p><h2 id="gallery-heading" class="mt-3 text-3xl font-black sm:text-4xl">A closer look at the work.</h2><p class="section-description mt-4 max-w-2xl leading-relaxed">Choose a collection, explore the drifting photo wall, and open any moment for a closer look.</p></div><a href="training.html" class="gallery-cta inline-flex items-center gap-2 rounded-full border px-5 py-3 font-bold transition">Explore Catalyst <span aria-hidden="true">↗</span></a></div>
       <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter gallery collection">
         <button type="button" data-gallery-filter="all" aria-pressed="true" class="gallery-filter rounded-full border border-cyan-300 bg-cyan-300 px-4 py-2 text-sm font-bold text-[#071518]">All moments</button>
         <button type="button" data-gallery-filter="flight" aria-pressed="false" class="gallery-filter rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white hover:border-cyan-300/50">Starck Flight Academy</button>
@@ -139,12 +146,33 @@
         <button type="button" data-gallery-filter="ictam" aria-pressed="false" class="gallery-filter rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white hover:border-cyan-300/50">ICTAM Awards</button>
         <button type="button" data-gallery-filter="zantchito" aria-pressed="false" class="gallery-filter rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white hover:border-cyan-300/50">Zantchito</button>
       </div>
-      <div id="gallery-carousel" class="gallery-carousel mt-5 overflow-hidden rounded-3xl border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,.22)]" aria-label="Rydberg Starck photo slideshow">
-        <figure><div class="relative"><img id="gallery-slide" src="../assets/Images/catalyst-gallery/starck-flight-academy-kalibu-01.jpg" alt="Kalibu Academy learners gather around a drone during a Starck Flight Academy session" class="aspect-[16/10] max-h-[680px] w-full object-contain sm:aspect-[16/9]" decoding="async"><div class="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-white/15"><span id="gallery-progress" class="gallery-progress block h-full w-full bg-gradient-to-r from-cyan-300 via-[#1ca0a2] to-[#F58220]"></span></div><div class="pointer-events-none absolute left-4 top-4 rounded-full border border-white/20 bg-[#071518]/70 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-200 backdrop-blur" id="gallery-kicker">Catalyst / Starck Flight Academy · Kalibu Academy Drone Club</div></div><figcaption id="gallery-caption" class="gallery-carousel-caption border-t border-white/10 px-5 py-3 text-sm" aria-live="polite"></figcaption></figure>
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6"><div class="flex gap-2"><button id="gallery-prev" type="button" aria-label="Previous photo" class="gallery-control rounded-full border border-white/20 px-4 py-2 font-bold transition hover:bg-white/10">← <span class="hidden sm:inline">Previous</span></button><button id="gallery-next" type="button" aria-label="Next photo" class="gallery-control rounded-full border border-white/20 px-4 py-2 font-bold transition hover:bg-white/10"><span class="hidden sm:inline">Next</span> →</button></div><p id="gallery-count" class="gallery-count font-mono text-sm" aria-live="polite"></p><div class="flex gap-2"><button id="gallery-play" type="button" aria-pressed="false" class="rounded-full bg-cyan-300 px-4 py-2 font-bold text-[#071518] transition hover:bg-cyan-200">Play slideshow</button><button id="gallery-fullscreen" type="button" aria-label="Enter full screen" class="gallery-control rounded-full border border-white/20 px-4 py-2 font-bold transition hover:bg-white/10">⛶ <span class="hidden sm:inline">Full screen</span></button></div></div>
+      <div id="gallery-drift-wall" class="drift-wall mt-8" role="group" aria-label="Drifting wall of gallery photos"></div>
+      <p class="gallery-tip mt-4 text-xs">Select a photo to open the viewer. Use the arrow keys to move through the selected collection.</p>
       </div>
-      <div id="gallery-thumbnails" class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8" role="group" aria-label="Choose a photo"></div>
-      <p class="gallery-tip mt-4 text-xs">Tip: use ← and → keys while viewing the gallery. Full-screen mode is ready for event displays.</p>
+    </section>
+    <section id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="gallery-lightbox__backdrop" data-lightbox-close></div>
+      <div class="gallery-lightbox__window">
+        <div class="gallery-lightbox__top"><p id="lightbox-count" class="font-mono text-sm"></p><button id="lightbox-close" class="gallery-lightbox__button" type="button" aria-label="Close image viewer">✕</button></div>
+        <div class="gallery-lightbox__view">
+          <button id="lightbox-prev" class="gallery-lightbox__button gallery-lightbox__arrow" type="button" aria-label="Previous image">←</button>
+          <figure class="gallery-lightbox__figure"><div class="gallery-lightbox__stage"><img id="lightbox-image" alt="" draggable="false"></div><figcaption id="lightbox-caption"></figcaption></figure>
+          <button id="lightbox-next" class="gallery-lightbox__button gallery-lightbox__arrow" type="button" aria-label="Next image">→</button>
+        </div>
+        <div class="gallery-lightbox__tools"><button id="lightbox-zoom-out" class="gallery-lightbox__button" type="button" aria-label="Zoom out">−</button><span id="lightbox-zoom-level" class="font-mono text-xs">100%</span><button id="lightbox-zoom-in" class="gallery-lightbox__button" type="button" aria-label="Zoom in">＋</button><button id="lightbox-zoom-reset" class="gallery-lightbox__button" type="button">Reset zoom</button></div>
+      </div>
+    </section>
+    <section class="gallery-highlights py-16 sm:py-20" aria-labelledby="highlights-heading">
+      <div class="mx-auto max-w-7xl px-6">
+        <p class="section-kicker mb-3 text-sm font-bold uppercase tracking-[.2em]">Watch our work</p>
+        <h2 id="highlights-heading" class="mb-4 text-3xl font-black sm:text-4xl">RSL Highlights</h2>
+        <p class="section-description mb-10 max-w-2xl leading-relaxed">A look at our work in action: the people, programs, and ideas behind Rydberg Starck.</p>
+        <div class="grid gap-5 sm:grid-cols-2 lg:gap-7">
+          <iframe title="Rydberg Starck highlight video 1" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/XZIKX7ddnHs" allowfullscreen></iframe>
+          <iframe title="Rydberg Starck highlight video 2" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/ufwvngKBg1w" allowfullscreen></iframe>
+          <iframe title="Rydberg Starck highlight video 3" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/N0YD1Il5Qhk" allowfullscreen></iframe>
+          <iframe title="Rydberg Starck highlight video 4" loading="lazy" class="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl" src="https://www.youtube.com/embed/28z6cqWEyzk" allowfullscreen></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -183,19 +211,57 @@
         ["../assets/Images/zantchito-gallery/recruitment-001.jpg","Catalyst / Zantchito","The Zantchito journey begins with recruitment and applications."],["../assets/Images/zantchito-gallery/training-001.jpg","Catalyst / Zantchito","Incubates build skills during a practical training session."],["../assets/Images/zantchito-gallery/mentorship-001.jpg","Catalyst / Zantchito","A mentorship conversation helps an idea move forward."],["../assets/Images/zantchito-gallery/distribution-001.jpg","Catalyst / Zantchito","An incubate receives items to support their business."],["../assets/Images/zantchito-gallery/post-program-001.jpg","Catalyst / Zantchito","A post-program participant story from the Zantchito community."]
       ];
       const groups={all:[...flight,...kids,...youth,...mass,...egenco,...ictam,...girls,...zantchito],flight,kids,digital:youth,girls,mass,egenco,ictam,zantchito};
-      const img=document.getElementById("gallery-slide"),caption=document.getElementById("gallery-caption"),kicker=document.getElementById("gallery-kicker"),count=document.getElementById("gallery-count"),progress=document.getElementById("gallery-progress"),carousel=document.getElementById("gallery-carousel"),thumbs=document.getElementById("gallery-thumbnails"),play=document.getElementById("gallery-play");
-      let active="all",index=0,playing=false,timer=null;
+      const wall=document.getElementById("gallery-drift-wall"),lightbox=document.getElementById("gallery-lightbox"),lightboxImage=document.getElementById("lightbox-image"),lightboxCaption=document.getElementById("lightbox-caption"),lightboxCount=document.getElementById("lightbox-count"),zoomLevel=document.getElementById("lightbox-zoom-level"),lightboxClose=document.getElementById("lightbox-close");
+      let active="all",index=0,zoom=1,returnFocus=null,previousOverflow="";
       const current=()=>groups[active];
-      const reset=()=>{progress.classList.remove("is-running");progress.style.animation="none";void progress.offsetWidth;progress.style.animation="";if(playing)progress.classList.add("is-running")};
-      const draw=()=>{const list=current(),[src,label,text]=list[index];img.src=src;img.alt=text;caption.textContent=text;kicker.textContent=label;count.textContent=`${String(index+1).padStart(2,"0")} / ${String(list.length).padStart(2,"0")}`;img.classList.remove("photo-enter");void img.offsetWidth;img.classList.add("photo-enter");thumbs.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(i===index)));reset()};
-      const renderThumbs=()=>{thumbs.replaceChildren(...current().map(([src,,text],i)=>{const b=document.createElement("button");b.type="button";b.className="gallery-thumb overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300";b.setAttribute("aria-label",`Show photo ${i+1}: ${text}`);b.setAttribute("aria-current",String(i===index));const im=document.createElement("img");im.src=src;im.alt="";im.loading="lazy";im.className="aspect-[4/3] w-full object-cover";b.append(im);b.addEventListener("click",()=>{index=i;draw();schedule()});return b}))};
-      const schedule=()=>{clearTimeout(timer);if(playing)timer=setTimeout(()=>{index=(index+1)%current().length;draw();schedule()},7000)};
-      const setPlaying=value=>{playing=value;play.textContent=value?"Pause slideshow":"Play slideshow";play.setAttribute("aria-pressed",String(value));schedule();reset()};
-      document.querySelectorAll("[data-gallery-filter]").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.galleryFilter;index=0;document.querySelectorAll("[data-gallery-filter]").forEach(b=>{const selected=b===btn;b.setAttribute("aria-pressed",String(selected));b.classList.toggle("border-cyan-300",selected);b.classList.toggle("bg-cyan-300",selected);b.classList.toggle("text-[#071518]",selected);b.classList.toggle("border-white/15",!selected);b.classList.toggle("bg-white/5",!selected);b.classList.toggle("text-white",!selected)});renderThumbs();draw();schedule()}));
-      document.getElementById("gallery-prev").addEventListener("click",()=>{index=(index-1+current().length)%current().length;draw();schedule()});document.getElementById("gallery-next").addEventListener("click",()=>{index=(index+1)%current().length;draw();schedule()});play.addEventListener("click",()=>setPlaying(!playing));
-      document.getElementById("gallery-fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement===carousel)await document.exitFullscreen();else await carousel.requestFullscreen()}catch(_){}});
-      document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select,button"))return;if(e.key==="ArrowRight")document.getElementById("gallery-next").click();if(e.key==="ArrowLeft")document.getElementById("gallery-prev").click()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false)});
-      renderThumbs();draw();
+      let wallPlane=null,wallTracks=[],wallOffsets=[],wallVelocities=[],wallColumns=[],hoveredColumn=-1,activeTile=null,pointer={x:0,y:0},pointerDamped={x:0,y:0},lastFrame=null,wallFrame=0;
+      const columnFactor=(i,variance)=>1+variance*((((i*.6180339887+.35)%1)*2-1));
+      const releaseTile=()=>{if(activeTile)activeTile.classList.remove("is-active");activeTile=null;hoveredColumn=-1};
+      const activateTile=tile=>{if(activeTile===tile)return;if(activeTile)activeTile.classList.remove("is-active");activeTile=tile;if(tile){tile.classList.add("is-active");hoveredColumn=Number(tile.dataset.col)}else hoveredColumn=-1};
+      const renderWall=()=>{
+        const list=current(),width=wall.clientWidth||1000,height=wall.clientHeight||560;
+        const desired=Math.max(2,Math.min(5,Math.floor((width+18)/218))),columns=Math.min(desired,list.length);
+        const tileWidth=Math.max(112,Math.floor(Math.min(200,(width-36-(columns-1)*18)/columns))),tileHeight=Math.round(tileWidth*.66),gap=18,unit=tileHeight+gap;
+        wall.style.setProperty("--dw-tile-w",`${tileWidth}px`);wall.style.setProperty("--dw-tile-h",`${tileHeight}px`);
+        wallColumns=Array.from({length:columns},()=>[]);list.forEach((item,i)=>wallColumns[i%columns].push({item,index:i}));
+        wallPlane=document.createElement("div");wallPlane.className="drift-wall__plane";wall.replaceChildren(wallPlane);wallTracks=[];
+        wallColumns.forEach((col,c)=>{
+          const column=document.createElement("div");column.className="drift-wall__col";
+          const track=document.createElement("div");track.className="drift-wall__track";
+          const copyHeight=col.length*unit,copies=Math.max(2,Math.ceil((height*1.65)/copyHeight)+1);
+          for(let copy=0;copy<copies;copy++)col.forEach(({item,index:i})=>{
+            const tile=document.createElement("button");tile.type="button";tile.className="drift-wall__tile";tile.dataset.photoIndex=i;tile.dataset.col=c;tile.setAttribute("aria-label",`View photo ${i+1}: ${item[2]}`);
+            const inner=document.createElement("span");inner.className="drift-wall__inner";
+            const photo=document.createElement("img");photo.src=item[0];photo.alt="";photo.loading="lazy";photo.decoding="async";photo.draggable=false;
+            const overlay=document.createElement("span");overlay.className="drift-wall__overlay";overlay.setAttribute("aria-hidden","true");inner.append(photo,overlay);tile.append(inner);track.append(tile);
+          });
+          column.append(track);wallPlane.append(column);wallTracks.push({element:track,copyHeight,baseVelocity:28*columnFactor(c,.38)*(c%2===0?1:-1)});
+        });
+        wallOffsets=wallTracks.map((_,c)=>wallTracks[c].copyHeight*((c*.37)%1));wallVelocities=wallTracks.map(()=>0);
+        wallTracks.forEach(({element},c)=>element.style.transform=`translate3d(0,${-wallOffsets[c]}px,0)`);
+        releaseTile();
+      };
+      const setZoom=value=>{zoom=Math.max(1,Math.min(3,value));lightboxImage.style.setProperty("--lightbox-zoom",zoom);zoomLevel.textContent=`${Math.round(zoom*100)}%`;document.getElementById("lightbox-zoom-out").disabled=zoom<=1;document.getElementById("lightbox-zoom-in").disabled=zoom>=3};
+      const draw=()=>{const list=current(),[src,,text]=list[index];if(!lightbox.hidden){lightboxImage.src=src;lightboxImage.alt=text;lightboxCaption.textContent=text;lightboxCount.textContent=`${String(index+1).padStart(2,"0")} / ${String(list.length).padStart(2,"0")}`;setZoom(1)}let marked=false;wall.querySelectorAll("[data-photo-index]").forEach(tile=>{const selected=Number(tile.dataset.photoIndex)===index&&!marked;tile.setAttribute("aria-current",String(selected));if(selected)marked=true})};
+      const moveImage=amount=>{index=(index+amount+current().length)%current().length;draw()};
+      const openLightbox=tile=>{returnFocus=tile;previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";lightbox.hidden=false;draw();lightboxClose.focus()};
+      const closeLightbox=()=>{if(lightbox.hidden)return;lightbox.hidden=true;document.body.style.overflow=previousOverflow;if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null};
+      document.querySelectorAll("[data-gallery-filter]").forEach(btn=>btn.addEventListener("click",()=>{closeLightbox();active=btn.dataset.galleryFilter;index=0;document.querySelectorAll("[data-gallery-filter]").forEach(b=>{const selected=b===btn;b.setAttribute("aria-pressed",String(selected));b.classList.toggle("border-cyan-300",selected);b.classList.toggle("bg-cyan-300",selected);b.classList.toggle("text-[#071518]",selected);b.classList.toggle("border-white/15",!selected);b.classList.toggle("bg-white/5",!selected);b.classList.toggle("text-white",!selected)});renderWall();draw()}));
+      document.getElementById("lightbox-prev").addEventListener("click",()=>moveImage(-1));document.getElementById("lightbox-next").addEventListener("click",()=>moveImage(1));
+      document.getElementById("lightbox-zoom-in").addEventListener("click",()=>setZoom(zoom+.25));document.getElementById("lightbox-zoom-out").addEventListener("click",()=>setZoom(zoom-.25));document.getElementById("lightbox-zoom-reset").addEventListener("click",()=>setZoom(1));
+      lightboxClose.addEventListener("click",closeLightbox);lightbox.querySelector("[data-lightbox-close]").addEventListener("click",closeLightbox);
+      wall.addEventListener("click",e=>{const tile=e.target.closest("[data-photo-index]");if(!tile)return;index=Number(tile.dataset.photoIndex);openLightbox(tile)});
+      wall.addEventListener("pointerover",e=>{const tile=e.target.closest("[data-photo-index]");if(tile)activateTile(tile)});
+      wall.addEventListener("pointerleave",()=>{releaseTile();pointer={x:0,y:0}});
+      wall.addEventListener("focusin",e=>{const tile=e.target.closest("[data-photo-index]");if(tile)activateTile(tile)});
+      wall.addEventListener("focusout",e=>{if(!wall.contains(e.relatedTarget))releaseTile()});
+      wall.addEventListener("pointermove",e=>{const rect=wall.getBoundingClientRect();pointer={x:(e.clientX-rect.left)/rect.width-.5,y:(e.clientY-rect.top)/rect.height-.5}});
+      document.addEventListener("keydown",e=>{if(lightbox.hidden)return;if(e.key==="Escape"){e.preventDefault();closeLightbox()}else if(e.key==="ArrowLeft"){e.preventDefault();moveImage(-1)}else if(e.key==="ArrowRight"){e.preventDefault();moveImage(1)}else if(e.key==="+"||e.key==="="){e.preventDefault();setZoom(zoom+.25)}else if(e.key==="-"){e.preventDefault();setZoom(zoom-.25)}else if(e.key==="0"){e.preventDefault();setZoom(1)}else if(e.key==="Tab"){const controls=[...lightbox.querySelectorAll("button:not([disabled])")],first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+      const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const animateWall=ts=>{if(lastFrame===null)lastFrame=ts;const dt=Math.min(.05,Math.max(0,ts-lastFrame)/1000);lastFrame=ts;const damp=1-Math.exp(-dt/.12);pointerDamped.x+=(pointer.x-pointerDamped.x)*damp;pointerDamped.y+=(pointer.y-pointerDamped.y)*damp;if(wallPlane&&!reducedMotion)wallPlane.style.transform=`translate(-50%,-50%) scale(1.14) rotateX(${16-pointerDamped.y*4}deg) rotateY(${-14+pointerDamped.x*4}deg) translateZ(-120px)`;wallTracks.forEach(({element,copyHeight,baseVelocity},c)=>{if(reducedMotion)return;const target=c===hoveredColumn?0:baseVelocity,ease=1-Math.exp(-dt/(target===0?.16:.28));wallVelocities[c]+=(target-wallVelocities[c])*ease;wallOffsets[c]=((wallOffsets[c]+wallVelocities[c]*dt)%copyHeight+copyHeight)%copyHeight;element.style.transform=`translate3d(0,${-wallOffsets[c]}px,0)`});if(!reducedMotion)wallFrame=requestAnimationFrame(animateWall)};
+      renderWall();draw();
+      if("ResizeObserver" in window){const wallObserver=new ResizeObserver(()=>renderWall());wallObserver.observe(wall)}
+      if(!reducedMotion)wallFrame=requestAnimationFrame(animateWall);
     })();
   </script>
   <script defer src="../assets/js/site-navigation.js?v=20261212-home-services"></script>
