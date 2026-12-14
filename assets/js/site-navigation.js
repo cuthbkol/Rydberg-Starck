@@ -37,7 +37,6 @@
       ['Services', isHomePage ? new URL('#services', homeUrl).href : new URL('services.html', pagesUrl).href],
       ['Gallery', new URL('gallery.html', pagesUrl).href],
       ['DIGMAP', new URL('digital-malawi.html', pagesUrl).href],
-      ['Lab', new URL('lab.html', pagesUrl).href],
       ['Contact', new URL('contact.html', pagesUrl).href],
     ];
     const normalizeLabel = (label) => label.trim().replace(/\s+/g, ' ').toLowerCase();
