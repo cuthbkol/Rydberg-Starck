@@ -378,7 +378,13 @@
       overflow: hidden;
       width: 100%;
       position: relative;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
+
+    .marquee.is-dragging { cursor: grabbing; }
 
     .marquee-track {
       display: flex;
@@ -480,8 +486,8 @@
       }
     }
 
-    .marquee:hover .marquee-track {
-      animation-play-state: paused;
+    .marquee.is-dragging .marquee-track {
+      animation-play-state: paused !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1083,7 +1089,7 @@
 
     #partners {
       isolation: isolate;
-      background: #eaf2f3;
+      background: #071518;
     }
 
     #partners::before {
@@ -1092,27 +1098,75 @@
       inset: -14px;
       background: url("assets/Images/home-partners-collaboration-bg.png") center / cover no-repeat;
       content: "";
-      filter: blur(12px);
-      opacity: .62;
+      filter: blur(12px) brightness(.34) saturate(.72);
+      opacity: .78;
       pointer-events: none;
       transform: scale(1.03);
     }
 
     #partners h2 {
-      color: #10282a;
+      color: #effafa;
     }
 
     #partners .logo-card {
-      border-color: rgba(255, 255, 255, .55);
-      background: rgba(255, 255, 255, .28);
-      box-shadow: 0 10px 28px rgba(13, 55, 58, .1);
+      border-color: rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .08);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
     #partners .logo-card:hover {
+      background: rgba(255, 255, 255, .16);
+      border-color: rgba(255, 255, 255, .3);
+    }
+
+    #partners .logo-card img.partner-logo--dark-ink {
+      filter: brightness(0) invert(1);
+    }
+
+    #partners .logo-card .zuwa-logo-day {
+      display: none;
+    }
+
+    #partners .logo-card .zuwa-logo-night {
+      display: block;
+    }
+
+    html[data-theme="light"] #partners {
+      background: #eaf2f3;
+    }
+
+    html[data-theme="light"] #partners::before {
+      filter: blur(12px);
+      opacity: .62;
+    }
+
+    html[data-theme="light"] #partners h2 {
+      color: #10282a;
+    }
+
+    html[data-theme="light"] #partners .logo-card {
+      border-color: rgba(255, 255, 255, .55);
+      background: rgba(255, 255, 255, .28);
+      box-shadow: 0 10px 28px rgba(13, 55, 58, .1);
+    }
+
+    html[data-theme="light"] #partners .logo-card:hover {
       background: rgba(255, 255, 255, .42);
       border-color: rgba(255, 255, 255, .75);
+    }
+
+    html[data-theme="light"] #partners .logo-card img.partner-logo--dark-ink {
+      filter: none;
+    }
+
+    html[data-theme="light"] #partners .logo-card .zuwa-logo-day {
+      display: block;
+    }
+
+    html[data-theme="light"] #partners .logo-card .zuwa-logo-night {
+      display: none;
     }
 
     html[data-theme="light"] footer {
@@ -1756,12 +1810,13 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]">
             </div>
             <div class="logo-card"><img src="assets/Images/partners/macra.png" alt="MACRA logo" draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/UNDP.png" alt="UNDP logo" draggable="false"></div>
-            <div class="logo-card"><img src="src/Partners/ZUWA.png" alt="Zuwa logo" draggable="false"></div>
+            <div class="logo-card"><img class="zuwa-logo-night" src="assets/Images/partners/zuwa-dark.png" alt="" draggable="false"><img class="zuwa-logo-day" src="src/Partners/ZUWA.png" alt="Zuwa logo" draggable="false"></div>
             <div class="logo-card"><img class="lync-logo-night" src="src/Partners/LYNC.png" alt="Lync logo"
                 draggable="false"><img class="lync-logo-day" src="assets/Images/partners/lync-blue-transparent.png" alt="Lync logo"
                 draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/ESCOM.png" alt="ESCOM logo" draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/EGENCO.png" alt="EGENCO logo" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--dark-ink" src="assets/Images/partners/geek-quest.png" alt="Geek Quest logo" draggable="false"></div>
           </div>
           <div class="partner-logo-set" aria-hidden="true">
             <div class="logo-card"><img class="partner-logo--bright" src="src/Partners/ZANTCHITO.png" alt=""
@@ -1780,12 +1835,13 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]">
             <div class="logo-card"><img src="src/Partners/ST PATRICKS.png" alt="" draggable="false"></div>
             <div class="logo-card"><img src="assets/Images/partners/macra.png" alt="" draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/UNDP.png" alt="" draggable="false"></div>
-            <div class="logo-card"><img src="src/Partners/ZUWA.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="zuwa-logo-night" src="assets/Images/partners/zuwa-dark.png" alt="" draggable="false"><img class="zuwa-logo-day" src="src/Partners/ZUWA.png" alt="" draggable="false"></div>
             <div class="logo-card"><img class="lync-logo-night" src="src/Partners/LYNC.png" alt=""
                 draggable="false"><img class="lync-logo-day" src="assets/Images/partners/lync-blue-transparent.png" alt=""
                 draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/ESCOM.png" alt="" draggable="false"></div>
             <div class="logo-card"><img src="src/Partners/EGENCO.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--dark-ink" src="assets/Images/partners/geek-quest.png" alt="" draggable="false"></div>
           </div>
         </div>
       </div>
@@ -2219,6 +2275,80 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
     }
 
+    // Let visitors drag the partner strip in either direction and resume its loop afterward.
+    (() => {
+      const marquee = document.querySelector("#partners .marquee");
+      const track = marquee?.querySelector(".marquee-track");
+      if (!marquee || !track) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let animation = track.getAnimations()[0] || null;
+      let dragging = false;
+      let pointerId = null;
+      let startX = 0;
+      let startTime = 0;
+      let manualOffset = 0;
+      let startOffset = 0;
+
+      const pause = () => animation?.pause();
+      const play = () => {
+        if (!reducedMotion.matches) animation?.play();
+      };
+
+      marquee.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse" && !dragging) pause();
+      });
+      marquee.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && !dragging) play();
+      });
+
+      marquee.addEventListener("pointerdown", (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        dragging = true;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startOffset = manualOffset;
+        animation = track.getAnimations()[0] || animation;
+        startTime = Number(animation?.currentTime) || 0;
+        pause();
+        marquee.classList.add("is-dragging");
+        marquee.setPointerCapture(pointerId);
+        if (event.pointerType === "mouse") event.preventDefault();
+      });
+
+      marquee.addEventListener("pointermove", (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        const deltaX = event.clientX - startX;
+        const distance = track.scrollWidth / 2;
+        const duration = Number(animation?.effect?.getComputedTiming().duration);
+        if (animation && distance > 0 && Number.isFinite(duration) && duration > 0) {
+          const nextTime = startTime - deltaX * duration / distance;
+          animation.currentTime = ((nextTime % duration) + duration) % duration;
+        } else {
+          manualOffset = startOffset + deltaX;
+          track.style.transform = `translateX(${manualOffset}px)`;
+        }
+      });
+
+      const finishDrag = (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        dragging = false;
+        pointerId = null;
+        marquee.classList.remove("is-dragging");
+        if (event.pointerType !== "mouse") play();
+      };
+
+      marquee.addEventListener("pointerup", finishDrag);
+      marquee.addEventListener("pointercancel", (event) => {
+        finishDrag(event);
+        play();
+      });
+      reducedMotion.addEventListener?.("change", () => {
+        if (reducedMotion.matches) pause();
+        else if (!marquee.matches(":hover")) play();
+      });
+    })();
+
 
     const siteNav = document.querySelector("#site-nav");
     const heroSection = siteNav?.nextElementSibling;
@@ -2293,7 +2423,7 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       }, 3200);
     }
   </script>
-  <script defer src="assets/js/site-navigation.js?v=20261214-no-lab"></script>
+  <script defer src="assets/js/site-navigation.js?v=20261214-circuit-radius"></script>
 </body>
 
 </html>

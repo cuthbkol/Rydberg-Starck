@@ -174,7 +174,6 @@
     card.classList.add(isActionable ? 'rsl-circuit-card--action' : 'rsl-circuit-card--info');
 
     const circuit = document.createElementNS(svgNS, 'svg');
-    circuit.setAttribute('viewBox', '0 0 100 100');
     circuit.setAttribute('preserveAspectRatio', 'none');
     circuit.setAttribute('aria-hidden', 'true');
     circuit.setAttribute('focusable', 'false');
@@ -182,20 +181,36 @@
 
     const isStaffCard = Boolean(card.closest('#team'));
     const trace = document.createElementNS(svgNS, isStaffCard ? 'circle' : 'rect');
-    if (isStaffCard) {
-      trace.setAttribute('cx', '50');
-      trace.setAttribute('cy', '50');
-      trace.setAttribute('r', '47');
-    } else {
-      trace.setAttribute('x', '1');
-      trace.setAttribute('y', '1');
-      trace.setAttribute('width', '98');
-      trace.setAttribute('height', '98');
-      trace.setAttribute('rx', '7');
-    }
     trace.setAttribute('pathLength', '1000');
     circuit.append(trace);
     card.prepend(circuit);
+
+    const fitCircuitToCard = () => {
+      const bounds = card.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      circuit.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+
+      const cardStyle = getComputedStyle(card);
+      const borderWidth = parseFloat(cardStyle.borderTopWidth) || 0;
+      const strokeInset = borderWidth + 0.8;
+      if (isStaffCard) {
+        trace.setAttribute('cx', bounds.width / 2);
+        trace.setAttribute('cy', bounds.height / 2);
+        trace.setAttribute('r', Math.max(0, Math.min(bounds.width, bounds.height) / 2 - strokeInset));
+        return;
+      }
+
+      const radius = Math.max(0, (parseFloat(cardStyle.borderTopLeftRadius) || 0) - strokeInset);
+      trace.setAttribute('x', strokeInset);
+      trace.setAttribute('y', strokeInset);
+      trace.setAttribute('width', Math.max(0, bounds.width - strokeInset * 2));
+      trace.setAttribute('height', Math.max(0, bounds.height - strokeInset * 2));
+      trace.setAttribute('rx', radius);
+      trace.setAttribute('ry', radius);
+    };
+    fitCircuitToCard();
+    if ('ResizeObserver' in window) new ResizeObserver(fitCircuitToCard).observe(card);
+    else window.addEventListener('resize', fitCircuitToCard, { passive: true });
 
     if (card.matches('#services .landing-service-card:nth-child(3), #services .landing-service-card:nth-child(4)')) {
       card.style.setProperty('--rsl-circuit-color', '#f58220');

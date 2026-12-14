@@ -1078,7 +1078,7 @@
     }
     const progress = document.getElementById("page-progress"); let progressFrame = 0; const updateProgress = () => { if (!progress || progressFrame) return; progressFrame = requestAnimationFrame(() => { const maxScroll = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (maxScroll > 0 ? scrollY / maxScroll : 0) + ")"; progressFrame = 0 }) }; updateProgress(); addEventListener("scroll", updateProgress, { passive: true }); addEventListener("resize", updateProgress, { passive: true });
   </script>
-  <script defer src="../assets/js/site-navigation.js?v=20261214-no-lab"></script>
+  <script defer src="../assets/js/site-navigation.js?v=20261214-circuit-radius"></script>
 </body>
 
 </html>
