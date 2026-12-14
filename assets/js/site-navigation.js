@@ -16,6 +16,21 @@
     const normalizePath = (path) => path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
     const currentPath = normalizePath(window.location.pathname);
     const isHomePage = currentPath === normalizePath(homeUrl.pathname);
+    if (!isHomePage) {
+      const navShell = nav.closest('header') || nav;
+      navShell.classList.add('rsl-scroll-nav');
+      const main = nav.closest('main') || navShell.nextElementSibling;
+      const hero = main?.firstElementChild;
+      const updateScrollStyle = () => {
+        const threshold = hero
+          ? Math.max(0, hero.getBoundingClientRect().bottom + window.scrollY - navShell.offsetHeight)
+          : 8;
+        navShell.classList.toggle('is-scrolled', window.scrollY > threshold);
+      };
+      updateScrollStyle();
+      window.addEventListener('scroll', updateScrollStyle, { passive: true });
+      window.addEventListener('resize', updateScrollStyle, { passive: true });
+    }
     const canonicalLinks = [
       ['Home', homeUrl.href],
       ['About', new URL('about.html', pagesUrl).href],
