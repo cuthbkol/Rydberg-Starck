@@ -9,6 +9,18 @@
     );
     if (!logo) return;
 
+    const navShell = nav.closest('header') || nav;
+    nav.classList.add('site-nav');
+    navShell.classList.add('rsl-nav-shell');
+    const updateScrollStyle = () => {
+      const scrolled = window.scrollY > 8;
+      nav.classList.toggle('is-scrolled', scrolled);
+      if (navShell !== nav) navShell.classList.toggle('is-scrolled', scrolled);
+    };
+    updateScrollStyle();
+    window.addEventListener('scroll', updateScrollStyle, { passive: true });
+    window.addEventListener('resize', updateScrollStyle, { passive: true });
+
     const themeToggle = nav.querySelector('#theme-toggle');
     const existingLinks = [...nav.querySelectorAll('a')].filter((link) => link !== logo);
     const homeUrl = new URL(logo.getAttribute('href'), window.location.href);
@@ -21,7 +33,7 @@
       ['About', new URL('about.html', pagesUrl).href],
       ['Services', isHomePage ? new URL('#services', homeUrl).href : new URL('services.html', pagesUrl).href],
       ['Gallery', new URL('gallery.html', pagesUrl).href],
-      ['Digital Malawi Project', new URL('digital-malawi.html', pagesUrl).href],
+      ['DIGMAP', new URL('digital-malawi.html', pagesUrl).href],
       ['Lab', new URL('lab.html', pagesUrl).href],
       ['Contact', new URL('contact.html', pagesUrl).href],
     ];
@@ -33,7 +45,7 @@
       const link = existingLinks.find((item) => {
         if (usedLinks.has(item)) return false;
         const itemLabel = normalizeLabel(item.textContent);
-        return itemLabel === expected || (label === 'Digital Malawi Project' && itemLabel === 'blog');
+        return itemLabel === expected || (label === 'DIGMAP' && ['digital malawi project', 'blog'].includes(itemLabel));
       }) || Object.assign(document.createElement('a'), { className: linkTemplate?.className || '' });
       usedLinks.add(link);
       link.textContent = label;

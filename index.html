@@ -1321,7 +1321,7 @@
     }
   </style>
   <title>Rydberg Starck</title>
-  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261209-nav-uniform">
+  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261214-scroll-glass">
 </head>
 
 <body>
@@ -1338,7 +1338,7 @@
         <li><a class="hover:text-[#1ca0a2]" href="pages/about.html">About</a></li>
         <li><a class="hover:text-[#1ca0a2]" href="#services">Services</a></li>
         <li><a class="hover:text-[#1ca0a2]" href="pages/gallery.html">Gallery</a></li>
-        <li><a class="hover:text-[#1ca0a2]" href="pages/digital-malawi.html">Digital Malawi Project</a></li>
+        <li><a class="hover:text-[#1ca0a2]" href="pages/digital-malawi.html">DIGMAP</a></li>
         <li><a class="hover:text-[#1ca0a2]" href="pages/lab.html">Lab</a></li>
         <li><a class="hover:text-[#1ca0a2]" href="pages/contact.html">Contact</a></li>
       </ul>
@@ -2222,16 +2222,6 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
 
 
 
-    const siteNav = document.querySelector("#site-nav");
-    const heroSection = siteNav?.nextElementSibling;
-    if (siteNav && heroSection) {
-      const updateNavStyle = () => {
-        siteNav.classList.toggle("is-scrolled", window.scrollY > heroSection.offsetHeight - siteNav.offsetHeight);
-      };
-      updateNavStyle();
-      window.addEventListener("scroll", updateNavStyle, { passive: true });
-    }
-
     const progressBar = document.querySelector("#page-progress");
     let progressFrame = 0;
     const updatePageProgress = () => {
@@ -2295,7 +2285,7 @@ via-[#FBAB32] via-[#F58220] to-[#F15A24]"></div>
       }, 3200);
     }
   </script>
-  <script defer src="assets/js/site-navigation.js?v=20261212-home-services"></script>
+  <script defer src="assets/js/site-navigation.js?v=20261214-scroll-glass"></script>
 </body>
 
 </html>
