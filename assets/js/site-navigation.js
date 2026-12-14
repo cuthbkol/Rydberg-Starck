@@ -9,18 +9,6 @@
     );
     if (!logo) return;
 
-    const navShell = nav.closest('header') || nav;
-    nav.classList.add('site-nav');
-    navShell.classList.add('rsl-nav-shell');
-    const updateScrollStyle = () => {
-      const scrolled = window.scrollY > 8;
-      nav.classList.toggle('is-scrolled', scrolled);
-      if (navShell !== nav) navShell.classList.toggle('is-scrolled', scrolled);
-    };
-    updateScrollStyle();
-    window.addEventListener('scroll', updateScrollStyle, { passive: true });
-    window.addEventListener('resize', updateScrollStyle, { passive: true });
-
     const themeToggle = nav.querySelector('#theme-toggle');
     const existingLinks = [...nav.querySelectorAll('a')].filter((link) => link !== logo);
     const homeUrl = new URL(logo.getAttribute('href'), window.location.href);
