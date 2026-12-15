@@ -824,24 +824,25 @@
     }
 
     html[data-theme="light"] #site-nav {
-      color: #10282a;
-      background: linear-gradient(180deg, rgba(245, 251, 252, .96), rgba(245, 251, 252, .82));
-      border-bottom: 1px solid rgba(14, 82, 85, .1);
+      color: #effafa;
+      background: transparent;
+      border-bottom: 1px solid transparent;
     }
 
     html[data-theme="light"] #site-nav.is-scrolled {
       background: rgba(245, 251, 252, .97);
+      border-bottom-color: rgba(14, 82, 85, .1);
     }
 
-    html[data-theme="light"] #site-nav a {
+    html[data-theme="light"] #site-nav.is-scrolled a {
       color: #123638;
     }
 
-    html[data-theme="light"] #site-nav a:hover {
+    html[data-theme="light"] #site-nav.is-scrolled a:hover {
       color: #0e8285;
     }
 
-    html[data-theme="light"] #site-nav img {
+    html[data-theme="light"] #site-nav.is-scrolled img {
       filter: brightness(0);
     }
 
@@ -1375,7 +1376,7 @@
     }
   </style>
   <title>Rydberg Starck</title>
-  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261214-nav-transparency">
+  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261215-light-nav">
 </head>
 
 <body>

@@ -463,3 +463,50 @@ html[data-theme="light"] .rsl-nav-drawer a[aria-current="page"] {
     height: 2.5rem;
   }
 }
+
+/* Keep light-mode hero navigation readable while the bar is transparent. */
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a,
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a {
+  color: rgba(255,255,255,.94) !important;
+}
+
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:hover,
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:focus-visible,
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a[aria-current="page"],
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:hover,
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:focus-visible,
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a[aria-current="page"] {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #67e8f9 !important;
+}
+
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-row > a:first-child img,
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-row > a:first-child img {
+  filter: none !important;
+}
+
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) .rsl-nav-controls .theme-toggle,
+html[data-theme="light"] #site-nav:not(.is-scrolled) .rsl-nav-controls .theme-toggle {
+  border-color: rgba(255,255,255,.32) !important;
+  background: rgba(7,21,24,.5) !important;
+  color: #effafa !important;
+}
+
+html[data-theme="light"] .rsl-scroll-nav.is-scrolled .rsl-nav-drawer.is-desktop a,
+html[data-theme="light"] #site-nav.is-scrolled .rsl-nav-drawer.is-desktop a {
+  color: #294965 !important;
+}
+
+html[data-theme="light"] .rsl-scroll-nav.is-scrolled .rsl-nav-drawer.is-desktop a:hover,
+html[data-theme="light"] .rsl-scroll-nav.is-scrolled .rsl-nav-drawer.is-desktop a:focus-visible,
+html[data-theme="light"] .rsl-scroll-nav.is-scrolled .rsl-nav-drawer.is-desktop a[aria-current="page"],
+html[data-theme="light"] #site-nav.is-scrolled .rsl-nav-drawer.is-desktop a:hover,
+html[data-theme="light"] #site-nav.is-scrolled .rsl-nav-drawer.is-desktop a:focus-visible,
+html[data-theme="light"] #site-nav.is-scrolled .rsl-nav-drawer.is-desktop a[aria-current="page"] {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #087b83 !important;
+}

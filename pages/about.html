@@ -8,7 +8,7 @@
   <title>About Rydberg Starck | Rydberg Starck</title>
   <script>try { if (localStorage.getItem("rsl-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (_) { }</script>
   <link href="../output.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261214-nav-transparency">
+  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261215-light-nav">
   <style>
     :root { color-scheme: dark; --about-bg:#071518; --about-panel:rgba(255,255,255,.035); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#adc2c4; --about-accent:#67e8f9; }
     html[data-theme="light"] { color-scheme:light; --about-bg:#eef6f7; --about-panel:rgba(255,255,255,.66); --about-line:rgba(18,98,98,.22); --about-text:#10282a; --about-muted:#49666a; --about-accent:#0e8285; }
@@ -30,6 +30,11 @@
     html[data-theme="light"] .theme-switch-track>span { transform:translateX(.85rem); }
     html[data-theme="light"] .theme-sun { display:none; }
     html[data-theme="light"] .theme-moon { display:block; }
+    html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a { color:rgba(255,255,255,.94)!important; }
+    html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:hover,html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:focus-visible,html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a[aria-current="page"] { color:#67e8f9!important; }
+    html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:hover,html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a:focus-visible,html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .rsl-nav-drawer.is-desktop a[aria-current="page"] { border-color:transparent!important; background:transparent!important; box-shadow:none!important; }
+    html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) img { filter:none; }
+    html[data-theme="light"] .site-nav.rsl-scroll-nav:not(.is-scrolled) .theme-toggle { border-color:rgba(255,255,255,.3); background:rgba(7,21,24,.5); color:#effafa; }
     .about-hero { position:relative; isolation:isolate; overflow:hidden; min-height:820px; border-bottom:1px solid var(--about-line); background:radial-gradient(ellipse at 82% 30%,rgba(18,98,98,.24),transparent 42%),radial-gradient(ellipse at 18% 82%,rgba(103,232,249,.08),transparent 35%),var(--about-bg); color:var(--about-text); }
     .about-hero-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 7%; opacity:.9; filter:saturate(.72) contrast(1.08); }
     .about-hero:before { position:absolute; z-index:-1; inset:0; background-image:linear-gradient(90deg,rgba(7,21,24,.82) 0%,rgba(7,21,24,.66) 48%,rgba(7,21,24,.58) 100%),linear-gradient(rgba(111,220,219,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,220,219,.035) 1px,transparent 1px); background-size:auto,62px 62px,62px 62px; content:""; mask-image:linear-gradient(90deg,transparent,#000 18%,#000 90%,transparent); }
@@ -96,6 +101,29 @@
     html[data-theme="light"] .about-impact-item span { color:#49666a; }
     html[data-theme="light"] .about-impact .about-path-arrow { color:#0e8285; }
     .about-next { width:100%; margin:0; padding:5rem max(1.5rem,calc((100% - 1280px)/2)) 6rem; background:#092B2B; }
+    .about-location { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); background:#071518; }
+    .about-location-layout { display:grid; width:min(100%,1120px); grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); align-items:stretch; gap:1.25rem; margin:0 auto; }
+    .about-share-card { display:flex; align-self:start; flex-direction:column; overflow:hidden; border:1px solid rgba(255,255,255,.72); border-radius:2rem; background:#eef3f4; padding:1.5rem; color:#1c292b; box-shadow:0 24px 70px rgba(0,0,0,.22); }
+    .about-place-well { border-radius:1.5rem; background:#e2e8e9; padding:1rem; }
+    .about-place-preview { display:grid; min-height:128px; grid-template-columns:minmax(120px,.72fr) minmax(0,1fr); overflow:hidden; border-radius:1.1rem; background:#f8fbfc; color:#1b292b; text-decoration:none; box-shadow:0 7px 18px rgba(21,43,45,.25); transition:transform .2s,box-shadow .2s; }
+    .about-place-preview:hover { transform:translateY(-2px); box-shadow:0 11px 24px rgba(21,43,45,.27); }
+    .about-place-preview img { width:100%; height:100%; min-height:128px; object-fit:cover; object-position:center 28%; }
+    .about-place-details { display:flex; flex-direction:column; justify-content:center; padding:1rem; }
+    .about-place-details strong { font-size:.96rem; font-weight:650; }
+    .about-place-details span { margin-top:.25rem; color:#667477; font-size:.85rem; }
+    .about-place-details small { margin-top:.2rem; color:#087c8a; font-size:.82rem; }
+    .about-share-socials { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.5rem; margin-top:1rem; border-radius:1.5rem; background:#fff; padding:1rem .75rem .85rem; }
+    .about-share-social { display:flex; width:3rem; height:3rem; min-width:0; flex:none; flex-direction:column; align-items:center; justify-self:center; gap:0; color:#263638; font-size:.72rem; text-decoration:none; }
+    .about-share-social-icon { display:grid; width:3rem; height:3rem; place-items:center; border-radius:50%; background:#087f8c; color:white; transition:filter .18s; }
+    .about-share-social:hover .about-share-social-icon { filter:brightness(1.12); }
+    .about-share-social-icon svg { width:1.35rem; height:1.35rem; }
+    .about-share-foot { margin:.95rem .5rem 0; color:#58686b; font-size:.8rem; }
+    .about-map-frame { align-self:stretch; min-height:0; overflow:hidden; border:1px solid var(--about-line); border-radius:1.5rem; background:var(--about-panel); box-shadow:0 24px 70px rgba(0,0,0,.18); }
+    .about-map-frame iframe { display:block; width:100%; height:100%; border:0; filter:grayscale(.25) saturate(.78) contrast(1.04); }
+    html[data-theme="light"] .about-location { background:#eef6f7; }
+    html[data-theme="light"] .about-map-frame { border-color:rgba(18,98,98,.22); background:rgba(255,255,255,.66); }
+    html[data-theme="light"] .about-map-frame iframe { filter:none; }
+    @media(max-width:980px) { .about-location-layout { width:min(100%,680px); grid-template-columns:1fr; } .about-map-frame { aspect-ratio:16/10; } }
     html[data-theme="light"] .about-hero { --about-bg:#071518; --about-panel:rgba(255,255,255,.035); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#adc2c4; --about-accent:#67e8f9; }
     html[data-theme="light"] .about-hero .about-copy h1 { color:#fff; }
     html[data-theme="light"] .about-hero .about-copy h1 span { color:#67e8f9; }
@@ -121,7 +149,7 @@
     html[data-theme="light"] .about-footer { border-color:rgba(18,98,98,.16); background:#eef6f7; color:#49666a; }
     html[data-theme="light"] .about-footer a { color:#10282a; }
     @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-paths { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-values { grid-template-columns:repeat(3,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-impact-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-guidance { min-height:0; display:block; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-purpose,.about-impact,.about-principles { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-guidance { min-height:0; display:block; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-purpose,.about-impact,.about-principles,.about-location { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-share-card { border-radius:1.5rem; padding:1rem; } .about-place-well { padding:.65rem; } .about-place-preview { grid-template-columns:112px minmax(0,1fr); } .about-place-details { padding:.75rem; } .about-place-details strong { font-size:.85rem; } .about-place-details span,.about-place-details small { font-size:.74rem; } .about-share-socials { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:.9rem; } .about-map-frame { aspect-ratio:4/3; } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
@@ -217,6 +245,47 @@
         <a class="about-path-card" href="training.html"><small>02 / Catalyst</small><h3>Training and Skills Development</h3><p>Build confidence with practical digital and technical skills.</p><span class="about-path-arrow">Discover Catalyst ↗</span></a>
         <a class="about-path-card" href="research-development.html"><small>03 / Discovery</small><h3>Research and Development</h3><p>Explore useful ideas, test prototypes, and turn promising concepts into working solutions.</p><span class="about-path-arrow">See our work ↗</span></a>
         <a class="about-path-card" href="consultancy.html"><small>04 / Advisory</small><h3>Consultancy</h3><p>Make informed technology decisions and move from strategy to implementation.</p><span class="about-path-arrow">Work with us ↗</span></a>
+      </div>
+    </section>
+    <section class="about-location" aria-labelledby="about-location-title">
+      <div class="about-section-heading">
+        <span class="about-kicker">Visit us</span>
+        <h2 id="about-location-title">Find us in Blantyre.</h2>
+        <p>Our office is in Blantyre, Malawi. Use the map to plan your visit.</p>
+      </div>
+      <div class="about-location-layout">
+        <div class="about-share-card" data-rsl-circuit-ready="true">
+          <div class="about-place-well">
+            <a class="about-place-preview" href="https://maps.app.goo.gl/2eUDGZwhk18YNRmv5" target="_blank" rel="noopener noreferrer" aria-label="Open Rydberg Starck Limited in Google Maps">
+              <img src="../assets/Images/starck-office-about-hero.png" alt="Rydberg Starck office in Blantyre" loading="lazy">
+              <span class="about-place-details"><strong>Rydberg Starck Limited</strong><span>52V5+63Q, Blantyre</span><small>maps.app.goo.gl</small></span>
+            </a>
+          </div>
+          <nav class="about-share-socials" aria-label="Follow Rydberg Starck on social media">
+            <a class="about-share-social" href="https://web.facebook.com/rydbergstarck" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on Facebook">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V10H6.8v3h2.8v8h3.9Z"/></svg></span>
+            </a>
+            <a class="about-share-social" href="https://www.linkedin.com/company/rydberg-starck/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on LinkedIn">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7V21H3.4zM9.2 9.5h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.2V21h-3.6v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.2z"/></svg></span>
+            </a>
+            <a class="about-share-social" href="https://www.instagram.com/rydbergstarck" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on Instagram">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+            </a>
+            <a class="about-share-social" href="https://www.youtube.com/@RydbergStarck" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on YouTube">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-2 .5-5.8.5-5.8s0-3.8-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z"/></svg></span>
+            </a>
+            <a class="about-share-social" href="https://www.twitter.com/rydbergstarck" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on X">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4z"/></svg></span>
+            </a>
+            <a class="about-share-social" href="https://www.tiktok.com/rydbergstarck" target="_blank" rel="noopener noreferrer" aria-label="Rydberg Starck on TikTok">
+              <span class="about-share-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.2a5.8 5.8 0 0 1-3.5-1.2v8.2a6.2 6.2 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 1.9 2.7V2h3.4a5.8 5.8 0 0 0 3.5 3.2v1Z"/></svg></span>
+            </a>
+          </nav>
+          <p class="about-share-foot">Rydberg Starck Limited · Blantyre, Malawi</p>
+        </div>
+        <div class="about-map-frame">
+          <iframe title="Google Map showing Rydberg Starck Limited in Blantyre, Malawi" src="https://maps.google.com/maps?q=-15.8070829,35.0074219&z=16&t=k&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
     </section>
   </main>
