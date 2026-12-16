@@ -652,7 +652,7 @@
     .team-molecule-bond { fill:none;stroke:rgba(103,232,249,.3);stroke-width:2.2;stroke-linecap:round }
     .team-molecule-bond-core { fill:none;stroke:rgba(179,247,250,.32);stroke-width:.8;stroke-linecap:round }
     .team-molecule-joint { fill:#67e8f9;stroke:#092b2b;stroke-width:1.5;filter:drop-shadow(0 0 4px rgba(103,232,249,.42)) }
-    html:not([data-theme="light"]) #team .team-molecule-joints { display:none }
+    #team .team-molecule-joints { display:none }
     .team-molecule-bonds-mobile { display:none }
 
     @media(max-width:767px) {
@@ -864,16 +864,16 @@
     }
 
     html[data-theme="light"] #team {
-      background: #092B2B;
-      border-color: rgba(255, 255, 255, .16);
+      background: #eef5f6;
+      border-color: #d4e1e2;
     }
 
     html[data-theme="light"] #team > div > .page-reveal > div > h2 {
-      color: #f0f8f7;
+      color: #10282a;
     }
 
     html[data-theme="light"] #team > div > .page-reveal > p {
-      color: #c1d3d2;
+      color: #40585b;
     }
 
     html[data-theme="light"] #about h2,
@@ -985,19 +985,22 @@
     }
 
     html[data-theme="light"] #team article {
-      border-color: #d1e0e1;
-      background: #fff;
-      box-shadow: 0 12px 32px rgba(13, 55, 58, .055);
+      border-color: rgba(160, 205, 207, .2);
+      background: #0f3333;
+      box-shadow: inset 0 0 28px rgba(103, 232, 249, .045);
+      color: #f8fafc;
     }
 
     html[data-theme="light"] #team p.text-cyan-200\/75 {
+      color: #a5f3fc;
+    }
+
+    html[data-theme="light"] #team .page-reveal>div>p.text-cyan-300 {
       color: #0e8285;
     }
 
-    html[data-theme="light"] #team article>div>span {
-      color: #0e8285;
-      border-color: #c8dddd;
-      background: #edf7f7;
+    html[data-theme="light"] #team .team-molecule-grid>article h3 {
+      color: #effafa;
     }
 
     html[data-theme="light"] #highlights iframe {
@@ -1376,7 +1379,8 @@
     }
   </style>
   <title>Rydberg Starck</title>
-  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261215-light-nav">
+  <link rel="stylesheet" href="assets/css/site-navigation.css?v=20261216-icon-theme-control">
+  <link rel="stylesheet" href="assets/css/site-footer.css?v=20261216-home-footer">
 </head>
 
 <body>
@@ -1459,7 +1463,7 @@
           <a href="#services"
             class="inline-flex items-center gap-3 rounded-full bg-cyan-300 px-6 py-3 font-extrabold text-[#071518] transition hover:bg-white">Explore
             our ecosystem <span aria-hidden="true">↓</span></a>
-          <a href="#team"
+          <a href="pages/about.html#team"
             class="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/[.06] px-6 py-3 font-bold text-white backdrop-blur transition hover:border-white/60 hover:bg-white/10">Meet
             the team <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1677,107 +1681,6 @@
     </div>
   </section>
 
-  <!-- The people behind the work -->
-  <section id="team" class="border-b border-white/10 bg-[#092B2B] py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="page-reveal flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p class="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.23em] text-cyan-300">
-            <span class="h-px w-8 bg-cyan-300"></span> The people behind the work
-          </p>
-          <h2 class="text-4xl font-black tracking-tight sm:text-5xl">Different strengths. Shared purpose.</h2>
-        </div>
-        <p class="max-w-xl leading-relaxed text-white/55">A team connecting software, programs, engineering, and
-          operations to turn good ideas into useful work.</p>
-      </div>
-      <div class="team-molecule-shell">
-        <svg class="team-molecule-bonds team-molecule-bonds-desktop" viewBox="0 0 1000 638" preserveAspectRatio="none" aria-hidden="true">
-          <path class="team-molecule-bond" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
-          <path class="team-molecule-bond-core" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
-          <g class="team-molecule-joints"><circle cx="206" cy="165" r="3.2"/><circle cx="158" cy="249" r="3.2"/><circle cx="306" cy="148" r="3.2"/><circle cx="440" cy="266" r="3.2"/><circle cx="694" cy="148" r="3.2"/><circle cx="560" cy="266" r="3.2"/><circle cx="794" cy="165" r="3.2"/><circle cx="842" cy="249" r="3.2"/><circle cx="158" cy="389" r="3.2"/><circle cx="206" cy="473" r="3.2"/><circle cx="560" cy="372" r="3.2"/><circle cx="694" cy="490" r="3.2"/><circle cx="842" cy="389" r="3.2"/><circle cx="794" cy="473" r="3.2"/></g>
-        </svg>
-        <svg class="team-molecule-bonds team-molecule-bonds-mobile" viewBox="0 0 400 716" preserveAspectRatio="none" aria-hidden="true">
-          <path class="team-molecule-bond" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
-          <path class="team-molecule-bond-core" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
-          <g class="team-molecule-joints"><circle cx="156.6" cy="126.8" r="3.2"/><circle cx="243.4" cy="209.2" r="3.2"/><circle cx="300" cy="143" r="3.2"/><circle cx="300" cy="193" r="3.2"/><circle cx="243.4" cy="126.8" r="3.2"/><circle cx="156.6" cy="209.2" r="3.2"/><circle cx="100" cy="341" r="3.2"/><circle cx="100" cy="375" r="3.2"/><circle cx="300" cy="341" r="3.2"/><circle cx="300" cy="375" r="3.2"/><circle cx="156.6" cy="506.8" r="3.2"/><circle cx="243.4" cy="589.2" r="3.2"/></g>
-        </svg>
-        <div class="team-molecule-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">YC</span>
-            <div>
-              <h3 class="font-bold">Yusuf Chimole</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Founder &amp; CEO</p>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">CM</span>
-            <div>
-              <h3 class="font-bold">Cuthbert Magawa</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Programs Manager</p>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">ET</span>
-            <div>
-              <h3 class="font-bold">Elapo Trigu</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Programs Associate</p>
-            </div>
-          </div>
-        </article>
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">VN</span>
-            <div>
-              <h3 class="font-bold">Vera Newa</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Finance &amp; Administration</p>
-            </div>
-          </div>
-        </article>
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">TS</span>
-            <div>
-              <h3 class="font-bold">Thuwaiba Saeed</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Communications Associate</p>
-            </div>
-          </div>
-        </article>
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">SD</span>
-            <div>
-              <h3 class="font-bold">Skills Development</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Consultants &amp; Trainers</p>
-            </div>
-          </div>
-        </article>
-        <article
-          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
-          <div class="flex items-center gap-4"><span
-              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">EN</span>
-            <div>
-              <h3 class="font-bold">Engineering Team</h3>
-              <p class="mt-1 text-sm text-cyan-200/75">Developers &amp; Partners</p>
-            </div>
-          </div>
-        </article>
-      </div>
-      </div>
-    </div>
-  </section>
 
 
   <!-- Gradient above Partners -->

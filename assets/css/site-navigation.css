@@ -437,6 +437,45 @@ html[data-theme="light"] .rsl-nav-drawer a[aria-current="page"] {
   html[data-theme="light"] .rsl-nav-drawer { background: transparent; box-shadow: none; }
 }
 
+/* Compact icon-only day/night control, shared across the site. */
+#theme-toggle.theme-toggle {
+  display: inline-grid;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  place-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 50%;
+  background: rgba(255,255,255,.035);
+  color: rgba(239,250,250,.92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  transition: background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+
+#theme-toggle.theme-toggle:hover { transform: translateY(-1px); background: rgba(255,255,255,.1); }
+#theme-toggle.theme-toggle:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+#theme-toggle [data-theme-label],
+#theme-toggle .theme-switch-track { display: none !important; }
+#theme-toggle .theme-sun,
+#theme-toggle .theme-moon { width: 1rem; height: 1rem; }
+html:not([data-theme="light"]) #theme-toggle .theme-sun { display: block; }
+html:not([data-theme="light"]) #theme-toggle .theme-moon { display: none; }
+html[data-theme="light"] #theme-toggle.theme-toggle { border-color: rgba(18,98,98,.24); background: rgba(255,255,255,.68); color: #123638; }
+html[data-theme="light"] #theme-toggle.theme-toggle:hover { background: rgba(255,255,255,.9); }
+html[data-theme="light"] #theme-toggle .theme-sun { display: none; }
+html[data-theme="light"] #theme-toggle .theme-moon { display: block; }
+
+html[data-theme="light"] .rsl-scroll-nav:not(.is-scrolled) #theme-toggle.theme-toggle,
+html[data-theme="light"] #site-nav:not(.is-scrolled) #theme-toggle.theme-toggle {
+  border-color: rgba(255,255,255,.32);
+  background: rgba(7,21,24,.5);
+  color: #effafa;
+}
+
 @media (max-width: 520px) {
   .rsl-nav-row { gap: .45rem; }
 
@@ -450,13 +489,12 @@ html[data-theme="light"] .rsl-nav-drawer a[aria-current="page"] {
   .rsl-nav-controls { gap: .4rem; }
 
   .rsl-nav-controls #theme-toggle {
-    min-height: 2.5rem;
-    gap: .35rem !important;
-    padding: .35rem !important;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    gap: 0 !important;
+    padding: 0 !important;
   }
-
-  .rsl-nav-controls #theme-toggle [data-theme-label] { display: none !important; }
-  .rsl-nav-controls #theme-toggle .theme-switch-track { width: 1.8rem; }
 
   .rsl-menu-toggle {
     width: 2.5rem;

@@ -8,7 +8,7 @@
   <title>Contact | Rydberg Starck</title>
   <script>try { if (localStorage.getItem("rsl-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (_) { }</script>
   <link href="../output.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261215-light-nav">
+  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261216-icon-theme-control">
   <style>
     :root { color-scheme: dark; --contact-bg:#071518; --contact-panel:rgba(255,255,255,.035); --contact-line:rgba(160,205,207,.2); --contact-text:#effafa; --contact-muted:#adc2c4; --contact-accent:#67e8f9; }
     html[data-theme="light"] { color-scheme:light; --contact-bg:#eef6f7; --contact-panel:rgba(255,255,255,.66); --contact-line:rgba(18,98,98,.22); --contact-text:#10282a; --contact-muted:#49666a; --contact-accent:#0e8285; }
@@ -83,6 +83,7 @@
     @media(max-width:680px) { .contact-hero,.contact-layout { min-height:0; } .contact-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .contact-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .contact-panel { border-radius:1rem; } .contact-next { padding:3.5rem 1rem 4rem; } .contact-next-head { display:block; } .contact-next-head>p { margin-top:.8rem; } .contact-paths { gap:.7rem; } .contact-path-card { min-height:200px; padding:1rem; } .contact-path-card h3 { font-size:.95rem; } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
+  <link rel="stylesheet" href="../assets/css/site-footer.css?v=20261216-home-footer">
 </head>
 <body>
   <nav id="site-nav" class="site-nav fixed top-0 z-50 w-full px-6 py-3 text-white">
@@ -127,7 +128,58 @@
       </div>
     </section>
   </main>
-  <footer class="contact-footer"><p>© 2026 Rydberg Starck Limited · Blantyre, Malawi</p><p><a href="mailto:ychimole@rydbergstarck.com">ychimole@rydbergstarck.com</a> · <a href="tel:+265998842444">(+265) 998 842 444</a></p></footer>
+    <footer class="bg-[#111c24] flex flex-wrap items-center justify-center gap-8 p-6 font-medium text-white md:gap-12">
+    <div><a href="../index.html" aria-label="Rydberg Starck home"><img src="../assets/Images/rydberg-starck-nav.png"
+          alt="Rydberg Starck — Infinite Possibilities" class="h-12 w-auto"></a></div>
+    <div class="pt-2"><a href="https://rydbergstarck.com" class="hover:text-[#1ca0a2] duration-400 items-center">&copy;
+        2025 Rydberg Starck Limited</a></div>
+    <div class="flex items-center gap-3">
+      <a href="https://web.facebook.com/rydbergstarck" aria-label="Rydberg Starck on Facebook"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V10H6.8v3h2.8v8h3.9Z">
+          </path>
+        </svg></a>
+      <a href="https://www.linkedin.com/company/rydberg-starck/?viewAsMember=true"
+        aria-label="Rydberg Starck on LinkedIn" class="rounded-full bg-white/10 p-2 transition"><svg
+          class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7V21H3.4zM9.2 9.5h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.2V21h-3.6v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.2z">
+          </path>
+        </svg></a>
+      <a href="https://www.instagram.com/rydbergstarck" aria-label="Rydberg Starck on Instagram"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M17.5 6.5h.01"></path>
+        </svg></a>
+      <a href="https://www.youtube.com/@RydbergStarck" aria-label="Rydberg Starck on YouTube"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5" viewBox="0 0 24 24"
+          fill="currentColor" aria-hidden="true">
+          <path
+            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-2 .5-5.8.5-5.8s0-3.8-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z">
+          </path>
+        </svg></a>
+      <a href="https://www.twitter.com/rydbergstarck" aria-label="Rydberg Starck on X"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4z">
+          </path>
+        </svg></a>
+      <a href="https://www.tiktok.com/rydbergstarck" aria-label="Rydberg Starck on TikTok"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M19.6 6.2a5.8 5.8 0 0 1-3.5-1.2v8.2a6.2 6.2 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 1.9 2.7V2h3.4a5.8 5.8 0 0 0 3.5 3.2v1Z">
+          </path>
+        </svg></a>
+
+    </div>
+  </footer>
   <script>
     const themeToggle = document.getElementById("theme-toggle");
     const syncTheme = () => {

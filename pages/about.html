@@ -8,7 +8,7 @@
   <title>About Rydberg Starck | Rydberg Starck</title>
   <script>try { if (localStorage.getItem("rsl-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (_) { }</script>
   <link href="../output.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261215-light-nav">
+  <link rel="stylesheet" href="../assets/css/site-navigation.css?v=20261216-icon-theme-control">
   <style>
     :root { color-scheme: dark; --about-bg:#071518; --about-panel:rgba(255,255,255,.035); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#adc2c4; --about-accent:#67e8f9; }
     html[data-theme="light"] { color-scheme:light; --about-bg:#eef6f7; --about-panel:rgba(255,255,255,.66); --about-line:rgba(18,98,98,.22); --about-text:#10282a; --about-muted:#49666a; --about-accent:#0e8285; }
@@ -70,8 +70,8 @@
     .about-section-heading h2 { margin:.65rem 0 0; font-size:clamp(1.9rem,3.5vw,3rem); font-weight:850; letter-spacing:-.05em; line-height:1.05; }
     .about-section-heading p { margin:.8rem 0 0; color:var(--about-muted); line-height:1.7; }
     html[data-theme="light"] .about-section-heading p { color:#49666a; }
-    .about-guidance { --about-bg:#071918; --about-panel:rgba(255,255,255,.055); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#c0d0d1; --about-accent:#67e8f9; position:relative; isolation:isolate; display:flex; min-height:1320px; flex-direction:column; justify-content:center; overflow:hidden; color:var(--about-text); background-color:#126262; background-image:linear-gradient(90deg,rgba(7,25,24,.78),rgba(18,98,98,.68)),linear-gradient(135deg,rgba(28,160,162,.3),rgba(18,98,98,.24)),url("../assets/Images/about-guiding-principles-bg.jpg"); background-blend-mode:normal,screen,multiply; background-size:auto,auto,cover; background-position:center,center,center 48%; }
-    html[data-theme="light"] .about-guidance { color:var(--about-text); }
+    .about-guidance { --about-bg:#071918; --about-panel:rgba(255,255,255,.055); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#c0d0d1; --about-accent:#67e8f9; position:relative; isolation:isolate; display:block; overflow:hidden; color:var(--about-text); background-color:#092B2B; background-image:radial-gradient(ellipse at 82% 16%,rgba(18,98,98,.14),transparent 54%); }
+    html[data-theme="light"] .about-guidance { --about-panel:rgba(255,255,255,.55); --about-line:rgba(18,98,98,.18); --about-text:#10282a; --about-muted:#49666a; --about-accent:#0e8285; color:var(--about-text); background-color:#dfeceb; background-image:radial-gradient(ellipse at 82% 16%,rgba(18,98,98,.08),transparent 54%); }
     .about-purpose,.about-principles { background:transparent; }
     .about-purpose { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); }
     .about-purpose-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
@@ -87,20 +87,28 @@
     .about-principles { padding:4.5rem max(1.5rem,calc((100% - 1280px)/2)); }
     .about-principles-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
     .about-principle { min-height:165px; border:1px solid var(--about-line); border-radius:1rem; background:rgba(7,25,24,.3); padding:1.1rem; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    html[data-theme="light"] .about-principle { background:rgba(255,255,255,.55); }
     .about-principle small { color:var(--about-accent); font-family:ui-monospace,monospace; font-size:.65rem; font-weight:800; letter-spacing:.14em; }
     .about-principle h3 { margin:.75rem 0 .35rem; font-size:.96rem; font-weight:800; }
     .about-principle p { margin:0; color:var(--about-muted); font-size:.8rem; line-height:1.55; }
-    .about-impact { padding:4rem max(1.5rem,calc((100% - 1280px)/2)); background:#092B2B; color:#effafa; }
-    html[data-theme="light"] .about-impact { background:#dfeceb; color:#10282a; }
-    .about-impact-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.8rem; }
-    .about-impact-item { border:1px solid rgba(160,205,207,.2); border-radius:1rem; background:rgba(255,255,255,.035); padding:1.15rem; }
-    .about-impact-item strong { display:block; color:#67e8f9; font-size:clamp(1.45rem,2.4vw,2rem); font-weight:900; letter-spacing:-.04em; }
-    .about-impact-item span { display:block; margin-top:.35rem; color:#adc2c4; font-size:.76rem; line-height:1.45; }
-    html[data-theme="light"] .about-impact-item { border-color:rgba(18,98,98,.2); background:rgba(255,255,255,.65); }
-    html[data-theme="light"] .about-impact-item strong { color:#0e8285; }
-    html[data-theme="light"] .about-impact-item span { color:#49666a; }
+    .about-impact-shell { --about-panel:rgba(255,255,255,.055); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#c0d0d1; --about-accent:#67e8f9; background-color:#092B2B; background-image:linear-gradient(90deg,rgba(7,21,24,.88),rgba(7,21,24,.72)),url("../assets/Images/rsl-wallpaper.png"); background-position:center,center 44%; background-size:cover; background-repeat:no-repeat; color:#effafa; }
+    html[data-theme="light"] .about-impact-shell { --about-panel:rgba(255,255,255,.52); --about-line:rgba(18,98,98,.22); --about-text:#10282a; --about-muted:#49666a; --about-accent:#0e8285; background-color:#dfeceb; background-image:linear-gradient(90deg,rgba(238,246,247,.88),rgba(238,246,247,.76)),url("../assets/Images/rsl-wallpaper.png"); color:#10282a; }
+    html[data-theme="light"] .about-impact-shell .about-value { background:rgba(255,255,255,.58); color:#10282a; }
+    .about-impact { padding:5rem max(1.5rem,calc((100% - 1280px)/2)) 6rem; background:transparent; color:inherit; }
+    .about-story-intro { max-width:780px; margin-bottom:2.25rem; }
+    .about-story-intro h2 { margin:.65rem 0 .8rem; font-size:clamp(2rem,4vw,3.2rem); font-weight:900; letter-spacing:-.055em; line-height:1.04; }
+    .about-story-intro p { max-width:690px; margin:0; color:#c2d2d3; font-size:1rem; line-height:1.75; }
+    html[data-theme="light"] .about-story-intro p { color:#49666a; }
+    .about-story-grid { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; margin:0; padding:0; list-style:none; }
+    .about-story-grid::before { position:absolute; z-index:0; top:1.5rem; right:8%; left:8%; height:1px; background:linear-gradient(90deg,rgba(103,232,249,.12),rgba(103,232,249,.7),rgba(103,232,249,.12)); content:""; }
+    .about-story-card { position:relative; z-index:1; min-height:250px; border:1px solid var(--about-line); border-radius:1.25rem; background:var(--about-panel); padding:1.25rem; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .about-story-step { display:inline-flex; align-items:center; min-height:2rem; border:1px solid rgba(103,232,249,.35); border-radius:999px; background:#0b3434; padding:.25rem .7rem; color:#7ee8f1; font-family:ui-monospace,monospace; font-size:.66rem; font-weight:800; letter-spacing:.08em; }
+    .about-story-card h3 { margin:1.1rem 0 .55rem; font-size:1.12rem; font-weight:850; letter-spacing:-.025em; }
+    .about-story-card p { margin:0; color:var(--about-muted); font-size:.84rem; line-height:1.65; }
+    .about-story-card strong { color:var(--about-text); }
+    html[data-theme="light"] .about-story-grid::before { background:linear-gradient(90deg,rgba(14,130,133,.12),rgba(14,130,133,.52),rgba(14,130,133,.12)); }
+    html[data-theme="light"] .about-story-step { border-color:rgba(14,130,133,.28); background:rgba(220,240,239,.9); color:#087d80; }
     html[data-theme="light"] .about-impact .about-path-arrow { color:#0e8285; }
-    .about-next { width:100%; margin:0; padding:5rem max(1.5rem,calc((100% - 1280px)/2)) 6rem; background:#092B2B; }
     .about-location { padding:5rem max(1.5rem,calc((100% - 1280px)/2)); background:#071518; }
     .about-location-layout { display:grid; width:min(100%,1120px); grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); align-items:stretch; gap:1.25rem; margin:0 auto; }
     .about-share-card { display:flex; align-self:start; flex-direction:column; overflow:hidden; border:1px solid rgba(255,255,255,.72); border-radius:2rem; background:#eef3f4; padding:1.5rem; color:#1c292b; box-shadow:0 24px 70px rgba(0,0,0,.22); }
@@ -127,31 +135,91 @@
     html[data-theme="light"] .about-hero { --about-bg:#071518; --about-panel:rgba(255,255,255,.035); --about-line:rgba(160,205,207,.2); --about-text:#effafa; --about-muted:#adc2c4; --about-accent:#67e8f9; }
     html[data-theme="light"] .about-hero .about-copy h1 { color:#fff; }
     html[data-theme="light"] .about-hero .about-copy h1 span { color:#67e8f9; }
-    html[data-theme="light"] .about-next { background:#dfeceb; }
-    .about-next-head { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-bottom:1.6rem; }
-    .about-next-head h2 { margin:.65rem 0 0; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:850; letter-spacing:-.045em; }
-    .about-next-head>p { max-width:360px; margin:0; color:#adc2c4; font-size:.92rem; line-height:1.65; }
-    html[data-theme="light"] .about-next-head>p { color:#49666a; }
-    .about-paths { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .about-path-card { position:relative; display:flex; min-height:210px; flex-direction:column; align-items:flex-start; border:1px solid rgba(160,205,207,.2); border-radius:1rem; background:rgba(255,255,255,.035); padding:1.35rem; color:#effafa; text-decoration:none; backdrop-filter:blur(14px); transition:transform .2s,border-color .2s,background .2s; }
-    .about-path-card:hover { transform:translateY(-3px); border-color:rgba(103,232,249,.55); background:rgba(103,232,249,.07); }
-    .about-path-card small { color:#67e8f9; font-family:ui-monospace,monospace; font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-    .about-path-card h3 { margin:1.4rem 0 .55rem; font-size:1.08rem; font-weight:800; letter-spacing:-.02em; }
-    .about-path-card p { margin:0; color:#adc2c4; font-size:.84rem; line-height:1.6; }
-    .about-path-arrow { margin-top:auto; padding-top:1rem; color:#67e8f9; font-weight:800; }
-    html[data-theme="light"] .about-path-card { border-color:rgba(18,98,98,.22); background:rgba(255,255,255,.66); color:#10282a; }
-    html[data-theme="light"] .about-path-card:hover { border-color:rgba(14,130,133,.55); background:rgba(255,255,255,.82); }
-    html[data-theme="light"] .about-path-card small,html[data-theme="light"] .about-path-arrow { color:#0e8285; }
-    html[data-theme="light"] .about-path-card p { color:#49666a; }
+    .about-path-arrow { margin-top:1.4rem; color:#67e8f9; font-weight:800; text-decoration:none; }
     .about-footer { border-top:1px solid var(--about-line); background:#071518; padding:1.6rem 1.5rem; color:#adc2c4; text-align:center; font-size:.78rem; }
     .about-footer a { color:#effafa; text-decoration:none; }
     .about-footer a:hover { color:#67e8f9; }
     html[data-theme="light"] .about-footer { border-color:rgba(18,98,98,.16); background:#eef6f7; color:#49666a; }
     html[data-theme="light"] .about-footer a { color:#10282a; }
-    @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-paths { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-values { grid-template-columns:repeat(3,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-impact-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-guidance { min-height:0; display:block; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-next,.about-purpose,.about-impact,.about-principles,.about-location { padding:3.5rem 1rem 4rem; } .about-next-head { display:block; } .about-next-head>p { margin-top:.8rem; } .about-paths { gap:.7rem; } .about-path-card { min-height:200px; padding:1rem; } .about-path-card h3 { font-size:.95rem; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-impact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-share-card { border-radius:1.5rem; padding:1rem; } .about-place-well { padding:.65rem; } .about-place-preview { grid-template-columns:112px minmax(0,1fr); } .about-place-details { padding:.75rem; } .about-place-details strong { font-size:.85rem; } .about-place-details span,.about-place-details small { font-size:.74rem; } .about-share-socials { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:.9rem; } .about-map-frame { aspect-ratio:4/3; } }
+    .marquee { position:relative; width:100%; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+    .marquee.is-dragging { cursor:grabbing; }
+    .marquee-track { display:flex; width:max-content; align-items:center; gap:0; animation:scrollLeft 48s linear infinite; will-change:transform; }
+    .partner-logo-set { display:flex; flex:none; align-items:center; gap:clamp(24px,3.1vw,60px); padding:2.5rem clamp(24px,3.1vw,60px) 2.5rem 0; }
+    .logo-card { box-sizing:border-box; display:flex; flex:0 0 220px; min-width:220px; height:120px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.18); border-radius:24px; background:rgba(255,255,255,.08); padding:20px; box-shadow:0 10px 28px rgba(0,0,0,.22); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:all .4s ease; }
+    .logo-card img { display:block; max-width:180px; max-height:80px; object-fit:contain; opacity:1; filter:none; transition:all .4s ease; }
+    .logo-card img.partner-logo--bright { filter:brightness(2.25) saturate(1.2); }
+    #partners { isolation:isolate; background:#071518; }
+    #partners::before { position:absolute; z-index:0; inset:-14px; background:url("../assets/Images/home-partners-collaboration-bg.png") center / cover no-repeat; content:""; filter:blur(12px) brightness(.34) saturate(.72); opacity:.78; pointer-events:none; transform:scale(1.03); }
+    #partners h2 { color:#effafa; }
+    #partners .logo-card:hover { transform:translateY(-8px) scale(1.04); border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.16); }
+    .logo-card:hover img { filter:grayscale(0%); opacity:1; }
+    #partners .logo-card img.partner-logo--bright,#partners .logo-card:hover img.partner-logo--bright { filter:none; }
+    #partners .logo-card img.partner-logo--dark-ink { filter:brightness(0) invert(1); }
+    #partners .logo-card .zuwa-logo-night { display:block; }
+    #partners .logo-card .zuwa-logo-day { display:none; }
+    #partners .logo-card .lync-logo-night { display:none; }
+    #partners .logo-card .lync-logo-day { display:block; width:180px; height:80px; object-fit:contain; }
+    @keyframes scrollLeft { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .marquee.is-dragging .marquee-track { animation-play-state:paused!important; }
+    html[data-theme="light"] #partners { background:#eaf2f3; }
+    html[data-theme="light"] #partners::before { filter:blur(12px); opacity:.62; }
+    html[data-theme="light"] #partners h2 { color:#10282a; }
+    html[data-theme="light"] #partners .logo-card { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.28); box-shadow:0 10px 28px rgba(13,55,58,.1); }
+    html[data-theme="light"] #partners .logo-card:hover { border-color:rgba(255,255,255,.75); background:rgba(255,255,255,.42); }
+    html[data-theme="light"] #partners .logo-card img.partner-logo--dark-ink { filter:none; }
+    html[data-theme="light"] #partners .logo-card .zuwa-logo-day { display:block; }
+    html[data-theme="light"] #partners .logo-card .zuwa-logo-night { display:none; }
+    @media(prefers-reduced-motion:reduce) { #partners .marquee { overflow-x:auto; } #partners .marquee-track { animation:none; } #partners .partner-logo-set[aria-hidden="true"] { display:none; } }
+    @media(max-width:900px) { .about-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:2.5rem; } .about-values { grid-template-columns:repeat(3,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-story-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-story-grid::before { display:none; } }
+    @media(max-width:680px) { .about-hero,.about-layout { min-height:0; } .about-layout { width:min(100% - 2rem,1280px); grid-template-columns:1fr; gap:2rem; padding:6.2rem 0 3.5rem; } .about-copy h1 { font-size:clamp(3.2rem,14vw,5rem); } .about-panel { border-radius:1rem; } .about-purpose,.about-impact,.about-principles,.about-location { padding:3.5rem 1rem 4rem; } .about-story-intro { margin-bottom:1.5rem; } .about-story-intro p { font-size:.92rem; } .about-story-grid { grid-template-columns:1fr; gap:.7rem; } .about-story-card { min-height:0; padding:1.1rem; } .about-story-card h3 { margin-top:.8rem; } .about-purpose-grid { grid-template-columns:1fr; } .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .about-principle { min-height:0; padding:.9rem; } .about-share-card { border-radius:1.5rem; padding:1rem; } .about-place-well { padding:.65rem; } .about-place-preview { grid-template-columns:112px minmax(0,1fr); } .about-place-details { padding:.75rem; } .about-place-details strong { font-size:.85rem; } .about-place-details span,.about-place-details small { font-size:.74rem; } .about-share-socials { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:.9rem; } .about-map-frame { aspect-ratio:4/3; } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+    #team { position:relative; isolation:isolate; overflow:hidden; background-color:#092B2B; color:#f8fafc; }
+    #team::before { position:absolute; z-index:0; top:50%; right:-18vw; width:min(72vw,900px); height:100%; background:url("../assets/Images/rydberg-starck-staff-watermark.png") center / contain no-repeat; content:""; opacity:.12; pointer-events:none; transform:translateY(-50%); }
+    #team > div { position:relative; z-index:1; }
+    .team-molecule-shell { position:relative; margin-top:2.5rem; }
+    .team-molecule-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(3,190px); column-gap:1.25rem; row-gap:34px; }
+    #team .team-molecule-grid>article { width:clamp(145px,17vw,190px); aspect-ratio:1; min-width:0; min-height:0; justify-self:center; align-self:center; display:flex; align-items:center; justify-content:center; border:1px solid rgba(160,205,207,.2); border-radius:50%; background:#0f3333; padding:1rem; color:#f8fafc; text-align:center; box-shadow:inset 0 0 28px rgba(103,232,249,.045); }
+    #team .team-molecule-grid>article>div { flex-direction:column; align-items:center; gap:.45rem; text-align:center; }
+    #team .team-molecule-grid>article>div>span { width:3rem; height:3rem; }
+    #team .team-molecule-grid>article h3 { color:#effafa; font-size:.9rem; line-height:1.12; }
+    #team .team-molecule-grid>article p { color:#a5f3fc; font-size:.74rem; line-height:1.2; }
+    #team .team-molecule-grid>article:nth-child(1) { grid-column:2/span 2; grid-row:1; }
+    #team .team-molecule-grid>article:nth-child(2) { grid-column:6/span 2; grid-row:1; }
+    #team .team-molecule-grid>article:nth-child(3) { grid-column:1/span 2; grid-row:2; }
+    #team .team-molecule-grid>article:nth-child(4) { grid-column:4/span 2; grid-row:2; }
+    #team .team-molecule-grid>article:nth-child(5) { grid-column:7/span 2; grid-row:2; }
+    #team .team-molecule-grid>article:nth-child(6) { grid-column:6/span 2; grid-row:3; }
+    #team .team-molecule-grid>article:nth-child(7) { grid-column:2/span 2; grid-row:3; }
+    .team-molecule-bonds { position:absolute; z-index:0; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+    .team-molecule-bond { fill:none; stroke:rgba(103,232,249,.3); stroke-width:2.2; stroke-linecap:round; }
+    .team-molecule-bond-core { fill:none; stroke:rgba(179,247,250,.32); stroke-width:.8; stroke-linecap:round; }
+    .team-molecule-joint { fill:#67e8f9; stroke:#092b2b; stroke-width:1.5; filter:drop-shadow(0 0 4px rgba(103,232,249,.42)); }
+    #team .team-molecule-joints { display:none; }
+    .team-molecule-bonds-mobile { display:none; }
+    html[data-theme="light"] #team { background:#eef5f6; border-color:#d4e1e2; color:#10282a; }
+    html[data-theme="light"] #team > div > .page-reveal > div > h2 { color:#10282a; }
+    html[data-theme="light"] #team > div > .page-reveal > p { color:#40585b; }
+    html[data-theme="light"] #team .team-molecule-grid>article h3 { color:#effafa; }
+    html[data-theme="light"] #team p.text-cyan-200\/75 { color:#a5f3fc; }
+    @media(max-width:767px) {
+      #team::before { right:-40vw; width:100vw; opacity:.07; }
+      .team-molecule-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,146px); column-gap:.75rem; row-gap:44px; }
+      #team .team-molecule-grid>article { width:min(100%,140px); padding:.65rem; }
+      #team .team-molecule-grid>article>div>span { width:2.35rem; height:2.35rem; font-size:.8rem; }
+      #team .team-molecule-grid>article h3 { font-size:.76rem; }
+      #team .team-molecule-grid>article p { font-size:.65rem; }
+      #team .team-molecule-grid>article:nth-child(1) { grid-column:1; grid-row:1; }
+      #team .team-molecule-grid>article:nth-child(2) { grid-column:2; grid-row:1; }
+      #team .team-molecule-grid>article:nth-child(3) { grid-column:2; grid-row:2; }
+      #team .team-molecule-grid>article:nth-child(4) { grid-column:1; grid-row:2; }
+      #team .team-molecule-grid>article:nth-child(5) { grid-column:1; grid-row:3; }
+      #team .team-molecule-grid>article:nth-child(6) { grid-column:2; grid-row:4; }
+      #team .team-molecule-grid>article:nth-child(7) { grid-column:2; grid-row:3; }
+      .team-molecule-bonds-desktop { display:none; }
+      .team-molecule-bonds-mobile { display:block; }
+    }
   </style>
+  <link rel="stylesheet" href="../assets/css/site-footer.css?v=20261216-home-footer">
 </head>
 <body>
   <nav id="site-nav" class="site-nav fixed top-0 z-50 w-full px-6 py-3 text-white">
@@ -185,68 +253,60 @@
         </aside>
       </div>
     </section>
+    <section class="about-impact-shell" aria-labelledby="about-story-title">
+      <div class="about-impact">
+        <div class="about-story-intro">
+          <span class="about-kicker">Our journey</span>
+          <h2 id="about-story-title">From community learning to a connected digital ecosystem.</h2>
+          <p>Rydberg Starck began by making digital opportunity practical and reachable. The work has grown with every community, company, and partner we have served—and our journey is still unfolding.</p>
+        </div>
+        <ol class="about-story-grid">
+          <li class="about-story-card"><span class="about-story-step">2023–24 / FIRST OPERATIONS</span><h3>It started in the Southern Region.</h3><p>Trusted by the Government of Malawi through the Digital Malawi Project, we delivered digital skills, ICT mass literacy, and entrepreneurship programmes across <strong>four districts</strong>, reaching more than <strong>1,500 beneficiaries</strong>.</p></li>
+          <li class="about-story-card"><span class="about-story-step">02 / GROWING CAPABILITY</span><h3>Taking learning into the workplace.</h3><p>We carried that practical, people-first approach into corporate training, helping companies build the digital skills their teams need to work with confidence.</p></li>
+          <li class="about-story-card"><span class="about-story-step">03 / BUILDING TOGETHER</span><h3>Turning needs into solutions.</h3><p>Working with different stakeholders, we began developing digital solutions shaped around real challenges and the way organizations operate.</p></li>
+          <li class="about-story-card"><span class="about-story-step">04 / THE ROAD AHEAD</span><h3>Connecting disciplines. Expanding possibility.</h3><p>We are growing toward a leading ICT and Engineering company: a connected ecosystem and one trusted place for technology, skills, research, engineering, and advisory support.</p></li>
+        </ol>
+        <a class="about-path-arrow inline-flex" href="digital-malawi.html">Explore where our journey began <span aria-hidden="true">↗</span></a>
+      </div>
+      <section class="about-purpose" aria-labelledby="about-purpose-title">
+        <div class="about-section-heading">
+          <span class="about-kicker">What guides us</span>
+          <h2 id="about-purpose-title">Technology that opens possibilities.</h2>
+          <p>Our vision and mission connect the work we do today with the future we want to help build.</p>
+        </div>
+        <div class="about-purpose-grid">
+          <article class="about-purpose-card"><small>Our vision</small><h3>A more empowered, tech-savvy community</h3><p>To be a catalyst for technological transformation, supporting an empowered community and sustainable development in Malawi and beyond.</p></article>
+          <article class="about-purpose-card"><small>Our mission</small><h3>Simplify life and work through technology</h3><p>We use digital technology, engineering, and creative practice to develop solutions that improve everyday life and contribute to lasting social impact.</p></article>
+        </div>
+        <div class="about-values" aria-label="Our core values">
+          <article class="about-value"><span>01 / CREATE</span><h3>Innovation</h3><p>Make room for new ideas and useful solutions.</p></article>
+          <article class="about-value"><span>02 / DELIVER</span><h3>Excellence</h3><p>Bring care and high standards to the work.</p></article>
+          <article class="about-value"><span>03 / ENABLE</span><h3>Empowerment</h3><p>Help people build confidence and capability.</p></article>
+          <article class="about-value"><span>04 / SUSTAIN</span><h3>Sustainability</h3><p>Consider long-term social and environmental value.</p></article>
+          <article class="about-value"><span>05 / CONNECT</span><h3>Collaboration</h3><p>Work with others toward shared outcomes.</p></article>
+          <article class="about-value"><span>06 / CONTRIBUTE</span><h3>Community</h3><p>Keep local needs and opportunity in view.</p></article>
+        </div>
+      </section>
+    </section>
     <div class="about-guidance">
-    <section class="about-purpose" aria-labelledby="about-purpose-title">
-      <div class="about-section-heading">
-        <span class="about-kicker">What guides us</span>
-        <h2 id="about-purpose-title">Technology that opens possibilities.</h2>
-        <p>Our vision and mission connect the work we do today with the future we want to help build.</p>
-      </div>
-      <div class="about-purpose-grid">
-        <article class="about-purpose-card"><small>Our vision</small><h3>A more empowered, tech-savvy community</h3><p>To be a catalyst for technological transformation, supporting an empowered community and sustainable development in Malawi and beyond.</p></article>
-        <article class="about-purpose-card"><small>Our mission</small><h3>Simplify life and work through technology</h3><p>We use digital technology, engineering, and creative practice to develop solutions that improve everyday life and contribute to lasting social impact.</p></article>
-      </div>
-      <div class="about-values" aria-label="Our core values">
-        <article class="about-value"><span>01 / CREATE</span><h3>Innovation</h3><p>Make room for new ideas and useful solutions.</p></article>
-        <article class="about-value"><span>02 / DELIVER</span><h3>Excellence</h3><p>Bring care and high standards to the work.</p></article>
-        <article class="about-value"><span>03 / ENABLE</span><h3>Empowerment</h3><p>Help people build confidence and capability.</p></article>
-        <article class="about-value"><span>04 / SUSTAIN</span><h3>Sustainability</h3><p>Consider long-term social and environmental value.</p></article>
-        <article class="about-value"><span>05 / CONNECT</span><h3>Collaboration</h3><p>Work with others toward shared outcomes.</p></article>
-        <article class="about-value"><span>06 / CONTRIBUTE</span><h3>Community</h3><p>Keep local needs and opportunity in view.</p></article>
-      </div>
-    </section>
-    <section class="about-principles" aria-labelledby="about-principles-title">
-      <div class="about-section-heading">
-        <span class="about-kicker">How we work</span>
-        <h2 id="about-principles-title">Better work is built together.</h2>
-        <p>We’re committed to practical habits that help teams stay aligned, keep learning, and adapt as needs change.</p>
-      </div>
-      <div class="about-principles-grid">
-        <article class="about-principle"><small>01 / CONNECT</small><h3>Work across teams</h3><p>Share project updates, make knowledge easy to find, and build collaboration between units.</p></article>
-        <article class="about-principle"><small>02 / MEASURE</small><h3>Make progress clear</h3><p>Use meaningful measures and feedback to understand results and identify what can improve.</p></article>
-        <article class="about-principle"><small>03 / LEARN</small><h3>Keep developing</h3><p>Support relevant training and share useful lessons across the team.</p></article>
-        <article class="about-principle"><small>04 / EQUIP</small><h3>Resource responsibly</h3><p>Review tools, capacity, and workload so people can do good work sustainably.</p></article>
-        <article class="about-principle"><small>05 / CREATE</small><h3>Encourage initiative</h3><p>Make space for people to propose ideas and take ownership of improvements.</p></article>
-        <article class="about-principle"><small>06 / RECOGNIZE</small><h3>Value contributions</h3><p>Recognize meaningful work and strengthen trust and morale within teams.</p></article>
-        <article class="about-principle"><small>07 / LISTEN</small><h3>Close the feedback loop</h3><p>Invite honest feedback, respond to it, and make follow-through visible.</p></article>
-        <article class="about-principle"><small>08 / ADAPT</small><h3>Stay responsive</h3><p>Review priorities as technology, markets, and community needs evolve.</p></article>
-      </div>
-    </section>
+      <section class="about-principles" aria-labelledby="about-principles-title">
+        <div class="about-section-heading">
+          <span class="about-kicker">How we work</span>
+          <h2 id="about-principles-title">Better work is built together.</h2>
+          <p>We’re committed to practical habits that help teams stay aligned, keep learning, and adapt as needs change.</p>
+        </div>
+        <div class="about-principles-grid">
+          <article class="about-principle"><small>01 / CONNECT</small><h3>Work across teams</h3><p>Share project updates, make knowledge easy to find, and build collaboration between units.</p></article>
+          <article class="about-principle"><small>02 / MEASURE</small><h3>Make progress clear</h3><p>Use meaningful measures and feedback to understand results and identify what can improve.</p></article>
+          <article class="about-principle"><small>03 / LEARN</small><h3>Keep developing</h3><p>Support relevant training and share useful lessons across the team.</p></article>
+          <article class="about-principle"><small>04 / EQUIP</small><h3>Resource responsibly</h3><p>Review tools, capacity, and workload so people can do good work sustainably.</p></article>
+          <article class="about-principle"><small>05 / CREATE</small><h3>Encourage initiative</h3><p>Make space for people to propose ideas and take ownership of improvements.</p></article>
+          <article class="about-principle"><small>06 / RECOGNIZE</small><h3>Value contributions</h3><p>Recognize meaningful work and strengthen trust and morale within teams.</p></article>
+          <article class="about-principle"><small>07 / LISTEN</small><h3>Close the feedback loop</h3><p>Invite honest feedback, respond to it, and make follow-through visible.</p></article>
+          <article class="about-principle"><small>08 / ADAPT</small><h3>Stay responsive</h3><p>Review priorities as technology, markets, and community needs evolve.</p></article>
+        </div>
+      </section>
     </div>
-    <section class="about-impact" aria-labelledby="about-impact-title">
-      <div class="about-section-heading">
-        <span class="about-kicker">Digital Malawi Project</span>
-        <h2 id="about-impact-title">Learning that reaches people.</h2>
-        <p>Our community work puts practical digital skills and entrepreneurship within reach. Explore the project for more about the programs and results.</p>
-      </div>
-      <div class="about-impact-grid">
-        <div class="about-impact-item"><strong>1,500+</strong><span>People reached</span></div>
-        <div class="about-impact-item"><strong>635</strong><span>Digital skills participants</span></div>
-        <div class="about-impact-item"><strong>857</strong><span>ICT literacy participants</span></div>
-        <div class="about-impact-item"><strong>219</strong><span>Entrepreneurs trained</span></div>
-        <div class="about-impact-item"><strong>57%</strong><span>Female participation</span></div>
-      </div>
-      <a class="about-path-arrow mt-6 inline-flex" href="digital-malawi.html">Explore the Digital Malawi Project <span aria-hidden="true">↗</span></a>
-    </section>
-    <section class="about-next" aria-labelledby="about-next-title">
-      <div class="about-next-head"><div><span class="about-kicker">Our work in practice</span><h2 id="about-next-title">How we put ideas to work</h2></div><p>Explore the services and programs where our technology, skills, research, and advisory work come together.</p></div>
-      <div class="about-paths">
-        <a class="about-path-card" href="digital-solutions.html"><small>01 / Digital</small><h3>Digital Technology Solutions</h3><p>Practical software and digital platforms designed around the way your organization works.</p><span class="about-path-arrow">Explore solutions ↗</span></a>
-        <a class="about-path-card" href="training.html"><small>02 / Catalyst</small><h3>Training and Skills Development</h3><p>Build confidence with practical digital and technical skills.</p><span class="about-path-arrow">Discover Catalyst ↗</span></a>
-        <a class="about-path-card" href="research-development.html"><small>03 / Discovery</small><h3>Research and Development</h3><p>Explore useful ideas, test prototypes, and turn promising concepts into working solutions.</p><span class="about-path-arrow">See our work ↗</span></a>
-        <a class="about-path-card" href="consultancy.html"><small>04 / Advisory</small><h3>Consultancy</h3><p>Make informed technology decisions and move from strategy to implementation.</p><span class="about-path-arrow">Work with us ↗</span></a>
-      </div>
-    </section>
     <section class="about-location" aria-labelledby="about-location-title">
       <div class="about-section-heading">
         <span class="about-kicker">Visit us</span>
@@ -288,8 +348,280 @@
         </div>
       </div>
     </section>
+
+    <section id="partners" class="relative overflow-hidden py-16 bg-[#071518]">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(28,160,162,.12),transparent_58%)]"></div>
+    <div class="relative z-10">
+      <h2 class="mb-10 text-center text-2xl font-bold text-white md:text-5xl">Trusted By Partners & Institutions</h2>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="partner-logo-set">
+            <div class="logo-card"><img class="partner-logo--bright" src="../src/Partners/ZANTCHITO.png"
+                alt="Zantchito logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/PPPC.png" alt="PPPC logo" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--bright" src="../assets/Images/partners/world-bank.png"
+                alt="World Bank Group logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/DIGMAP.png" alt="Digital Malawi Project logo"
+                draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ICAM.png" alt="ICAM logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ICTAM.png" alt="ICTAM logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/KALIBU.png" alt="Kalibu Academy logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/DMI.png" alt="DMI logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/MUBAS.png" alt="MUBAS logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/MUST.png" alt="MUST logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/SAIPss.png" alt="SAIPS logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ST PATRICKS.png" alt="St Patrick's logo" draggable="false">
+            </div>
+            <div class="logo-card"><img src="../assets/Images/partners/macra.png" alt="MACRA logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/UNDP.png" alt="UNDP logo" draggable="false"></div>
+            <div class="logo-card"><img class="zuwa-logo-night" src="../assets/Images/partners/zuwa-dark.png" alt="" draggable="false"><img class="zuwa-logo-day" src="../src/Partners/ZUWA.png" alt="Zuwa logo" draggable="false"></div>
+            <div class="logo-card"><img class="lync-logo-night" src="../src/Partners/LYNC.png" alt="Lync logo"
+                draggable="false"><img class="lync-logo-day" src="../assets/Images/partners/lync-blue-transparent.png" alt="Lync logo"
+                draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ESCOM.png" alt="ESCOM logo" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/EGENCO.png" alt="EGENCO logo" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--dark-ink" src="../assets/Images/partners/geek-quest.png" alt="Geek Quest logo" draggable="false"></div>
+          </div>
+          <div class="partner-logo-set" aria-hidden="true">
+            <div class="logo-card"><img class="partner-logo--bright" src="../src/Partners/ZANTCHITO.png" alt=""
+                draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/PPPC.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--bright" src="../assets/Images/partners/world-bank.png" alt=""
+                draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/DIGMAP.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ICAM.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ICTAM.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/KALIBU.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/DMI.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/MUBAS.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/MUST.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/SAIPss.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ST PATRICKS.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../assets/Images/partners/macra.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/UNDP.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="zuwa-logo-night" src="../assets/Images/partners/zuwa-dark.png" alt="" draggable="false"><img class="zuwa-logo-day" src="../src/Partners/ZUWA.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="lync-logo-night" src="../src/Partners/LYNC.png" alt=""
+                draggable="false"><img class="lync-logo-day" src="../assets/Images/partners/lync-blue-transparent.png" alt=""
+                draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/ESCOM.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img src="../src/Partners/EGENCO.png" alt="" draggable="false"></div>
+            <div class="logo-card"><img class="partner-logo--dark-ink" src="../assets/Images/partners/geek-quest.png" alt="" draggable="false"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="team" class="about-team border-b border-white/10 bg-[#092B2B] py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="page-reveal flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.23em] text-cyan-300">
+            <span class="h-px w-8 bg-cyan-300"></span> The people behind the work
+          </p>
+          <h2 class="text-4xl font-black tracking-tight sm:text-5xl">Different strengths. Shared purpose.</h2>
+        </div>
+        <p class="max-w-xl leading-relaxed text-white/55">A team connecting software, programs, engineering, and
+          operations to turn good ideas into useful work.</p>
+      </div>
+      <div class="team-molecule-shell">
+        <svg class="team-molecule-bonds team-molecule-bonds-desktop" viewBox="0 0 1000 638" preserveAspectRatio="none" aria-hidden="true">
+          <path class="team-molecule-bond" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
+          <path class="team-molecule-bond-core" d="M206 165L158 249M306 148L440 266M694 148L560 266M794 165L842 249M158 389L206 473M560 372L694 490M842 389L794 473" />
+          <g class="team-molecule-joints"><circle cx="206" cy="165" r="3.2"/><circle cx="158" cy="249" r="3.2"/><circle cx="306" cy="148" r="3.2"/><circle cx="440" cy="266" r="3.2"/><circle cx="694" cy="148" r="3.2"/><circle cx="560" cy="266" r="3.2"/><circle cx="794" cy="165" r="3.2"/><circle cx="842" cy="249" r="3.2"/><circle cx="158" cy="389" r="3.2"/><circle cx="206" cy="473" r="3.2"/><circle cx="560" cy="372" r="3.2"/><circle cx="694" cy="490" r="3.2"/><circle cx="842" cy="389" r="3.2"/><circle cx="794" cy="473" r="3.2"/></g>
+        </svg>
+        <svg class="team-molecule-bonds team-molecule-bonds-mobile" viewBox="0 0 400 716" preserveAspectRatio="none" aria-hidden="true">
+          <path class="team-molecule-bond" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
+          <path class="team-molecule-bond-core" d="M156.6 126.8L243.4 209.2M300 143L300 193M243.4 126.8L156.6 209.2M100 341L100 375M300 341L300 375M156.6 506.8L243.4 589.2" />
+          <g class="team-molecule-joints"><circle cx="156.6" cy="126.8" r="3.2"/><circle cx="243.4" cy="209.2" r="3.2"/><circle cx="300" cy="143" r="3.2"/><circle cx="300" cy="193" r="3.2"/><circle cx="243.4" cy="126.8" r="3.2"/><circle cx="156.6" cy="209.2" r="3.2"/><circle cx="100" cy="341" r="3.2"/><circle cx="100" cy="375" r="3.2"/><circle cx="300" cy="341" r="3.2"/><circle cx="300" cy="375" r="3.2"/><circle cx="156.6" cy="506.8" r="3.2"/><circle cx="243.4" cy="589.2" r="3.2"/></g>
+        </svg>
+        <div class="team-molecule-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">YC</span>
+            <div>
+              <h3 class="font-bold">Yusuf Chimole</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Founder &amp; CEO</p>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">CM</span>
+            <div>
+              <h3 class="font-bold">Cuthbert Magawa</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Programs Manager</p>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">ET</span>
+            <div>
+              <h3 class="font-bold">Elapo Trigu</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Programs Associate</p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-orange-100/20 bg-gradient-to-br from-orange-100/15 to-transparent font-mono text-lg font-bold text-orange-100">VN</span>
+            <div>
+              <h3 class="font-bold">Vera Newa</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Finance &amp; Administration</p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">TS</span>
+            <div>
+              <h3 class="font-bold">Thuwaiba Saeed</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Communications Associate</p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">SD</span>
+            <div>
+              <h3 class="font-bold">Skills Development</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Consultants &amp; Trainers</p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="page-reveal group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-cyan-200/30">
+          <div class="flex items-center gap-4"><span
+              class="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-100/20 bg-gradient-to-br from-cyan-100/15 to-transparent font-mono text-lg font-bold text-cyan-100">EN</span>
+            <div>
+              <h3 class="font-bold">Engineering Team</h3>
+              <p class="mt-1 text-sm text-cyan-200/75">Developers &amp; Partners</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
   </main>
-  <footer class="about-footer"><p>© 2026 Rydberg Starck Limited · Blantyre, Malawi</p><p><a href="mailto:ychimole@rydbergstarck.com">ychimole@rydbergstarck.com</a> · <a href="tel:+265998842444">(+265) 998 842 444</a></p></footer>
+    <footer class="bg-[#111c24] flex flex-wrap items-center justify-center gap-8 p-6 font-medium text-white md:gap-12">
+    <div><a href="../index.html" aria-label="Rydberg Starck home"><img src="../assets/Images/rydberg-starck-nav.png"
+          alt="Rydberg Starck — Infinite Possibilities" class="h-12 w-auto"></a></div>
+    <div class="pt-2"><a href="https://rydbergstarck.com" class="hover:text-[#1ca0a2] duration-400 items-center">&copy;
+        2025 Rydberg Starck Limited</a></div>
+    <div class="flex items-center gap-3">
+      <a href="https://web.facebook.com/rydbergstarck" aria-label="Rydberg Starck on Facebook"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V10H6.8v3h2.8v8h3.9Z">
+          </path>
+        </svg></a>
+      <a href="https://www.linkedin.com/company/rydberg-starck/?viewAsMember=true"
+        aria-label="Rydberg Starck on LinkedIn" class="rounded-full bg-white/10 p-2 transition"><svg
+          class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7V21H3.4zM9.2 9.5h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.2V21h-3.6v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.2z">
+          </path>
+        </svg></a>
+      <a href="https://www.instagram.com/rydbergstarck" aria-label="Rydberg Starck on Instagram"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M17.5 6.5h.01"></path>
+        </svg></a>
+      <a href="https://www.youtube.com/@RydbergStarck" aria-label="Rydberg Starck on YouTube"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5" viewBox="0 0 24 24"
+          fill="currentColor" aria-hidden="true">
+          <path
+            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-2 .5-5.8.5-5.8s0-3.8-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z">
+          </path>
+        </svg></a>
+      <a href="https://www.twitter.com/rydbergstarck" aria-label="Rydberg Starck on X"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4z">
+          </path>
+        </svg></a>
+      <a href="https://www.tiktok.com/rydbergstarck" aria-label="Rydberg Starck on TikTok"
+        class="rounded-full bg-white/10 p-2 transition"><svg class="size-5 fill-current"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M19.6 6.2a5.8 5.8 0 0 1-3.5-1.2v8.2a6.2 6.2 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 1.9 2.7V2h3.4a5.8 5.8 0 0 0 3.5 3.2v1Z">
+          </path>
+        </svg></a>
+
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const marquee = document.querySelector("#partners .marquee");
+      const track = marquee?.querySelector(".marquee-track");
+      if (!marquee || !track) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let animation = track.getAnimations()[0] || null;
+      let dragging = false;
+      let pointerId = null;
+      let startX = 0;
+      let startTime = 0;
+      let manualOffset = 0;
+      let startOffset = 0;
+      const pause = () => animation?.pause();
+      const play = () => { if (!reducedMotion.matches) animation?.play(); };
+
+      marquee.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && !dragging) pause(); });
+      marquee.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse" && !dragging) play(); });
+      marquee.addEventListener("pointerdown", (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        dragging = true;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startOffset = manualOffset;
+        animation = track.getAnimations()[0] || animation;
+        startTime = Number(animation?.currentTime) || 0;
+        pause();
+        marquee.classList.add("is-dragging");
+        marquee.setPointerCapture(pointerId);
+        if (event.pointerType === "mouse") event.preventDefault();
+      });
+      marquee.addEventListener("pointermove", (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        const deltaX = event.clientX - startX;
+        const distance = track.scrollWidth / 2;
+        const duration = Number(animation?.effect?.getComputedTiming().duration);
+        if (animation && distance > 0 && Number.isFinite(duration) && duration > 0) {
+          const nextTime = startTime - deltaX * duration / distance;
+          animation.currentTime = ((nextTime % duration) + duration) % duration;
+        } else {
+          manualOffset = startOffset + deltaX;
+          track.style.transform = `translateX(${manualOffset}px)`;
+        }
+      });
+      const finishDrag = (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        dragging = false;
+        pointerId = null;
+        marquee.classList.remove("is-dragging");
+        if (event.pointerType !== "mouse") play();
+      };
+      marquee.addEventListener("pointerup", finishDrag);
+      marquee.addEventListener("pointercancel", (event) => { finishDrag(event); play(); });
+      reducedMotion.addEventListener?.("change", () => { if (reducedMotion.matches) pause(); else if (!marquee.matches(":hover")) play(); });
+    })();
+  </script>
   <script>
     const themeToggle = document.getElementById("theme-toggle");
     const syncTheme = () => {

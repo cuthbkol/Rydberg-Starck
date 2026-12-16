@@ -1,0 +1,25 @@
+/* Shared homepage footer layout and theme treatment. */
+#site-footer { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+#site-footer>div { width:auto; padding:1rem; border:1px solid rgba(255,255,255,.1); border-radius:1.25rem; background:rgba(255,255,255,.035); transition:transform 250ms ease,border-color 250ms ease,background 250ms ease; }
+#site-footer>div:hover { transform:translateY(-4px); border-color:rgba(103,232,249,.25); background:rgba(255,255,255,.055); }
+#site-footer>div h2 { padding:.75rem 1rem; color:#a5f3fc; }
+#site-footer>div ul { padding:.5rem 1rem; color:rgba(255,255,255,.7); }
+#site-footer>div:first-child ul { display:flex; flex-direction:column; gap:.4rem; }
+#site-footer>div:first-child ul>li { min-width:0; }
+#site-footer .contact-detail { display:grid; grid-template-columns:1.25rem minmax(0,1fr); align-items:start; gap:.75rem; width:100%; padding:.65rem 1.5rem; }
+#site-footer .contact-detail svg { margin-top:.1rem; }
+#site-footer .contact-detail span { min-width:0; }
+#site-footer .contact-phone { white-space:nowrap; }
+#site-footer .contact-email { white-space:nowrap; overflow-wrap:normal; word-break:normal; font-size:clamp(.72rem,.82vw,.86rem); letter-spacing:-.025em; }
+html[data-theme="light"] .footer-shell,html[data-theme="light"] #site-footer { background:#eaf2f3; color:#10282a; }
+html[data-theme="light"] #site-footer>div { border-color:#d1e0e1; background:#fff; box-shadow:0 12px 32px rgba(13,55,58,.05); }
+html[data-theme="light"] #site-footer>div h2,html[data-theme="light"] #site-footer>div ul { color:#40585b; }
+html[data-theme="light"] #site-footer svg { color:#0e8285; }
+html[data-theme="light"] #site-footer a { color:#31575b; }
+html[data-theme="light"] #site-footer a:hover { color:#0e8285; }
+html[data-theme="light"] #site-footer img { filter:brightness(0); }
+html[data-theme="light"] footer { background:#10282a; color:#fff; }
+html[data-theme="light"] footer a { color:#fff; }
+html[data-theme="light"] footer a:hover { color:#67e8f9; }
+@media(max-width:900px) { #site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { #site-footer { grid-template-columns:minmax(0,1fr); } }
