@@ -18,8 +18,8 @@ html[data-theme="light"] #site-footer svg { color:#0e8285; }
 html[data-theme="light"] #site-footer a { color:#31575b; }
 html[data-theme="light"] #site-footer a:hover { color:#0e8285; }
 html[data-theme="light"] #site-footer img { filter:brightness(0); }
-html[data-theme="light"] footer { background:#10282a; color:#fff; }
-html[data-theme="light"] footer a { color:#fff; }
-html[data-theme="light"] footer a:hover { color:#67e8f9; }
+html[data-theme="light"] footer { border-top:1px solid rgba(18,98,98,.16); background:rgb(238,246,247); color:#10282a; }
+html[data-theme="light"] footer a { color:#31575b; }
+html[data-theme="light"] footer a:hover { color:#0e8285; }
 @media(max-width:900px) { #site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { #site-footer { grid-template-columns:minmax(0,1fr); } }
